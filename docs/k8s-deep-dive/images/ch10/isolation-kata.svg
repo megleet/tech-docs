@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 2 192 176" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><style>.t{font-size:7.5px;font-weight:800;fill:#0f172a}.d{font-size:6.5px;font-weight:600;fill:#94a3b8}.h{font-size:10px;font-weight:800;fill:#0f172a}.hd{font-size:7px;font-weight:600;fill:#64748b}</style>
+<marker id="iso-k-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect x="4" y="2" width="192" height="176" fill="#fafafa"/>
+<text x="100" y="13" class="h" text-anchor="middle">Kata Containers</text>
+<text x="100" y="24" class="hd" text-anchor="middle">每個Pod一台輕量VM</text>
+<rect x="8" y="32" width="88" height="66" rx="6" fill="#ede8fd" stroke="#8e6cf0" stroke-width="1.2"/>
+<text x="14" y="40" font-size="6.5" font-weight="700" fill="#5b3fc4">VM（Pod A）</text>
+<rect x="16" y="44" width="72" height="16" rx="5" fill="#3b9cf0"/>
+<text x="52.0" y="55.0" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">app</text>
+<path d="M30 60 V72" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#iso-k-a)"/>
+<g stroke="#ede8fd" stroke-width="2.5" paint-order="stroke"><text x="34" y="68.5" class="t">sys call</text></g>
+<rect x="16" y="74" width="72" height="20" rx="5" fill="#8e6cf0"/>
+<text x="52.0" y="82.5" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">guest kernel</text>
+<text x="52.0" y="90.5" font-size="6.2" font-weight="600" fill="#e4dcfd" text-anchor="middle">真正的Linux kernel</text>
+<rect x="8" y="104" width="88" height="20" rx="5" fill="#e5609f"/>
+<text x="52.0" y="112.5" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">VMM</text>
+<text x="52.0" y="120.5" font-size="6.2" font-weight="600" fill="#fde4f0" text-anchor="middle">QEMU、Firecracker</text>
+<path d="M30 124 V136" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#iso-k-a)"/>
+<g stroke="#fafafa" stroke-width="2.5" paint-order="stroke"><text x="34" y="133" class="t">KVM</text></g>
+<rect x="104" y="32" width="88" height="66" rx="6" fill="#ede8fd" stroke="#8e6cf0" stroke-width="1.2"/>
+<text x="110" y="40" font-size="6.5" font-weight="700" fill="#5b3fc4">VM（Pod B）</text>
+<rect x="112" y="44" width="72" height="16" rx="5" fill="#3b9cf0"/>
+<text x="148.0" y="55.0" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">app</text>
+<path d="M126 60 V72" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#iso-k-a)"/>
+<g stroke="#ede8fd" stroke-width="2.5" paint-order="stroke"><text x="130" y="68.5" class="t">sys call</text></g>
+<rect x="112" y="74" width="72" height="20" rx="5" fill="#8e6cf0"/>
+<text x="148.0" y="82.5" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">guest kernel</text>
+<text x="148.0" y="90.5" font-size="6.2" font-weight="600" fill="#e4dcfd" text-anchor="middle">真正的Linux kernel</text>
+<rect x="104" y="104" width="88" height="20" rx="5" fill="#e5609f"/>
+<text x="148.0" y="112.5" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">VMM</text>
+<text x="148.0" y="120.5" font-size="6.2" font-weight="600" fill="#fde4f0" text-anchor="middle">QEMU、Firecracker</text>
+<path d="M126 124 V136" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#iso-k-a)"/>
+<g stroke="#fafafa" stroke-width="2.5" paint-order="stroke"><text x="130" y="133" class="t">KVM</text></g>
+<rect x="8" y="138" width="184" height="22" rx="5" fill="#fb8c4e"/>
+<text x="100.0" y="152.0" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">host kernel</text>
+<text x="100" y="172" class="d" text-anchor="middle">app碰不到host kernel，要先攻破VM</text>
+</svg>

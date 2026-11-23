@@ -543,7 +543,7 @@ CSI plugin接下來要做**Attach**和**Mount**兩個步驟，才能把remote st
 目錄準備好之後，要讓container用到這個volume，也是兩步：
 
 <ol start="3" markdown>
-<li markdown="span">**建立container**：kubelet的主循環等volume目錄準備好，透過CRI呼叫container runtime建立container，request裡帶著「Node上的volume目錄 → container裡的`mountPath`」。</li>
+<li markdown="span">**建立container**：kubelet的主循環等volume目錄準備好，透過[CRI](chap-10-container-runtime.md#cricontainer-runtime-interface)呼叫container runtime建立container，request裡帶著「Node上的volume目錄 → container裡的`mountPath`」。</li>
 <li markdown="span">**bind mount**：runtime建立container時，把volume目錄bind mount到`mountPath`。CRI只負責傳遞，真正做bind mount的是runtime；*disk只在Node上mount一次，container看到的是同一個目錄*。</li>
 </ol>
 

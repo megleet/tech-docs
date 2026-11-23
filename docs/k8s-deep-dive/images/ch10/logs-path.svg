@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 500 188" font-family="PingFang TC, Noto Sans CJK TC, Helvetica, Arial, sans-serif">
+<defs>
+  <style>.t{font-size:9.5px;font-weight:800;fill:#0f172a}.d{font-size:8px;font-weight:600;fill:#94a3b8}</style>
+  <marker id="lp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+  <filter id="lp-sh" x="-10%" y="-20%" width="130%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.18"/></filter>
+  <linearGradient id="lp-pipe" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f8cf6a"/><stop offset="0.5" stop-color="#f2b632"/><stop offset="1" stop-color="#d4991c"/></linearGradient>
+  <linearGradient id="lp-pipe-v" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f8cf6a"/><stop offset="0.5" stop-color="#f2b632"/><stop offset="1" stop-color="#d4991c"/></linearGradient>
+</defs>
+<rect x="8" y="6" width="500" height="188" fill="#fafafa"/>
+
+<!-- Node: a server frame -->
+<rect x="170" y="14" width="330" height="138" rx="10" fill="#eeeeee" stroke="#525252" stroke-width="1.3"/>
+<path d="M170 30 V24 A10 10 0 0 1 180 14 H490 A10 10 0 0 1 500 24 V30 Z" fill="#525252"/>
+<text x="180" y="26" font-size="9.5" font-weight="800" fill="#fff">node-a</text>
+<circle cx="482" cy="22" r="2.3" fill="#4ade80"/><circle cx="491" cy="22" r="2.3" fill="#4ade80"/>
+
+<!-- arrows -->
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#lp-a)">
+  <path d="M94 100 V81"/>
+  <path d="M134 50 H175"/>
+  <path d="M250 56 H327"/>
+  <path d="M250 122 H328"/>
+  <path d="M385 122 H457 V109"/>
+  <path d="M418 67 H390"/>
+</g>
+
+<!-- API server -->
+<rect x="50" y="30" width="84" height="48" rx="10" fill="#e85d9e" filter="url(#lp-sh)"/>
+<text x="92" y="58" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">API server</text>
+
+<!-- user + terminal -->
+<g fill="#334155">
+  <circle cx="24" cy="112" r="7"/>
+  <path d="M12 142 Q12 124 24 124 Q36 124 36 142 Z"/>
+</g>
+<rect x="44" y="100" width="100" height="44" rx="6" fill="#1e293b" filter="url(#lp-sh)"/>
+<path d="M44 111 V106 A6 6 0 0 1 50 100 H138 A6 6 0 0 1 144 106 V111 Z" fill="#334155"/>
+<circle cx="51" cy="105.5" r="1.8" fill="#f87171"/><circle cx="57" cy="105.5" r="1.8" fill="#fbbf24"/><circle cx="63" cy="105.5" r="1.8" fill="#4ade80"/>
+<text x="50" y="124" font-size="8.5" font-weight="700" fill="#7ed957" font-family="Menlo, monospace">$ kubectl logs</text>
+<text x="50" y="137" font-size="8.5" font-weight="700" fill="#7ed957" font-family="Menlo, monospace">  -f pod</text>
+
+<!-- kubelet -->
+<rect x="178" y="34" width="70" height="44" rx="10" fill="#41a0f0" filter="url(#lp-sh)"/>
+<text x="213" y="60" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">kubelet</text>
+
+<!-- log file: a document with folded corner -->
+<path d="M331 34 H373 L387 48 V88 H331 Z" fill="#fff" stroke="#64748b" stroke-width="1.5" filter="url(#lp-sh)"/>
+<path d="M373 34 V48 H387" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" stroke-linejoin="round"/>
+<g stroke="#cbd5e1" stroke-width="1.5"><path d="M338 70 H380 M338 76 H380 M338 82 H368"/></g>
+<text x="359" y="62" font-size="9.5" font-weight="800" fill="#334155" text-anchor="middle">0.log</text>
+
+<!-- containerd: CRI plugin writes the log; streaming server not used -->
+<rect x="420" y="36" width="74" height="70" rx="8" fill="#e3f0fc" stroke="#41a0f0" stroke-width="1.5"/>
+<text x="457" y="49" font-size="9.5" font-weight="800" fill="#1f6fbf" text-anchor="middle">containerd</text>
+<rect x="427" y="56" width="60" height="22" rx="6" fill="#41a0f0" filter="url(#lp-sh)"/>
+<text x="457" y="70" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">CRI plugin</text>
+<rect x="427" y="82" width="60" height="18" rx="9" fill="#ececec"/>
+<text x="457" y="94" font-size="7" font-weight="800" fill="#b8c2cf" text-anchor="middle">streaming server</text>
+<g stroke="#e53935" stroke-width="2" stroke-linecap="round"><path d="M485 79 L491 85 M491 79 L485 85"/></g>
+
+<!-- shim -->
+<rect x="331" y="108" width="54" height="28" rx="8" fill="#7ed957" filter="url(#lp-sh)"/>
+<text x="358" y="126" font-size="10" font-weight="800" fill="#1b3a0a" text-anchor="middle">shim</text>
+
+<!-- container -->
+<rect x="200" y="100" width="48" height="44" rx="4" fill="#ff8c4b" filter="url(#lp-sh)"/>
+<g stroke="#ffb27a" stroke-width="2"><path d="M208 104 V140 M216 104 V140 M224 104 V140 M232 104 V140 M240 104 V140"/></g>
+<text x="224" y="126" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle" stroke="#ff8c4b" stroke-width="3" paint-order="stroke">container</text>
+
+<!-- ④ long-lived connection with -f: 2 pipe segments -->
+<g filter="url(#lp-sh)">
+  <rect x="115" y="78" width="10" height="22" rx="5" fill="url(#lp-pipe-v)"/>
+  <ellipse cx="120" cy="83" rx="5" ry="2.5" fill="#d4991c"/>
+  <rect x="134" y="65" width="44" height="10" rx="5" fill="url(#lp-pipe)"/>
+  <ellipse cx="139" cy="70" rx="2.5" ry="5" fill="#d4991c"/>
+</g>
+
+<!-- legend -->
+<rect x="46" y="163" width="30" height="10" rx="5" fill="url(#lp-pipe)" filter="url(#lp-sh)"/>
+<ellipse cx="51" cy="168" rx="2.5" ry="5" fill="#d4991c"/>
+<text x="84" y="171" class="t">④ 加-f時一直開著，持續把新的log傳回來</text>
+<text x="46" y="187" class="d">log檔的位置：/var/log/pods/&lt;namespace&gt;_&lt;pod&gt;_&lt;uid&gt;/&lt;container&gt;/0.log</text>
+
+<!-- arrow labels -->
+<g stroke="#fafafa" stroke-width="3" paint-order="stroke" text-anchor="middle">
+  <text x="88" y="94" class="t" text-anchor="end">① logs -f</text>
+  <text x="154" y="44" class="t">② 轉送</text>
+</g>
+<g stroke="#eeeeee" stroke-width="3" paint-order="stroke" text-anchor="middle">
+  <text x="289" y="50" class="t">③ 直接讀log檔</text>
+  <text x="289" y="68" class="d">不呼叫CRI</text>
+  <text x="289" y="116" class="t">stdout、stderr</text>
+  <text x="421" y="116" class="t">FIFO</text>
+  <text x="404" y="61" class="t">寫入</text>
+</g>
+</svg>

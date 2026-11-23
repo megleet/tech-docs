@@ -76,6 +76,8 @@ Docker社群推動了**OCI標準**，規範了：
 - **Image Spec**：檔案怎麼打包、Layer怎麼疊加、Manifest檔長怎樣。
 - **Runtime Spec**：底層工具（如`runc`）拿到Image（rootfs + `config.json`）後，要建立哪些namespace、mount哪些filesystem、怎麼config cgroup，以及`create` / `start` / `delete`的生命週期。
 
+Kubernetes怎麼照這套規格建container，見[Ch-10的OCI](chap-10-container-runtime.md#ociopen-container-initiative)。
+
 這意味著，不論你在Mac（Docker Desktop）上Build，還是在CI/CD pipeline（GitHub Actions）上Build，產出的Image**都符合同一套規格**。deploy到remote的AWS ECS、Kubernetes或是平價VPS上，底層的Container Runtime（如`containerd`或`cri-o`）都能用完全相同的邏輯把它剖析並run起來。
 
 > [!TIP]
@@ -257,7 +259,7 @@ namespace的隔離有天生上限，所以做法是**疊加機制，或換架構
   - **driver支援**：GPU driver透過`ioctl`這類sys call和kernel溝通。gVisor要自己攔截並forward這些呼叫（nvproxy），只支援部分driver版本；Kata的guest kernel裡也要另外裝一份driver。
   - **performance overhead**：多了一層攔截（gVisor）或virtualization（Kata），sys call和啟動都會變慢。
 
-  所以在runc、gVisor、Kata之間選擇時，要把這些代價和隔離強度放在一起比較。
+  所以在runc、gVisor、Kata之間選擇時，要把這些代價和隔離強度放在一起比較。在Kubernetes裡，每個Pod用RuntimeClass選，見[Ch-10的RuntimeClass](chap-10-container-runtime.md#runtimeclass)。
 
 > [!TIP]
 > 💡 **一句話總結**

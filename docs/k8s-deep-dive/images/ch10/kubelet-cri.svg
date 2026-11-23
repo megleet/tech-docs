@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1356 744" width="1356" height="744" font-family="PingFang TC, Noto Sans CJK TC, Microsoft JhengHei, Helvetica, Arial, sans-serif">
+<defs><filter id="sh" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.22"/></filter><marker id="ar" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="22" markerHeight="22" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#777"/></marker></defs>
+<rect width="1356" height="744" fill="#fafafa"/>
+<text x="678" y="48" text-anchor="middle" font-size="32" font-weight="700" fill="#111">Kubelet與CRI架構</text>
+<text x="678" y="94" text-anchor="middle" font-size="25" font-weight="600" fill="#1f2a44"><tspan fill="#1f6fbf" font-weight="700">流程：</tspan>API server下發Pod → SyncLoop → Pod worker → SyncPod → CRI gRPC → Container runtime</text>
+
+<!-- Management (control plane) -->
+<rect x="30" y="118" width="740" height="214" rx="24" fill="#eeeeee" stroke="#555" stroke-width="3"/>
+<text x="400" y="152" text-anchor="middle" font-size="24" font-weight="600" fill="#555">Management（Control Plane）</text>
+<line x1="310" y1="222" x2="182" y2="222" stroke="#777" stroke-width="5" marker-end="url(#ar)"/>
+<line x1="182" y1="266" x2="310" y2="266" stroke="#777" stroke-width="5" marker-end="url(#ar)"/>
+<line x1="530" y1="246" x2="576" y2="246" stroke="#777" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round" marker-end="url(#ar)"/>
+<circle cx="118" cy="244" r="60" fill="#f0b432" stroke="#d4991c" stroke-width="8" filter="url(#sh)"/>
+<polygon points="142,184 102,162 102,206" fill="#b07a00"/>
+<text x="118" y="251" text-anchor="middle" font-size="19" font-weight="700" fill="#5a3a00">Scheduling</text>
+<text x="246" y="208" text-anchor="middle" font-size="18" font-weight="500" fill="#555">pod, node list</text>
+<text x="246" y="292" text-anchor="middle" font-size="18" font-weight="500" fill="#555">bind</text>
+<rect x="310" y="178" width="220" height="134" rx="22" fill="#e85d9e" filter="url(#sh)"/>
+<text x="420" y="216" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">api-server</text>
+<rect x="345" y="236" width="150" height="52" rx="26" fill="#f9d3e6"/>
+<text x="420" y="270" text-anchor="middle" font-size="23" font-weight="500" fill="#a02a64">Etcd</text>
+<circle cx="666" cy="246" r="80" fill="#7ed957" stroke="#5fbf3c" stroke-width="8" filter="url(#sh)"/>
+<polygon points="690,166 650,144 650,188" fill="#4aa52a"/>
+<text x="666" y="232" text-anchor="middle" font-size="21" font-weight="700" fill="#1b3a0a">Workloads</text>
+<text x="666" y="259" text-anchor="middle" font-size="21" font-weight="700" fill="#1b3a0a">Orchestration</text>
+<text x="666" y="284" text-anchor="middle" font-size="13" font-weight="700" fill="#2f5d1c">在controller manager中</text>
+
+<!-- API server → kubelet -->
+<path d="M420,312 V406" fill="none" stroke="#777" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="436" y="366" font-size="22" font-weight="600" fill="#444">pod（watch）</text>
+
+<!-- kubelet -->
+<rect x="30" y="410" width="560" height="248" rx="24" fill="#eaf3fc" stroke="#41a0f0" stroke-width="3"/>
+<text x="54" y="444" font-size="26" font-weight="700" fill="#173a6b">kubelet</text>
+<line x1="206" y1="556" x2="246" y2="556" stroke="#777" stroke-width="5" marker-end="url(#ar)"/>
+<text x="226" y="540" text-anchor="middle" font-size="20" font-weight="600" fill="#444">pod</text>
+<line x1="374" y1="556" x2="418" y2="556" stroke="#777" stroke-width="5" marker-end="url(#ar)"/>
+<text x="396" y="540" text-anchor="middle" font-size="18" font-weight="600" fill="#444">呼叫</text>
+<circle cx="132" cy="556" r="74" fill="#41a0f0" stroke="#2b83d1" stroke-width="8" filter="url(#sh)"/>
+<polygon points="156,482 116,460 116,504" fill="#1f6fbf"/>
+<text x="132" y="554" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">SyncLoop</text>
+<text x="132" y="582" text-anchor="middle" font-size="18" font-weight="500" fill="#fff">主迴圈</text>
+<rect x="266" y="480" width="112" height="132" rx="16" fill="#cfc3f8"/>
+<rect x="258" y="488" width="112" height="132" rx="16" fill="#ad98f4"/>
+<rect x="250" y="496" width="112" height="132" rx="16" fill="#8e6cf0"/>
+<text x="306" y="550" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">Pod</text>
+<text x="306" y="576" text-anchor="middle" font-size="21" font-weight="700" fill="#fff">workers</text>
+<text x="306" y="604" text-anchor="middle" font-size="14" font-weight="600" fill="#ece7ff">每個Pod一個</text>
+<polygon points="440,508 574,508 558,604 424,604" fill="#26b5a0" stroke="#26b5a0" stroke-width="6" stroke-linejoin="round" filter="url(#sh)"/>
+<text x="498" y="552" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">GenericRuntime</text>
+<text x="498" y="580" text-anchor="middle" font-size="18" font-weight="500" fill="#fff">SyncPod</text>
+<text x="498" y="626" text-anchor="middle" font-size="13" font-weight="600" fill="#0f7465">kubelet裡只有一個</text>
+
+<!-- CRI arrow + CRI Spec line -->
+<line x1="572" y1="556" x2="858" y2="556" stroke="#777" stroke-width="5" marker-end="url(#ar)"/>
+<line x1="620" y1="388" x2="620" y2="704" stroke="#e53935" stroke-width="4"/>
+<text x="620" y="732" text-anchor="middle" font-size="27" font-weight="700" fill="#e53935" text-decoration="underline">CRI Spec</text>
+<text x="620" y="362" text-anchor="middle" font-size="18" font-weight="700" fill="#e53935" stroke="#fafafa" stroke-width="6" paint-order="stroke">CRI gRPC</text>
+<text x="620" y="380" text-anchor="middle" font-size="13" font-weight="500" fill="#e53935" stroke="#fafafa" stroke-width="5" paint-order="stroke">unix socket</text>
+<!-- CRI services -->
+<rect x="630" y="456" width="198" height="146" rx="12" fill="#fff0f0" stroke="#e03131" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="729" y="450" text-anchor="middle" font-size="16" font-weight="800" fill="#c92a2a" stroke="#fafafa" stroke-width="5" paint-order="stroke">RuntimeService</text>
+<rect x="630" y="606" width="198" height="74" rx="12" fill="#fff0f0" stroke="#e03131" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="729" y="698" text-anchor="middle" font-size="16" font-weight="800" fill="#c92a2a" stroke="#fafafa" stroke-width="5" paint-order="stroke">ImageService</text>
+<rect x="638" y="466" width="182" height="40" rx="20" fill="#e03131"/>
+<text x="729" y="493" text-anchor="middle" font-size="21" font-weight="500" fill="#fff">Sandbox</text>
+<text x="729" y="522" text-anchor="middle" font-size="17" font-weight="500" fill="#444">Create · Delete · List</text>
+<rect x="638" y="536" width="182" height="40" rx="20" fill="#e03131"/>
+<text x="729" y="563" text-anchor="middle" font-size="21" font-weight="500" fill="#fff">Container</text>
+<text x="729" y="592" text-anchor="middle" font-size="17" font-weight="500" fill="#444">Create · Start · Exec</text>
+<rect x="638" y="616" width="182" height="40" rx="20" fill="#e03131"/>
+<text x="729" y="643" text-anchor="middle" font-size="21" font-weight="500" fill="#fff">Image</text>
+<text x="729" y="672" text-anchor="middle" font-size="17" font-weight="500" fill="#444">Pull · List</text>
+
+<!-- Container runtime -->
+<rect x="862" y="388" width="466" height="298" rx="24" fill="#eeeeee" stroke="#555" stroke-width="3"/>
+<text x="1095" y="422" text-anchor="middle" font-size="24" font-weight="600" fill="#555">Container runtime</text>
+<rect x="870" y="438" width="194" height="168" rx="18" fill="#e3f0fc" stroke="#41a0f0" stroke-width="3"/>
+<text x="967" y="468" text-anchor="middle" font-size="19" font-weight="700" fill="#1f6fbf">high-level runtime</text>
+<text x="967" y="488" text-anchor="middle" font-size="13" font-weight="600" fill="#1f6fbf">（CRI implementation）</text>
+<rect x="894" y="494" width="146" height="46" rx="23" fill="#41a0f0"/>
+<text x="967" y="525" text-anchor="middle" font-size="21" font-weight="500" fill="#fff">containerd</text>
+<rect x="894" y="548" width="146" height="46" rx="23" fill="#7ed957"/>
+<text x="967" y="579" text-anchor="middle" font-size="21" font-weight="500" fill="#1b3a0a">CRI-O</text>
+<line x1="1064" y1="556" x2="1104" y2="556" stroke="#777" stroke-width="5" marker-end="url(#ar)"/>
+<rect x="1108" y="438" width="206" height="236" rx="18" fill="#ffeedd" stroke="#ff8c4b" stroke-width="3"/>
+<text x="1211" y="468" text-anchor="middle" font-size="19" font-weight="700" fill="#c2570f">low-level runtime</text>
+<rect x="1122" y="484" width="178" height="48" rx="24" fill="#2dc4b2"/>
+<text x="1211" y="516" text-anchor="middle" font-size="21" font-weight="500" fill="#06403a">runc</text>
+<rect x="1122" y="540" width="178" height="48" rx="24" fill="#f0b432"/>
+<text x="1211" y="572" text-anchor="middle" font-size="21" font-weight="500" fill="#5a3a00">Kata</text>
+<rect x="1122" y="596" width="178" height="48" rx="24" fill="#ff8c4b"/>
+<text x="1211" y="628" text-anchor="middle" font-size="21" font-weight="500" fill="#fff">gVisor</text>
+<text x="1211" y="664" text-anchor="middle" font-size="14" font-weight="600" fill="#c2570f">（沙箱：RuntimeClass）</text>
+</svg>

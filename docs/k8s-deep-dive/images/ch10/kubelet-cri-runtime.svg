@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 8 306 202" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="kr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e8590c"/></marker></defs>
+<rect x="34" y="8" width="306" height="202" fill="#ffffff"/>
+
+<!-- kubelet -->
+<rect x="40" y="14" width="140" height="30" rx="7" fill="#c0392b"/>
+<text x="110" y="33" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">kubelet</text>
+<text x="196" y="27" font-size="10" font-weight="800" fill="#334155">業主</text>
+<text x="196" y="39" font-size="8" font-weight="600" fill="#94a3b8">決定要蓋哪幾間</text>
+
+<!-- CRI -->
+<path d="M110 44 V60" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#kr-a)"/>
+<text x="102" y="56" font-size="10" font-weight="800" fill="#334155" text-anchor="end">CRI</text>
+<text x="196" y="57" font-size="10" font-weight="800" fill="#334155">建築施工規範</text>
+<text x="196" y="69" font-size="8" font-weight="600" fill="#94a3b8">業主和營造公司都照這套規範</text>
+
+<!-- container runtime -->
+<rect x="40" y="66" width="140" height="82" rx="8" fill="#fff4e6" stroke="#f2a65a" stroke-width="1.3"/>
+<text x="48" y="80" font-size="10.5" font-weight="800" fill="#c2410c">container runtime</text>
+<rect x="48" y="86" width="124" height="18" rx="5" fill="#ea7a12"/>
+<text x="110" y="99" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">containerd / CRI-O</text>
+<rect x="48" y="126" width="124" height="16" rx="5" fill="#f29a2e"/>
+<text x="110" y="138" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">runc / Kata / gVisor</text>
+<text x="196" y="86" font-size="10" font-weight="800" fill="#334155">營造公司</text>
+<text x="196" y="98" font-size="8" font-weight="600" fill="#94a3b8">接案、備料：pull image、rootfs</text>
+<text x="196" y="109" font-size="8" font-weight="600" fill="#94a3b8">照規範施工就能接，換一家不用改</text>
+<path d="M110 104 V122" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#kr-a)"/>
+<text x="102" y="117" font-size="9.5" font-weight="800" fill="#334155" text-anchor="end">OCI</text>
+<text x="196" y="121" font-size="8" font-weight="600" fill="#94a3b8">OCI：交給工人的設計圖</text>
+<text x="196" y="138" font-size="8" font-weight="600" fill="#94a3b8">runc、Kata、gVisor：打造隔間的工人</text>
+<text x="196" y="148" font-size="8" font-weight="600" fill="#94a3b8">不同工法，由RuntimeClass選</text>
+
+<!-- create -->
+<path d="M110 148 V166" fill="none" stroke="#e8590c" stroke-width="2" marker-end="url(#kr-a)"/>
+<text x="102" y="161" font-size="10" font-weight="800" fill="#334155" text-anchor="end">建立</text>
+
+<!-- containers -->
+<rect x="40" y="170" width="66" height="32" rx="7" fill="#f06a9b"/>
+<text x="73" y="184" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">container</text>
+<text x="73" y="196" font-size="8" font-weight="700" fill="#fff" text-anchor="middle">process</text>
+<rect x="114" y="170" width="66" height="32" rx="7" fill="#f6c443"/>
+<text x="147" y="184" font-size="9.5" font-weight="800" fill="#6b4a00" text-anchor="middle">container</text>
+<text x="147" y="196" font-size="8" font-weight="700" fill="#6b4a00" text-anchor="middle">process</text>
+<text x="196" y="173" font-size="10" font-weight="800" fill="#334155">住戶＋為他隔出的apartment</text>
+<text x="196" y="185" font-size="8" font-weight="600" fill="#94a3b8">住戶就是host上的一個process</text>
+<text x="196" y="196" font-size="8" font-weight="600" fill="#94a3b8">住戶搬走，apartment就拆掉</text>
+
+</svg>

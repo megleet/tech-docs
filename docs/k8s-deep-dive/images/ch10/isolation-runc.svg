@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 2 192 176" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><style>.t{font-size:7.5px;font-weight:800;fill:#0f172a}.d{font-size:6.5px;font-weight:600;fill:#94a3b8}.h{font-size:10px;font-weight:800;fill:#0f172a}.hd{font-size:7px;font-weight:600;fill:#64748b}</style>
+<marker id="iso-r-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect x="4" y="2" width="192" height="176" fill="#fafafa"/>
+<text x="100" y="13" class="h" text-anchor="middle">runc</text>
+<text x="100" y="24" class="hd" text-anchor="middle">隔離的只是視圖</text>
+<rect x="8" y="32" width="88" height="34" rx="6" fill="#f0f0f0" stroke="#a3a3a3" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="14" y="40" font-size="6.5" font-weight="700" fill="#737373">Pod A</text>
+<rect x="16" y="44" width="72" height="16" rx="5" fill="#3b9cf0"/>
+<text x="52.0" y="55.0" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">app</text>
+<path d="M30 60 V136" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#iso-r-a)"/>
+<g stroke="#fafafa" stroke-width="2.5" paint-order="stroke"><text x="34" y="98" class="t">sys call</text><text x="34" y="105.5" class="d">直接進host kernel</text></g>
+<rect x="104" y="32" width="88" height="34" rx="6" fill="#f0f0f0" stroke="#a3a3a3" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="110" y="40" font-size="6.5" font-weight="700" fill="#737373">Pod B</text>
+<rect x="112" y="44" width="72" height="16" rx="5" fill="#3b9cf0"/>
+<text x="148.0" y="55.0" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">app</text>
+<path d="M126 60 V136" stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#iso-r-a)"/>
+<g stroke="#fafafa" stroke-width="2.5" paint-order="stroke"><text x="130" y="98" class="t">sys call</text><text x="130" y="105.5" class="d">直接進host kernel</text></g>
+<rect x="8" y="138" width="184" height="22" rx="5" fill="#fb8c4e"/>
+<text x="100.0" y="152.0" font-size="8" font-weight="800" fill="#fff" text-anchor="middle">host kernel</text>
+<text x="100" y="172" class="d" text-anchor="middle">所有Pod共用一個kernel：一個漏洞，全部受影響</text>
+</svg>

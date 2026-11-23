@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 426 166" font-family="PingFang TC, Noto Sans CJK TC, Helvetica, Arial, sans-serif">
+<defs>
+  <style>.t{font-size:9.5px;font-weight:800;fill:#0f172a}.d{font-size:8px;font-weight:600;fill:#94a3b8}</style>
+  <marker id="cc-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+  <filter id="cc-sh" x="-10%" y="-20%" width="130%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.18"/></filter>
+</defs>
+<rect x="8" y="6" width="426" height="166" fill="#fafafa"/>
+
+<!-- Node frame -->
+<rect x="112" y="12" width="318" height="154" rx="12" fill="#eeeeee" stroke="#525252" stroke-width="1.3"/>
+<path d="M112 28 V24 A12 12 0 0 1 124 12 H418 A12 12 0 0 1 430 24 V28 Z" fill="#525252"/>
+<text x="122" y="24" font-size="9.5" font-weight="800" fill="#fff">node-a</text>
+<circle cx="412" cy="20" r="2.3" fill="#4ade80"/><circle cx="421" cy="20" r="2.3" fill="#4ade80"/>
+
+<!-- API server outside, link broken -->
+<path d="M84 54 H128" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#cc-a)"/>
+<rect x="16" y="36" width="68" height="36" rx="8" fill="#e85d9e" filter="url(#cc-sh)"/>
+<text x="50" y="58" font-size="10.5" font-weight="800" fill="#fff" text-anchor="middle">API server</text>
+<g stroke="#e53935" stroke-width="2.5" stroke-linecap="round"><path d="M94 48 L106 60 M106 48 L94 60"/></g>
+
+<!-- CRI line -->
+<path d="M238 42 V160" stroke="#e53935" stroke-width="2.5"/>
+<text x="238" y="39" font-size="10.5" font-weight="800" fill="#e53935" text-anchor="middle" stroke="#eeeeee" stroke-width="3" paint-order="stroke">CRI</text>
+
+<!-- arrows -->
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#cc-a)">
+  <path d="M222 54 H294"/>
+  <path d="M222 106 H230 Q238 106 242 98 L246 82 Q248 72 256 72 H294"/>
+  <path d="M336 80 V96"/>
+  <path d="M336 120 V136"/>
+</g>
+
+<!-- kubelet -->
+<rect x="130" y="36" width="92" height="36" rx="8" fill="#41a0f0" filter="url(#cc-sh)"/>
+<text x="176" y="58" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">kubelet</text>
+
+<!-- crictl: a terminal on the Node, operated by a user over ssh -->
+<rect x="130" y="82" width="92" height="42" rx="6" fill="#1e293b" filter="url(#cc-sh)"/>
+<path d="M130 93 V88 A6 6 0 0 1 136 82 H216 A6 6 0 0 1 222 88 V93 Z" fill="#334155"/>
+<circle cx="137" cy="87.5" r="1.8" fill="#f87171"/><circle cx="143" cy="87.5" r="1.8" fill="#fbbf24"/><circle cx="149" cy="87.5" r="1.8" fill="#4ade80"/>
+<text x="136" y="105" font-size="9" font-weight="700" fill="#b9a6ff" font-family="Menlo, monospace">$ crictl ps</text>
+<text x="136" y="118" font-size="8" font-weight="700" fill="#cbd5e1" font-family="Menlo, monospace">在Node上執行</text>
+<g fill="#334155">
+  <circle cx="48" cy="92" r="7"/>
+  <path d="M36 122 Q36 104 48 104 Q60 104 60 122 Z"/>
+</g>
+<path d="M64 106 H126" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" fill="none" marker-end="url(#cc-a)"/>
+<text x="92" y="100" class="t" text-anchor="middle" stroke="#fafafa" stroke-width="3" paint-order="stroke">ssh</text>
+<g font-size="8" font-weight="700" text-anchor="middle">
+  <rect x="130" y="130" width="44" height="13" rx="6.5" fill="#e9e4fb"/><text x="152" y="139.5" fill="#5a3bc0">pods</text>
+  <rect x="178" y="130" width="44" height="13" rx="6.5" fill="#e9e4fb"/><text x="200" y="139.5" fill="#5a3bc0">ps</text>
+  <rect x="130" y="146" width="44" height="13" rx="6.5" fill="#e9e4fb"/><text x="152" y="155.5" fill="#5a3bc0">images</text>
+  <rect x="178" y="146" width="44" height="13" rx="6.5" fill="#e9e4fb"/><text x="200" y="155.5" fill="#5a3bc0">exec</text>
+</g>
+
+<!-- containerd (high-level runtime) -->
+<rect x="296" y="36" width="80" height="44" rx="8" fill="#e3f0fc" stroke="#41a0f0" stroke-width="1.5"/>
+<text x="336" y="50" font-size="11" font-weight="800" fill="#1f6fbf" text-anchor="middle">containerd</text>
+<text x="336" y="63" font-size="8" font-weight="600" fill="#1f6fbf" text-anchor="middle">high-level runtime</text>
+<text x="336" y="75" font-size="8" font-weight="600" fill="#5b8fc7" text-anchor="middle">CRI implementation</text>
+
+<!-- shim (under containerd) -->
+<rect x="310" y="98" width="52" height="22" rx="7" fill="#7ed957" filter="url(#cc-sh)"/>
+<text x="336" y="113" font-size="10.5" font-weight="800" fill="#1b3a0a" text-anchor="middle">shim</text>
+
+<!-- containers (under shim) -->
+<g font-size="9" font-weight="800" text-anchor="middle" fill="#fff">
+  <rect x="250" y="138" width="40" height="20" rx="6" fill="#94a3b8"/><text x="270" y="151.5">pause</text>
+  <rect x="294" y="138" width="62" height="20" rx="6" fill="#ff8c4b"/><text x="325" y="151.5">container A</text>
+  <rect x="360" y="138" width="62" height="20" rx="6" fill="#ff8c4b"/><text x="391" y="151.5">container B</text>
+</g>
+
+<!-- labels -->
+<g stroke="#eeeeee" stroke-width="3" paint-order="stroke">
+  <text x="266" y="49" class="t" text-anchor="middle">正常時</text>
+  <text x="252" y="94" class="t" style="fill:#5a3bc0">除錯時</text>
+  <text x="252" y="104" class="d">直接下指令</text>
+  <text x="252" y="114" class="d">像扮演kubelet</text>
+</g>
+<text x="100" y="42" class="d" text-anchor="middle" stroke="#fafafa" stroke-width="3" paint-order="stroke">連不上時</text>
+</svg>

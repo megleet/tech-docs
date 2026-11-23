@@ -42,6 +42,9 @@
   --doc-pod-p: #b8336f;  --doc-pod-hi: #5b4fe9;  --doc-pod-lo: #64748b;  --doc-pod-v: #7b8aa1;
   /* GPU Node components, same colors as images/ch08/gpu-node-components.svg */
   --doc-gpu-plugin: #0f766e;  --doc-gpu-driver: #7e22ce;  --doc-gpu-toolkit: #5b4fe9;
+  /* Bright palette names, same colors as images/ch10/kubelet-syncloop.svg */
+  --doc-c-orange: #ea6c25;  --doc-c-purple: #7c5ce6;  --doc-c-green: #4caf2a;
+  --doc-c-gold: #c9900a;  --doc-c-teal: #139e8e;  --doc-c-pink: #e0408a;
   /* Analogy after a point: <span class="analogy">…</span> */
   --doc-analogy: #7a8394;      --doc-analogy-bg: #eceff3;
 }
@@ -88,6 +91,8 @@
   --doc-status-unresolvable: #b794f6;  --doc-status-error: #fb8a5c;
   --doc-pod-p: #f08bb8;  --doc-pod-hi: #a9a3ff;  --doc-pod-lo: #a3b1c6;  --doc-pod-v: #8b97aa;
   --doc-gpu-plugin: #2dd4bf;  --doc-gpu-driver: #c084fc;  --doc-gpu-toolkit: #a9a3ff;
+  --doc-c-orange: #ffa36e;  --doc-c-purple: #b3a1ff;  --doc-c-green: #9be27a;
+  --doc-c-gold: #f6c95a;  --doc-c-teal: #5ee0cf;  --doc-c-pink: #ff8cc0;
 }
 
 /* **Bold**: ordinary emphasis stays in the body text color */
@@ -255,8 +260,10 @@
   white-space: nowrap;
 }
 
-/* Keep one inline code from breaking anywhere: `nodeName: node-a`{ .nowrap } */
-.md-typeset code.nowrap {
+/* Keep one inline element from breaking anywhere: `nodeName: node-a`{ .nowrap }, **container的變化**{ .nowrap } */
+.md-typeset code.nowrap,
+.md-typeset strong.nowrap,
+.md-typeset span.nowrap {
   white-space: nowrap;
 }
 
@@ -652,6 +659,15 @@
 .md-typeset .doc-gpu-num.doc-gpu-driver { background: var(--doc-gpu-driver); color: #fff; }
 .md-typeset .doc-gpu-num.doc-gpu-toolkit { background: var(--doc-gpu-toolkit); color: #fff; }
 
+/* Names colored like their shape in a bright diagram: <span class="doc-c doc-c-orange">Probe Manager</span> */
+.md-typeset .doc-c { font-weight: 700; white-space: nowrap; }
+.md-typeset .doc-c-orange { color: var(--doc-c-orange); }
+.md-typeset .doc-c-purple { color: var(--doc-c-purple); }
+.md-typeset .doc-c-green  { color: var(--doc-c-green); }
+.md-typeset .doc-c-gold   { color: var(--doc-c-gold); }
+.md-typeset .doc-c-teal   { color: var(--doc-c-teal); }
+.md-typeset .doc-c-pink   { color: var(--doc-c-pink); }
+
 /* A short note under a group tag: <br><span class="doc-group-note">…</span> */
 .md-typeset .doc-group-note {
   font-size: 0.85em;
@@ -842,4 +858,18 @@
   .md-typeset:has([data-link-icons]) > ul > li {
     break-inside: avoid;
   }
+}
+
+/* Important callout (> [!IMPORTANT]): looks like a warning box (orange, warning icon),
+   but keeps the title "Important" */
+.md-typeset .admonition.important {
+  background-color: #ff91001a;
+}
+.md-typeset .important > .admonition-title {
+  background-color: transparent;
+}
+.md-typeset .important > .admonition-title::before {
+  background-color: #ff9100;
+  -webkit-mask-image: var(--md-admonition-icon--warning);
+  mask-image: var(--md-admonition-icon--warning);
 }

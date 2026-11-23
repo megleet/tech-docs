@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 6 372 98" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><style>.t{font-size:9px;font-weight:800;fill:#0f172a}.d{font-size:7.5px;font-weight:600;fill:#94a3b8}</style>
+<marker id="cr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect x="6" y="6" width="372" height="98" fill="#ffffff"/>
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#cr-a)">
+  <path d="M74 32 H103"/>
+  <path d="M186 32 H239"/>
+  <path d="M269 44 V71"/>
+  <path d="M196 86 H239"/>
+  <path d="M296 86 H315"/>
+</g>
+<path d="M345 44 V72" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 2.5" fill="none"/>
+<!-- row 1 -->
+<rect x="10" y="20" width="64" height="24" rx="6" fill="#e5609f"/>
+<text x="42" y="35.5" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">kubelet</text>
+<rect x="106" y="16" width="80" height="32" rx="6" fill="#3b9cf0"/>
+<text x="146" y="30" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle">containerd</text>
+<text x="146" y="41" font-size="7" font-weight="600" fill="#dbeafe" text-anchor="middle">CRI內建、管image</text>
+<rect x="242.0" y="16" width="130" height="28" rx="6" fill="#7fd65c"/>
+<text x="307.0" y="34" font-size="8.5" font-weight="800" fill="#14320a" text-anchor="middle">containerd-shim-runc-v2</text>
+<!-- row 2 -->
+<rect x="112" y="74" width="84" height="24" rx="4" fill="#f5f5f5" stroke="#a3a3a3" stroke-width="1.2"/>
+<text x="154" y="84.5" font-size="7.5" font-weight="800" fill="#404040" text-anchor="middle">OCI bundle</text>
+<text x="154" y="94" font-size="6.8" font-weight="600" fill="#737373" text-anchor="middle">config.json＋rootfs</text>
+<rect x="242.0" y="74" width="54" height="24" rx="6" fill="#f2b632" stroke="#a16207" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text x="269.0" y="89.5" font-size="9.5" font-weight="800" fill="#4a3000" text-anchor="middle">runc</text>
+<rect x="318.0" y="74" width="54" height="24" rx="6" fill="#fb8c4e"/>
+<text x="345.0" y="84.5" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">container</text>
+<text x="345.0" y="94" font-size="7.5" font-weight="800" fill="#fff" text-anchor="middle">process</text>
+<!-- labels -->
+<g stroke="#ffffff" stroke-width="3" paint-order="stroke">
+  <text x="88.5" y="27" class="t" text-anchor="middle">CRI</text>
+  <text x="212.5" y="27" class="d" text-anchor="middle">每個Pod一個</text>
+  <text x="263.0" y="62" class="t" text-anchor="end">呼叫</text>
+  <text x="217.5" y="83" class="d" text-anchor="middle">讀</text>
+  <text x="306.0" y="70" class="d" text-anchor="middle">建完</text>
+  <text x="306.0" y="78" class="d" text-anchor="middle">就結束</text>
+  <text x="339" y="62" class="d" text-anchor="end">parent</text>
+</g>
+</svg>

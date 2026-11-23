@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 6 436 182" font-family="PingFang TC, Noto Sans CJK TC, Helvetica, Arial, sans-serif">
+<defs>
+  <style>.t{font-size:9.5px;font-weight:800;fill:#0f172a}.d{font-size:8px;font-weight:600;fill:#94a3b8}</style>
+  <marker id="se-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+  <filter id="se-sh" x="-10%" y="-20%" width="130%" height="160%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.18"/></filter>
+  <linearGradient id="se-pipe" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f8cf6a"/><stop offset="0.5" stop-color="#f2b632"/><stop offset="1" stop-color="#d4991c"/></linearGradient>
+  <linearGradient id="se-pipe-v" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f8cf6a"/><stop offset="0.5" stop-color="#f2b632"/><stop offset="1" stop-color="#d4991c"/></linearGradient>
+</defs>
+<rect x="8" y="6" width="436" height="182" fill="#fafafa"/>
+
+<!-- Node: a server frame -->
+<rect x="170" y="14" width="266" height="138" rx="10" fill="#eeeeee" stroke="#525252" stroke-width="1.3"/>
+<path d="M170 30 V24 A10 10 0 0 1 180 14 H426 A10 10 0 0 1 436 24 V30 Z" fill="#525252"/>
+<text x="180" y="26" font-size="9.5" font-weight="800" fill="#fff">node-a</text>
+<circle cx="418" cy="22" r="2.3" fill="#4ade80"/><circle cx="427" cy="22" r="2.3" fill="#4ade80"/>
+
+
+<!-- arrows -->
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#se-a)">
+  <path d="M94 100 V81"/>
+  <path d="M134 50 H175"/>
+  <path d="M248 44 H311"/>
+  <path d="M314 58 H251"/>
+  <path d="M334 112 V116 Q334 120 330 120 H303"/>
+  <path d="M244 120 H231"/>
+</g>
+
+<!-- API server -->
+<rect x="50" y="30" width="84" height="48" rx="10" fill="#e85d9e" filter="url(#se-sh)"/>
+<text x="92" y="58" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">API server</text>
+
+<!-- user + terminal (under API server) -->
+<g fill="#334155">
+  <circle cx="24" cy="112" r="7"/>
+  <path d="M12 142 Q12 124 24 124 Q36 124 36 142 Z"/>
+</g>
+<rect x="44" y="100" width="100" height="44" rx="6" fill="#1e293b" filter="url(#se-sh)"/>
+<path d="M44 111 V106 A6 6 0 0 1 50 100 H138 A6 6 0 0 1 144 106 V111 Z" fill="#334155"/>
+<circle cx="51" cy="105.5" r="1.8" fill="#f87171"/><circle cx="57" cy="105.5" r="1.8" fill="#fbbf24"/><circle cx="63" cy="105.5" r="1.8" fill="#4ade80"/>
+<text x="50" y="124" font-size="8.5" font-weight="700" fill="#7ed957" font-family="Menlo, monospace">$ kubectl exec</text>
+<text x="50" y="137" font-size="8.5" font-weight="700" fill="#7ed957" font-family="Menlo, monospace">  -it pod -- sh</text>
+
+<!-- kubelet -->
+<rect x="178" y="34" width="70" height="44" rx="10" fill="#41a0f0" filter="url(#se-sh)"/>
+<text x="213" y="60" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">kubelet</text>
+
+<!-- containerd with streaming server -->
+<rect x="314" y="36" width="114" height="76" rx="10" fill="#e3f0fc" stroke="#41a0f0" stroke-width="1.5"/>
+<text x="371" y="50" font-size="10" font-weight="800" fill="#1f6fbf" text-anchor="middle">containerd</text>
+<rect x="324" y="58" width="94" height="44" rx="22" fill="#f2b632"/>
+<text x="371" y="77" font-size="9.5" font-weight="800" fill="#4a3000" text-anchor="middle">streaming</text>
+<text x="371" y="90" font-size="9.5" font-weight="800" fill="#4a3000" text-anchor="middle">server</text>
+
+<!-- ⑤ long-lived connection: 3 segments chained -->
+<g filter="url(#se-sh)">
+  <rect x="115" y="78" width="10" height="22" rx="5" fill="url(#se-pipe-v)"/>
+  <ellipse cx="120" cy="83" rx="5" ry="2.5" fill="#d4991c"/>
+  <rect x="134" y="65" width="44" height="10" rx="5" fill="url(#se-pipe)"/>
+  <ellipse cx="139" cy="70" rx="2.5" ry="5" fill="#d4991c"/>
+  <rect x="248" y="65" width="78" height="10" rx="5" fill="url(#se-pipe)"/>
+  <ellipse cx="253" cy="70" rx="2.5" ry="5" fill="#d4991c"/>
+</g>
+
+
+<!-- shim (under kubelet) -->
+<rect x="246" y="96" width="54" height="32" rx="8" fill="#7ed957" filter="url(#se-sh)"/>
+<text x="273" y="116" font-size="10" font-weight="800" fill="#1b3a0a" text-anchor="middle">shim</text>
+
+<!-- container: a box with ridges -->
+<rect x="180" y="90" width="48" height="44" rx="4" fill="#ff8c4b" filter="url(#se-sh)"/>
+<g stroke="#ffb27a" stroke-width="2"><path d="M188 94 V130 M196 94 V130 M204 94 V130 M212 94 V130 M220 94 V130"/></g>
+<text x="204" y="110" font-size="8.5" font-weight="800" fill="#fff" text-anchor="middle" stroke="#ff8c4b" stroke-width="3" paint-order="stroke">container</text>
+<text x="204" y="124" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" stroke="#ff8c4b" stroke-width="3" paint-order="stroke">跑sh</text>
+
+<!-- legend for ⑤ -->
+<rect x="46" y="167" width="30" height="10" rx="5" fill="url(#se-pipe)" filter="url(#se-sh)"/>
+<ellipse cx="51" cy="172" rx="2.5" ry="5" fill="#d4991c"/>
+<text x="84" y="175" class="t">⑤ long-lived connection：3條各自的connection串起來，stdin、stdout來回傳</text>
+
+<!-- arrow labels -->
+<g stroke="#fafafa" stroke-width="3" paint-order="stroke" text-anchor="middle">
+  <text x="88" y="94" class="t" text-anchor="end">① exec</text>
+  <text x="154" y="44" class="t">② 轉送</text>
+</g>
+<g stroke="#eeeeee" stroke-width="3" paint-order="stroke" text-anchor="middle">
+  <text x="280" y="39" class="t">③ CRI Exec</text>
+  <text x="282" y="54.5" class="t">④ 回傳URL</text>
+  <text x="368" y="132" class="t">⑥ 透過shim執行sh</text>
+  <text x="368" y="144" class="d">用pipe傳stdin、stdout</text>
+</g>
+</svg>

@@ -26,6 +26,8 @@ kubelet是Node上最核心的組件。它本身不直接操作container：Node�
 | **CNI**<br />Container Network Interface | 呼叫網路plugin，替container設定網路                                                                                 | *🔶 執行plugin binary*，config以JSON從stdin傳入，結果以JSON從stdout傳回<br />**container runtime → CNI plugin**                    | Calico、Flannel、Cilium |
 | **OCI**<br />Open Container Initiative   | container runtime依OCI規格呼叫runc，由runc和Linux互動：把CRI請求翻譯成對Linux的操作，例如建立namespace、設定cgroups | *🔶 執行`runc` binary*，container的config（process、ns、mounts、cgroups等）寫在`config.json`<br />**container runtime → runc** | runc                    |
 
+CRI和OCI怎麼運作，見[Ch-10的CRI](chap-10-container-runtime.md#cricontainer-runtime-interface)和[OCI](chap-10-container-runtime.md#ociopen-container-initiative)。
+
 ***Device Plugin特別重要***：它是Kubernetes管理GPU的主要方式，做機器學習訓練、高效能運算時一定要關注。
 
 ✅ gRPC　🔶 執行binary
@@ -154,7 +156,7 @@ containerd
    └── kata-runtime   <-- runtimeClassName: kata的Pod
 ```
 
-所以[Ch-2](chap-2-container-fs-security.md#container隔離的limit與solution)講的gVisor和Kata，可以和一般的runc混用在同一個cluster，甚至同一個Node上。
+所以[Ch-2](chap-2-container-fs-security.md#container隔離的limit與solution)講的gVisor和Kata，可以和一般的runc混用在同一個cluster，甚至同一個Node上，見[Ch-10的RuntimeClass](chap-10-container-runtime.md#runtimeclass)。
 
 - **containerd-shim**：每個Pod或container都有一個自己的shim process。它是輔助的process，不是另一個runtime。
 - **Node上裝了Docker**：可以和containerd並存。Kubernetes 1.24之後kubelet不再內建支援Docker，所以不會影響Pod；如果真的要用Docker，要另外裝cri-dockerd。
