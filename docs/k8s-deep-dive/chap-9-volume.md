@@ -450,7 +450,7 @@ spec:
 我們在Ch-5已經看過PVC和PV的基本用法：
 
 - **PVC是開發者寫的**：***PVC 是 Pod 所希望使用的持久化volume的属性描述***。只寫要多大、怎麼存取（`accessModes`），Pod的`volumes`用`claimName`引用它，見[Ch-5的PVC](chap-5-container-orchestration-controller.md#pvc開發者只要兩步)。
-- **PV是管理cluster的人提供的**：***PV是持久化volume實現***。寫清楚storage怎麼做到，例如用哪個CSI driver、哪個pool、Volume 的类型、挂载目录、远程存储服务器地址等。其中**CSI（Container Storage Interface）**是Kubernetes和storage系統之間的**標準介面**，每種storage各自implement一個**CSI driver**，見[Ch-5的PV](chap-5-container-orchestration-controller.md#pv管理cluster的人提供implementation)。
+- **PV是管理cluster的人提供的**：***PV是持久化volume的implementation***。寫清楚storage怎麼做到，例如用哪個CSI driver、哪個pool、Volume 的类型、挂载目录、远程存储服务器地址等。其中**CSI（Container Storage Interface）**是Kubernetes和storage系統之間的**標準介面**，每種storage各自implement一個**CSI driver**，見[Ch-5的PV](chap-5-container-orchestration-controller.md#pv管理cluster的人提供implementation)。
 - **StorageClass是管理cluster的人建的**：***StorageClass是建PV的template***。PVC和PV靠同一個`storageClassName`配對；Kubernetes還能依PVC和StorageClass自動建PV（dynamic provisioning），實務上大多這樣用。大多數cluster安裝時就帶一個default StorageClass（例如kind的`standard`），PVC沒寫`storageClassName`就用它，見[StorageClass](#-3-如何使用storageclass自動建立pv)。
 
 > [!NOTE]

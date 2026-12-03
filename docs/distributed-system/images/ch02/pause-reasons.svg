@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466 108" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c99a00"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f9d76"/></marker>
+    <pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#eceef2"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#b7bcc6" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="466" height="108" fill="#f7f7f9"/>
+
+  <!-- cards -->
+  <g fill="#ffffff" stroke="#e3e1ea">
+    <rect x="4" y="4" width="110" height="100" rx="8"/>
+    <rect x="120" y="4" width="110" height="100" rx="8"/>
+    <rect x="236" y="4" width="110" height="100" rx="8"/>
+    <rect x="352" y="4" width="110" height="100" rx="8"/>
+  </g>
+
+  <!-- 1 GC pause: trash bin + stop sign -->
+  <rect x="53" y="10" width="12" height="5" rx="2" fill="#4b3596"/>
+  <rect x="43" y="14" width="32" height="5" rx="2" fill="#4b3596"/>
+  <path d="M45 21 L73 21 L70 54 L48 54 Z" fill="#6d4fc2"/>
+  <g stroke="#ece8f8" stroke-width="2" stroke-linecap="round">
+    <line x1="53" y1="27" x2="53.5" y2="48"/>
+    <line x1="59" y1="27" x2="59" y2="48"/>
+    <line x1="65" y1="27" x2="64.5" y2="48"/>
+  </g>
+  <polygon points="90.2,48.2 84.2,54.2 75.8,54.2 69.8,48.2 69.8,39.8 75.8,33.8 84.2,33.8 90.2,39.8" fill="#d6457f" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="80" y="46.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#ffffff">STOP</text>
+
+  <!-- 2 I/O stall: slow disk -> idle CPU -->
+  <path d="M135 22 L135 48 A12 4 0 0 0 159 48 L159 22 Z" fill="#c99a00"/>
+  <ellipse cx="147" cy="22" rx="12" ry="4" fill="#e0b83a"/>
+  <text x="147" y="40" text-anchor="middle" font-size="8" font-weight="700" fill="#fff4e0">disk</text>
+  <line x1="162" y1="35" x2="184" y2="35" stroke="#c99a00" stroke-width="2" stroke-dasharray="3 2" marker-end="url(#mg)"/>
+  <text x="173" y="30" text-anchor="middle" font-size="7" fill="#8a6a00">slow</text>
+  <g stroke="#3f35b0" stroke-width="2">
+    <line x1="196" y1="19" x2="196" y2="23"/><line x1="202" y1="19" x2="202" y2="23"/><line x1="208" y1="19" x2="208" y2="23"/>
+    <line x1="196" y1="47" x2="196" y2="51"/><line x1="202" y1="47" x2="202" y2="51"/><line x1="208" y1="47" x2="208" y2="51"/>
+    <line x1="186" y1="29" x2="190" y2="29"/><line x1="186" y1="35" x2="190" y2="35"/><line x1="186" y1="41" x2="190" y2="41"/>
+    <line x1="214" y1="29" x2="218" y2="29"/><line x1="214" y1="35" x2="218" y2="35"/><line x1="214" y1="41" x2="218" y2="41"/>
+  </g>
+  <rect x="190" y="23" width="24" height="24" rx="3" fill="#5b4fe9"/>
+  <text x="202" y="33" text-anchor="middle" font-size="7" font-weight="700" fill="#e6e3ff">CPU</text>
+  <text x="202" y="43" text-anchor="middle" font-size="8" font-weight="700" fill="#ffd23f">zZ</text>
+
+  <!-- 3 Context switch: two VMs share one CPU -->
+  <line x1="273" y1="28" x2="286" y2="38" stroke="#1f9d76" stroke-width="2"/>
+  <line x1="309" y1="28" x2="296" y2="38" stroke="#9aa0aa" stroke-width="2" stroke-dasharray="3 2"/>
+  <rect x="256" y="10" width="34" height="18" rx="3" fill="#1f9d76"/>
+  <text x="273" y="22" text-anchor="middle" font-size="8" font-weight="700" fill="#e3f5ee">VM1</text>
+  <rect x="292" y="10" width="34" height="18" rx="3" fill="url(#hatch2)" stroke="#9aa0aa" stroke-dasharray="3 2"/>
+  <text x="309" y="22" text-anchor="middle" font-size="8" font-weight="700" fill="#4b5160">VM2</text>
+  <rect x="279" y="38" width="24" height="18" rx="3" fill="#5b4fe9"/>
+  <text x="291" y="50" text-anchor="middle" font-size="7" font-weight="700" fill="#e6e3ff">CPU</text>
+
+  <!-- 4 Live migration: VM moves from host A to host B -->
+  <g fill="#b8336a">
+    <rect x="362" y="12" width="26" height="36" rx="3"/>
+    <rect x="426" y="12" width="26" height="36" rx="3"/>
+  </g>
+  <g stroke="#fbe6ee" stroke-width="1.5" stroke-linecap="round">
+    <line x1="367" y1="20" x2="383" y2="20"/><line x1="367" y1="27" x2="383" y2="27"/><line x1="367" y1="34" x2="383" y2="34"/>
+    <line x1="431" y1="20" x2="447" y2="20"/><line x1="431" y1="27" x2="447" y2="27"/><line x1="431" y1="34" x2="447" y2="34"/>
+  </g>
+  <line x1="391" y1="30" x2="422" y2="30" stroke="#1f9d76" stroke-width="2" marker-end="url(#ag)"/>
+  <rect x="397" y="23" width="18" height="13" rx="2" fill="#ffd23f"/>
+  <text x="406" y="32.5" text-anchor="middle" font-size="7" font-weight="700" fill="#4a3600">VM</text>
+  <g font-size="7" fill="#6b6b7b" text-anchor="middle">
+    <text x="375" y="57">host A</text>
+    <text x="439" y="57">host B</text>
+  </g>
+
+  <!-- titles -->
+  <g font-size="12" font-weight="700" fill="#2b2b3a" text-anchor="middle">
+    <text x="59" y="74">① GC pause</text>
+    <text x="175" y="74">② I/O stall</text>
+    <text x="291" y="74">③ Context switch</text>
+    <text x="407" y="74">④ Live migration</text>
+  </g>
+  <!-- explanations -->
+  <g font-size="9" fill="#6b6b7b" text-anchor="middle">
+    <text x="59" y="87">stop-the-world</text>
+    <text x="59" y="99">所有thread都停住</text>
+    <text x="175" y="87">CPU閒著等慢的I/O</text>
+    <text x="175" y="99">page fault、disk I/O</text>
+    <text x="291" y="87">多個VM共用一顆CPU</text>
+    <text x="291" y="99">輪到別人＝steal time</text>
+    <text x="407" y="87">suspend → resume</text>
+    <text x="407" y="99">暫停沒有上限</text>
+  </g>
+</svg>

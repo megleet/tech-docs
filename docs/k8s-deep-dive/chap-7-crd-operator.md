@@ -515,14 +515,14 @@ controller要怎麼知道Network什麼時候被新增、修改、刪除？最直
 
 <img src="images/ch07/custom-controller-informer.svg" alt="自訂controller分成三塊：Informer（client-go提供）、Workqueue（client-go提供）、Control Loop（自己寫）；自己寫的部分（event handler和⑤ Control Loop）用橘色標出。API Server的資料存在etcd，Informer透過networkClient的LIST + WATCH收到Network的變化：① Reflector做ListAndWatch；② 每個event的type連同object叫delta，依序放進RealFIFO；③ Indexer取出delta，更新local Store（{key: value}），同時呼叫controller自己寫、在5.c註冊的event handler（AddFunc、UpdateFunc、DeleteFunc）。④ event handler只把namespace/name放進Workqueue，同一個key只會有一筆。⑤ Control Loop裡的Worker一直重複：queue.Get()取出key，透過lister從local cache讀最新的Network，交給syncHandler()比較期望狀態和實際狀態，再對cloud的VPC API做Create / Update / Delete；失敗時AddRateLimited放回Workqueue重試" width="100%">
 
-**1）Reflector：ListAndWatch機制**：Reflector負責和API Server溝通，用的方法叫`ListAndWatch()`，做兩件事：先拿到目前所有的Network，再接收之後的變化。
+**① Reflector：ListAndWatch機制**：Reflector負責和API Server溝通，用的方法叫`ListAndWatch()`，做兩件事：先拿到目前所有的Network，再接收之後的變化。
 
 - **先拿到所有的Network**：Reflector對`/apis/example.com/v1/namespaces/default/networks`開一條WATCH連線，帶上`?watch=true&sendInitialEvents=true`。API Server先把**目前已經存在的每個Network**都當成一個`ADDED` event送過來，送完再送一個bookmark event，表示「初始資料送完了」。這些event都放進②RealFIFO。這種做法叫WatchList。
 - **再接收之後的變化**：同一條連線不斷開，之後Network每次被新增、修改、刪除，API Server就push一個event過來。
 
-**2）RealFIFO**：WATCH收到的每個event，都帶著event type（`ADDED`、`MODIFIED`、`DELETED`）和變化後的object。Reflector把「**event type + object**」包成一個**delta**，依序放進RealFIFO這個queue，先進先出。
+**② RealFIFO**：WATCH收到的每個event，都帶著event type（`ADDED`、`MODIFIED`、`DELETED`）和變化後的object。Reflector把「**event type + object**」包成一個**delta**，依序放進RealFIFO這個queue，先進先出。
 
-**3）Indexer**：**local store + index + event handler**。local cache/store是一個`{key: value}`的map，key是`namespace/name`，value是Network object。Informer不斷從RealFIFO取出（Pop）delta，更新local cache：Informer每拿到一個delta，就先查local cache裡有沒有這個object：
+**③ Indexer**：**local store + index + event handler**。local cache/store是一個`{key: value}`的map，key是`namespace/name`，value是Network object。Informer不斷從RealFIFO取出（Pop）delta，更新local cache：Informer每拿到一個delta，就先查local cache裡有沒有這個object：
 
 - **cache裡沒有**：把object加進cache，再呼叫`AddFunc`；
 - **cache裡已經有**：用新的object更新cache，再呼叫`UpdateFunc`；
@@ -545,9 +545,9 @@ Indexer還會建立index。controller要讀Network時，用lister從這份cache�
 >
 > 在這個controller裡，三個handler都只做一件事：`c.enqueue(obj)`，把key放進workqueue。要建立、更新還是刪除，留給syncHandler讀最新的Network再判斷。
 
-**4）Workqueue**：event handler只做一件事：把object的`namespace/name`放進workqueue，例如`my-net`就是`default/my-net`。這個字串叫做**key**，只放key、不放整個object的原因，見下面的note。
+**④ Workqueue**：event handler只做一件事：把object的`namespace/name`放進workqueue，例如`my-net`就是`default/my-net`。這個字串叫做**key**，只放key、不放整個object的原因，見下面的note。
 
-**5）Controller worker**：controller的worker從workqueue取出`namespace/name`，用lister到cache讀出最新的Network，開始調整。
+**⑤ Controller worker**：controller的worker從workqueue取出`namespace/name`，用lister到cache讀出最新的Network，開始調整。
 
 > [!NOTE]
 > **🤝 為什麼workqueue和lister要一起用**
@@ -1249,7 +1249,7 @@ etcd --name infra0 \
 
 - **`--name`**：這個member的名字，要和`--initial-cluster`裡的名字對得上。
 - **`--initial-advertise-peer-urls`**：***告訴其他member「用這個位址找我」***，要和`--initial-cluster`裡自己那一項（`infra0=http://10.0.1.10:2380`）一樣。
-- **`--listen-peer-urls`**：***自己在哪個位址等其他member連進來***。member之間用2380 port溝通。listen是自己開門的位址，advertise是告訴別人的位址，兩個可以不同：例如listen寫`http://0.0.0.0:2380`（所有網卡都接受連線），但advertise不能寫`0.0.0.0`，一定要寫別人連得到的位址`http://10.0.1.10:2380`。
+- **`--listen-peer-urls`**：***自己在哪個位址等其他member連進來***。member之間用2380 port溝通。listen是自己開門的位址，advertise是告訴別人的位址，兩個可以不同：例如listen寫`http://0.0.0.0:2380`（所有network interface都接受連線），但advertise不能寫`0.0.0.0`，一定要寫別人連得到的位址`http://10.0.1.10:2380`。
 - **`--initial-cluster`**：這個member啟動時，cluster裡有哪些member，格式是`<名字>=<peer URL>`。
 - **`--initial-cluster-token`**：這個cluster獨一無二的名字。
 - **`--initial-cluster-state`**：`new`代表建立新cluster，`existing`代表加入已有的cluster。
@@ -1262,7 +1262,7 @@ etcd --name infra0 \
 > | 方式                     | member怎麼知道彼此在哪裡                                         | 適合                          |
 > | ------------------------ | ---------------------------------------------------------------- | ----------------------------- |
 > | **Static**         | 每個member啟動時用`--initial-cluster`列出全部member            | 事先知道IP，例如固定的3台機器 |
-> | **etcd Discovery** | 先找一個現成的etcd當「報到處」，member啟動時去那裡登記、互相找到 | 事先不知道IP，例如DHCP分配    |
+> | **etcd Discovery** | 先找一個現成的etcd當「報到處」，member啟動時去那裡登記、互相找到 | 事先不知道IP，例如由DHCP allocate    |
 > | **DNS Discovery**  | 從DNS的SRV record查出member列表                                  | 有自己的DNS可以設定           |
 >
 > 詳見etcd官方的[Clustering Guide](https://etcd.io/docs/latest/op-guide/clustering/)。

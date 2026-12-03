@@ -53,6 +53,10 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ## 工作規則
 
 - **改完就驗證**：每次修改後都要建置；改了樣式或JS，就用無頭Chrome截圖確認效果，不要只憑推測。
+- **畫圖一定要緊湊（使用者說過無數次）**：***第一版就要緊湊***，不要等使用者說「去掉space」「box緊緊包住內容」。給使用者看任何圖之前，先做完這三步：
+  1. **量文字寬度**：用無頭Chrome的canvas `measureText`量出每一段文字的寬度，不要用估的。
+  2. **用量到的寬度算尺寸**：box寬 = 左右padding各約6 + icon + 最寬的那行文字；box高只夠放文字；箭頭長度只夠放它的label（約label寬 + 8）；row之間的間距只夠放label。
+  3. **viewBox貼齊內容**：外圍只留1～2，沒有空白帶。截圖檢查一次，還看得到大塊空白就再縮。
 - **localhost和GitHub都要work**：使用者的每個要求，在local預覽（`zensical serve`）和GitHub Pages（<https://megleet.github.io/tech-docs/>）上都必須正確。
   - 截圖要用***真實頁面***，不要只用自己做的測試HTML。
   - 主題的JS會在瀏覽器裡改寫HTML，例如把每個連結的href改成完整網址，所以測試頁上對，真實頁面不一定對。

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 403 120" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="md" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b3355"/></marker>
+  </defs>
+
+  <!-- branching arrows: one timestamp, two displayed times -->
+  <g fill="none" stroke="#3b3355" stroke-width="2">
+    <path d="M112 33 H120 V16 H229" marker-end="url(#md)"/>
+    <path d="M120 33 V50 H229" marker-end="url(#md)"/>
+  </g>
+  <g font-size="9.5" font-weight="700" fill="#3b3355">
+    <text x="126" y="12">系統<tspan fill="#1f9d76">忽略</tspan>leap second</text>
+    <text x="126" y="46">系統<tspan fill="#c2410c">考慮</tspan>leap second</text>
+  </g>
+
+  <!-- timestamp box: 6 + icon 22 + 5 + text 72 + 6 -->
+  <rect x="1" y="16" width="111" height="34" rx="6" fill="#3b3355"/>
+  <g transform="translate(18 33)">
+    <rect x="-11" y="-9" width="22" height="18" rx="2.5" fill="#ffffff"/>
+    <rect x="-11" y="-9" width="22" height="4.5" rx="2" fill="#c9c4d8"/>
+    <path d="M-7 -1 L-4 1.5 L-7 4" fill="none" stroke="#3b3355" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="-2" y1="4.5" x2="4" y2="4.5" stroke="#3b3355" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <text x="70" y="31" text-anchor="middle" font-family="Menlo, monospace" font-size="12" font-weight="700" fill="#ffffff">1483228800</text>
+  <text x="70" y="44" text-anchor="middle" font-size="8" fill="#ffffff" fill-opacity="0.88">Unix timestamp</text>
+
+  <!-- displayed times in ISO 8601: 6 + 25 chars × 6.32 + 6 -->
+  <rect x="232" y="5" width="170" height="22" rx="5" fill="#d6f2e4"/>
+  <rect x="232" y="39" width="170" height="22" rx="5" fill="#ffd23f"/>
+  <g font-family="Menlo, monospace" font-size="10.5" text-anchor="middle">
+    <text x="317" y="19.5" fill="#3b3355">2017-01-01T00:00:00+00:00</text>
+    <text x="317" y="53.5" fill="#4a3600">2016-12-31T23:59:<tspan font-weight="700">60</tspan>+00:00</text>
+  </g>
+
+  <!-- ISO 8601 anatomy: same font size as the rest (Menlo 10.5, title 12) -->
+  <text x="1" y="80" font-size="12" font-weight="700" fill="#3b3355">ISO 8601</text>
+  <!-- chips: 4 + chars × 6.32 + 4 -->
+  <rect x="58" y="68" width="71.2" height="16" rx="4" fill="#ece8f8"/>
+  <rect x="132.2" y="68" width="14.3" height="16" rx="4" fill="#eceef2"/>
+  <rect x="149.5" y="68" width="58.6" height="16" rx="4" fill="#fde4cf"/>
+  <rect x="211.1" y="68" width="45.9" height="16" rx="4" fill="#d6f2e4"/>
+  <g font-family="Menlo, monospace" font-size="10.5" font-weight="700" text-anchor="middle">
+    <text x="93.6" y="79.5" fill="#4b3596">2016-12-31</text>
+    <text x="139.35" y="79.5" fill="#4b5160">T</text>
+    <text x="178.8" y="79.5" fill="#a0480f">23:59:60</text>
+    <text x="234.05" y="79.5" fill="#1f7a55">+00:00</text>
+  </g>
+  <g font-size="9.5" font-weight="700" text-anchor="middle">
+    <text x="93.6" y="96" fill="#4b3596">日期</text>
+    <text x="139.35" y="96" fill="#4b5160">分隔</text>
+    <text x="178.8" y="96" fill="#a0480f">時間</text>
+    <text x="234.05" y="96" fill="#1f7a55">時區offset</text>
+  </g>
+  <g font-size="8" fill="#6b6b7b" text-anchor="middle">
+    <text x="93.6" y="106">YYYY-MM-DD</text>
+    <text x="139.35" y="106">Time</text>
+    <text x="178.8" y="106">hh:mm:ss</text>
+    <text x="234.05" y="106">Z或±hh:mm</text>
+  </g>
+  <text x="58" y="118" font-size="8" fill="#6b6b7b">Z = +00:00（UTC）；秒可以寫60（leap second）</text>
+</svg>

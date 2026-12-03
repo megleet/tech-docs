@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 104" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="mo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea6c25"/></marker>
+  </defs>
+
+  <!-- left card: Time Systems (width = widest line 149 + 8 + 8) -->
+  <rect x="1" y="1" width="166" height="102" rx="6" fill="#ffffff" stroke="#c9bdf0"/>
+  <path d="M1 7 A6 6 0 0 1 7 1 L161 1 A6 6 0 0 1 167 7 L167 23 L1 23 Z" fill="#6d4fc2"/>
+  <text x="84" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Time Systems</text>
+  <g font-size="11" fill="#2b2b3a">
+    <text x="9" y="39">Counter of <tspan font-weight="700" fill="#2f8f3a">seconds</tspan></text>
+    <text x="9" y="55"><tspan font-weight="700" fill="#139e8e">TOTAL ORDER</tspan> across nodes</text>
+    <text x="9" y="79"><tspan font-weight="700" fill="#6d4fc2">UTC</tspan> is people's favorite</text>
+  </g>
+  <line x1="9" y1="64" x2="159" y2="64" stroke="#c9bdf0" stroke-dasharray="3 2"/>
+  <!-- ISO 8601 example, terminal style: 4 + 20 chars × 5.72 + 4 -->
+  <rect x="9" y="85" width="122.4" height="14" rx="3" fill="#1f1f2b"/>
+  <text x="70.2" y="95.3" text-anchor="middle" font-family="Menlo, monospace" font-size="9.5" fill="#ffffff">2026-12-03T10:30:00Z</text>
+
+  <!-- right card: Events Order Clock (width = widest line 149 + 8 + 8) -->
+  <rect x="327" y="1" width="166" height="102" rx="6" fill="#ffffff" stroke="#ecd28a"/>
+  <path d="M327 7 A6 6 0 0 1 333 1 L487 1 A6 6 0 0 1 493 7 L493 23 L327 23 Z" fill="#c9900a"/>
+  <text x="410" y="16.5" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Events Order Clock</text>
+  <g font-size="11" fill="#2b2b3a">
+    <text x="335" y="39">Counter of <tspan font-weight="700" fill="#2f8f3a">events</tspan></text>
+    <text x="335" y="55"><tspan font-weight="700" fill="#139e8e">TOTAL ORDER</tspan> across nodes</text>
+    <text x="335" y="79">To preserve：</text>
+    <text x="335" y="95" font-weight="700" fill="#d6457f">Causality &amp;&amp; concurrent</text>
+  </g>
+  <line x1="335" y1="64" x2="485" y2="64" stroke="#ecd28a" stroke-dasharray="3 2"/>
+
+  <!-- arrow: why we need logical clocks -->
+  <line x1="170" y1="58" x2="323" y2="58" stroke="#ea6c25" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#mo)"/>
+  <g text-anchor="middle" font-size="9" font-weight="700" fill="#2b2b3a">
+    <text x="247" y="24">Physical clock could <tspan fill="#dc2626">NOT</tspan> capture</text>
+    <text x="247" y="36"><tspan fill="#d6457f">CAUSALITY / CONCURRENT</tspan></text>
+    <text x="247" y="48">relationship</text>
+    <text x="247" y="72">We need <tspan fill="#c9900a">LOGICAL CLOCKS</tspan></text>
+  </g>
+</svg>

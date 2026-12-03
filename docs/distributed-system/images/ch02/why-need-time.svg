@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 108" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+  <defs>
+    <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d6457f"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f9d76"/></marker>
+  </defs>
+  <rect width="472" height="108" fill="#f7f7f9"/>
+
+  <!-- cards -->
+  <g fill="#ffffff" stroke="#e3e1ea">
+    <rect x="4" y="4" width="88" height="100" rx="8"/>
+    <rect x="98" y="4" width="88" height="100" rx="8"/>
+    <rect x="192" y="4" width="88" height="100" rx="8"/>
+    <rect x="286" y="4" width="88" height="100" rx="8"/>
+    <rect x="380" y="4" width="88" height="100" rx="8"/>
+  </g>
+
+  <g transform="translate(0,-18)">
+  <g transform="translate(48 50) scale(0.8) translate(-60 -50)">
+  <!-- 1 定時: alarm clock -->
+  <circle cx="44" cy="28" r="6" fill="#4b3596"/>
+  <circle cx="76" cy="28" r="6" fill="#4b3596"/>
+  <g stroke="#4b3596" stroke-width="3" stroke-linecap="round">
+    <line x1="46" y1="70" x2="41" y2="76"/>
+    <line x1="74" y1="70" x2="79" y2="76"/>
+  </g>
+  <circle cx="60" cy="50" r="22" fill="#6d4fc2"/>
+  <circle cx="60" cy="50" r="17" fill="#ece8f8"/>
+  <g stroke="#4b3596" stroke-width="2.5" stroke-linecap="round">
+    <line x1="60" y1="50" x2="60" y2="39"/>
+    <line x1="60" y1="50" x2="68" y2="55"/>
+  </g>
+  <circle cx="60" cy="50" r="2" fill="#4b3596"/>
+  </g>
+
+  <g transform="translate(142 50) scale(0.8) translate(-182 -50)">
+  <!-- 2 重試: hourglass + retry ring -->
+  <path d="M194 29.2 A24 24 0 1 0 205.2 56.2 L205.2 44" fill="none" stroke="#d6457f" stroke-width="3.5" marker-end="url(#ap)"/>
+  <g stroke="#a8305f" stroke-width="2.5" stroke-linecap="round">
+    <line x1="171" y1="36" x2="193" y2="36"/>
+    <line x1="171" y1="64" x2="193" y2="64"/>
+  </g>
+  <path d="M173 37 L191 37 L182 50 Z M182 50 L173 63 L191 63 Z" fill="#d6457f"/>
+  <path d="M176 63 L188 63 L182 56 Z" fill="#ffd23f"/>
+  </g>
+
+  <g transform="translate(236 50) scale(0.8) translate(-304 -50)">
+  <!-- 3 TTL: cache cylinder + stopwatch -->
+  <path d="M280 32 L280 68 A18 6 0 0 0 316 68 L316 32 Z" fill="#c99a00"/>
+  <ellipse cx="298" cy="32" rx="18" ry="6" fill="#e0b83a"/>
+  <text x="298" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#fff4e0">cache</text>
+  <rect x="319" y="47" width="6" height="4" rx="1" fill="#8a6a00"/>
+  <circle cx="322" cy="64" r="13" fill="#ffffff" stroke="#8a6a00" stroke-width="2.5"/>
+  <text x="322" y="67" text-anchor="middle" font-size="8" font-weight="700" fill="#8a6a00">30s</text>
+  </g>
+
+  <g transform="translate(330 50) scale(0.8) translate(-426 -50)">
+  <!-- 4 協調: nodes with ordered messages -->
+  <g stroke="#1f9d76" stroke-width="2" marker-end="url(#ag)">
+    <line x1="412" y1="34" x2="438" y2="34"/>
+    <line x1="446" y1="44" x2="433" y2="62"/>
+    <line x1="419" y1="62" x2="406" y2="44"/>
+  </g>
+  <g fill="#1f9d76">
+    <circle cx="400" cy="34" r="11"/>
+    <circle cx="452" cy="34" r="11"/>
+    <circle cx="426" cy="72" r="11"/>
+  </g>
+  <g fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">
+    <text x="400" y="38">A</text>
+    <text x="452" y="38">B</text>
+    <text x="426" y="76">C</text>
+  </g>
+  <g fill="#ffd23f">
+    <circle cx="425" cy="23" r="6"/>
+    <circle cx="451" cy="57" r="6"/>
+    <circle cx="401" cy="57" r="6"/>
+  </g>
+  <g fill="#4a3600" font-size="8" font-weight="700" text-anchor="middle">
+    <text x="425" y="26">1</text>
+    <text x="451" y="60">2</text>
+    <text x="401" y="60">3</text>
+  </g>
+  </g>
+
+  <g transform="translate(424 50) scale(0.8) translate(-548 -50)">
+  <!-- 5 記錄: log clipboard with timestamps -->
+  <rect x="522" y="24" width="52" height="56" rx="4" fill="#5b4fe9"/>
+  <rect x="538" y="19" width="20" height="9" rx="2" fill="#3f35b0"/>
+  <g font-family="Menlo, monospace" font-size="7" fill="#e6e3ff">
+    <text x="527" y="43">10:01 GET</text>
+    <text x="527" y="56">10:02 PUT</text>
+    <text x="527" y="69">10:03 ERR</text>
+  </g>
+  </g>
+  </g>
+
+  <!-- titles -->
+  <g font-size="12" font-weight="700" fill="#2b2b3a" text-anchor="middle">
+    <text x="48" y="72">① 定時</text>
+    <text x="142" y="72">② 重試</text>
+    <text x="236" y="72">③ TTL</text>
+    <text x="330" y="72">④ 協調</text>
+    <text x="424" y="72">⑤ 記錄</text>
+  </g>
+  <!-- explanations -->
+  <g font-size="9" fill="#6b6b7b" text-anchor="middle">
+    <text x="48" y="85">scheduler</text>
+    <text x="48" y="97">到時間就執行job</text>
+    <text x="142" y="85">timeout → retry</text>
+    <text x="142" y="97">等太久就當成failure</text>
+    <text x="236" y="85">cache validity</text>
+    <text x="236" y="97">時間到就失效</text>
+    <text x="330" y="85">cross-node order</text>
+    <text x="330" y="97">DB / Txn的先後順序</text>
+    <text x="424" y="85">logs / monitoring</text>
+    <text x="424" y="97">每筆都帶timestamp</text>
+  </g>
+</svg>

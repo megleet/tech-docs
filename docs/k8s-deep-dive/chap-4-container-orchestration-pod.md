@@ -96,7 +96,7 @@ pstree -A -p -g $(pgrep -o nginx)      # -p顯示PID，-g顯示PGID，pgrep -o�
 ![Pod裡的pause container：container runtime建立sandbox時先啟動pause container，由它建立並持有net、ipc、uts namespace；container A和B透過setns()加入，3個container的/proc/{pid}/ns/net都指向同一個net:[4026532483]。runtime再呼叫CNI plugin，在這個network namespace裡建立eth0（10.244.1.5），用veth pair接到host上的bridge cni0](images/ch04/pod-pause-container.svg)
 
 - **pause container永遠第一個建立**：其他使用者定義的container，再透過[setns()](chap-1-container-namespace-cgroups.md#setns加入另一個process的namespace)加入pause container的network namespace。
-- **用的是極小的image**：`registry.k8s.io/pause`。它是用C寫的一個小程式，靜態編譯後只有幾百KB，啟動後就一直呼叫`pause()`休眠，幾乎不佔資源。
+- **用的是極小的image**：`registry.k8s.io/pause`。它是用C寫的一個小程式，static link後只有幾百KB，啟動後就一直呼叫`pause()`休眠，幾乎不佔資源。
 
 ***Pod是設計圖，CRI sandbox是照設計圖在某個Node上蓋好的房子***。房子倒了可以照同一張圖重蓋，設計圖不變。sandbox怎麼建，見[Ch-10的一個Pod怎麼建](chap-10-container-runtime.md#-4-一個pod怎麼建)。
 

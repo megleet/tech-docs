@@ -1082,7 +1082,7 @@ symlink見[symlink、hard link與bind mount的差別](chap-1-container-namespace
 // build:  gcc -o mini_container mini_container.c
 // run:    sudo ./mini_container /path/to/rootfs
 //
-// rootfs內至少要有/bin/sh（例如busybox靜態版，或docker export解出來的目錄）
+// rootfs內至少要有/bin/sh（例如busybox static版，或docker export解出來的目錄）
 
 #define _GNU_SOURCE
 #include <errno.h>
@@ -1282,7 +1282,7 @@ nproc                     # → 2
 - **PID是3不是2**：PID 2被之前執行過的指令用掉了，PID只會往上遞增。
 - **USER顯示0**：rootfs裡沒有`/etc/passwd`，`top`查不到UID 0對應的名字，就直接顯示數字。
 - **mem和CPU數字是host的**：`Mem`加起來約2G、`nproc`回答`2`，都是整台VM的數字。這個最小container**沒有用[cgroup](chap-1-container-namespace-cgroups.md#cgroups)限制資源**，而`/proc/meminfo`、`/proc/stat`這類資訊本來就反映整台機器，不會因為namespace而改變。
-- **Docker也一樣**：在一般的Docker container裡跑`top`或`free`，看到的同樣是host的總量；要讓container「看到」自己的配額，需要額外的工具，例如lxcfs。
+- **Docker也一樣**：在一般的Docker container裡跑`top`或`free`，看到的同樣是host的總量；要讓container「看到」自己的quota，需要額外的工具，例如lxcfs。
 
 ### 🚧 刻意省略的功能
 

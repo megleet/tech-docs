@@ -33,9 +33,11 @@ icon: lucide/palette
 | --- | --- | --- |
 | `**一般強調**` | 一般的強調、名詞 | 黑色粗體 |
 | `***非常重要***` | 核心結論、關鍵句，一節最多兩三處 | 灰褐色粗體，直體（不是斜體） |
-| `- **小標題**：` | 條列開頭的小標題，後面緊接全形冒號 | 青綠色粗體；第二層以下的條列是灰紫紅色粗體 |
+| `- **小標題**：` | 條列開頭的小標題，後面緊接全形冒號 | 青綠色粗體；第二層條列是灰紫紅色粗體；第三層以下是灰藍色粗體 |
 | `*小提醒*` | 要注意、但不是重點：例外、條件、容易忽略的細節 | 斜體加黃色虛線底線；裡面夾`**粗體**`時（`*…**重點**…*`）整句一樣斜體加底線，粗體部分保留褐色（`extra.js`加`doc-em-mixed`）；h2下面整行italic的副標題不受影響 |
 
+- ***每一層條列的小標題各用一種顏色***：第一層灰青綠（`--doc-label-color`）、第二層灰紫紅（`--doc-label2-color`）、第三層以下灰藍（`--doc-label3-color`）。新增層級的顏色時，三個都要不一樣，也不要和`***非常重要***`的灰褐撞色。
+- ***編號用圓圈數字***：小標題或段落要編號時，寫`**① GC pause**`、`**② I/O stall**`（數字後面空一格），不要寫`1）`、`2）`。使用者說「1）2）3）」時也一樣轉成①②③。bullet的小標題用圓圈數字開頭時，***不顯示bullet的點***（`extra.js`加`.doc-numbered`，CSS拿掉點），圓圈數字本身就是記號。程式碼裡的註解不改。
 - ***只有條列（`-`、`1.`）開頭的才上色***：一般段落開頭的`**不適合用CRD的場景**：`是黑色粗體。
 - 小標題前面可以有emoji，例如`- ✅ **包含了**：`，仍然算小標題。
 - 小標題本身是連結時（例如`- **[init container](…)**：`），連結***跟著小標題的顏色***，底線和一般連結一樣粗，不用藍色。樣式在`extra.css`的`strong.doc-label a`。
@@ -78,6 +80,8 @@ icon: lucide/palette
 | 容器 | container |
 | 控制面、資料面、控制平面、數據平面 | control plane、data plane（圖裡也一樣） |
 | 注入 | inject（例如sidecar injection） |
+| 分配、動態分配、統一分配、配額 | allocate、allocation、dynamic allocation、cluster-wide IP allocation、quota（例如allocate IP、allocate GPU） |
+| 動態、靜態 | dynamic、static（例如dynamic註冊、static link） |
 | 送出（request、signal）、送出去的流量、進來的流量 | send、outbound流量、inbound流量 |
 | 寫入、讀取、寫入者 | write、read、writer |
 | 回傳、回傳值 | return、return value |
@@ -93,6 +97,9 @@ icon: lucide/palette
 | 編排對象 / 編排object、服務對象 / 服務object | orchestration object、service object |
 | memory / library / dependency / package | mem / lib / dep / pkg（程式碼、命令參數、專有名詞不改） |
 | 系統呼叫、system call、syscall | sys call（程式碼裡的`syscall()`等識別字不改） |
+| 封包、數據包、資料包 | packet（例如ICMP packet、收送packet） |
+| 網卡 | network interface；指硬體時寫NIC（例如RDMA NIC） |
+| 網段、路由表、交換機、網關、廣播 | subnet、routing table、switch、gateway、broadcast |
 
 其他技術名詞比照辦理：有通用英文說法的，就用英文。
 
@@ -164,6 +171,7 @@ icon: lucide/palette
 - **`[!NOTE]`**：簡答、判斷方法、補充說明。
 - **`[!TIP]`**：每一節最後的總結（「一句話總結」「一句話記憶」）。
 - **`[!WARNING]`**：需要特別注意的地方。
+- **`[!IMPORTANT]`**：重要的提醒，標題是「Important」。紫色框（`#9333ea`，底色`#9333ea14`，標題字`#7e22ce`）加警告三角形圖示，樣式在`extra.css`。
 - **長的提示框自動折疊**：高度超過420px的提示框，網站上只顯示前280px，底部淡出，下面加一個「展開全部」按鈕，和長程式碼的折疊一樣。數值在`extra.js`的`BOX_MIN` / `BOX_SHOW`。
 - 不要用Material的`!!! note`寫法，GitHub上會顯示成純文字。
 
@@ -172,7 +180,12 @@ icon: lucide/palette
 - 分隔線寫成`| --- | --- |`（兩邊有空格），避免編輯器的Markdown警告。
 - 第一欄常作為「列標題」，可以整格加粗。
 - ***表格不要包`<div>`***：`extra.css`有`.row-header-table`樣式（第一欄用表頭底色），但要把表格包在`<div class="row-header-table" markdown>`裡。Office Viewer存檔時會把div裡的表格和`</div>`一起刪掉，只剩開頭那行div，後面的內容也可能被截掉。所以不要用。
-- ***表格不要放在bullet裡面***（縮排在某個bullet底下）：Office Viewer存檔時會把表格接到bullet那一行後面，或刪掉表格前面的空行，表格就會變成一串`|`。要在bullet後面放表格，先結束bullet（例如寫「見下表。」），空一行，把表格放在最外層（提示框裡就是`> | … |`），再接下一組bullet。
+- ***表格不要在Markdown裡縮排到bullet底下***：Office Viewer存檔時會刪掉表格前面的空行，表格就接到bullet那一行後面，變成一串`|`。表格屬於某個bullet時，照下面寫，`extra.js`會在網頁上把它搬進那個bullet裡，看起來就是縮排在bullet底下：
+  - **表格**：bullet寫完（例如「見下表。」），空一行，表格放在***最外層***，任一格加一個空的`<span class="in-bullet"></span>`，例如`| target<span class="in-bullet"></span> | 做什麼 |`。
+  - **圖片**：一樣放在最外層，在後面的屬性加`.in-bullet`，例如`![…](images/x.svg){ width="100%" .in-bullet }`。
+  - **圖片放在bullet的文字和它的子清單中間**：圖片寫在bullet文字的***下一行***，縮排和文字對齊，中間不空行，也不要寫成`- ![…]`（會多一個點）。CSS（`li > img`）會讓它自己一行。
+  - **只會搬進前面那個list的最後一個bullet**。表格屬於中間的bullet時，就在那個bullet後面結束list，放表格，再接著寫剩下的bullet，`extra.js`會把前後兩個list接回一個。例如Ch-11「table、chain、rule、target」的target表格。
+- ***提示框裡的表格不要用`<br>`***：Office Viewer存檔時會把`<br>`刪掉，同一格的兩段內容就黏在一起。一格只放一項，放不下就拆成兩列。
 - 可以用 ✅ / ❌ 表示可以 / 不行。
 - **整列highlight**：在那一列任一格加一個空的`<span class="row-hl"></span>`，例如`| **local和cloud一致**<span class="row-hl"></span> |`，整列會用淡橘色底色（`--doc-row-hl-bg`）。Ch-0的Docker和Cloud Foundry比較表就用了這個寫法，標出決勝的那一列。
 - **分組表格**：第一欄是組名，每組只在第一列寫一個彩色標籤，並加上`doc-group`，例如`<span class="doc-tag doc-tag-cloud doc-group">Volume</span>`，同一組的其他列第一欄留空。`extra.js`會把整組的第一欄填上標籤的淡底色，並拿掉組內的格線，看起來像一個合併的儲存格。不要用HTML的`rowspan`。第二欄的名字（例如plugin名字）自動變成粗體、本組的顏色；標籤下面的短說明寫成`<br><span class="doc-group-note">…</span>`，和標籤一樣大小、淺灰色。表格外面（例如NOTE裡）再提到同一個名字時，寫成`<span class="doc-name doc-name-managed">NodeResourcesFit</span>`，顏色和表格裡那一組一樣。
@@ -188,8 +201,14 @@ icon: lucide/palette
 - **沒用到的圖要刪掉**：換圖或刪段落後，檢查`images/`裡有沒有文章不再引用的檔案。
 - **大小**：需要調整時用`<img src="…" alt="…" width="…">`；圖片本身的白邊先裁掉，避免和上下文之間空太多。
 - **元件用實心底、淺色字**：圖裡的box、圓圈等元件，用實心的顏色填滿，上面的字用白色或很淺的同色系（例如藍底配`#dbe7f7`、橘底配`#fff4e0`）；不要用淺色底加深色字。外框（把幾個元件框在一起的虛線框）維持淺色背景。配色要有變化，多用粉紅（`#d6457f`）、莓紅（`#b8336a`）、紫色（`#6d4fc2`）、金黃（`#c99a00`）、亮黃（`#ffd23f`，小色塊用），不要每張圖都用橘色；固定的慣例：etcd綠色（`#2f9e6e`）、API Server深藍（`#1a3f78`）。範本是Ch-7的`images/ch07/event-handlers.svg`：紫色（`#6d4fc2`）、粉紅（`#d6457f`）、綠色（`#1f9d76`）、亮黃（`#ffd23f`，亮黃底配深褐色字`#4a3600`），畫新圖時照這個風格。
-- **形狀要符合它是什麼**：不要每樣東西都畫成box。DB、etcd、disk用圓柱；queue用一排格子；informer、controller這種loop用帶環狀箭頭的圓；一連串的步驟用箭形（chevron）；過濾用漏斗；放行／拒絕這種判斷用菱形或閘門；optional或async的部分用虛線。box只留給一般的元件或程序。
-- **箭頭和線同色**：每種顏色的線都要有自己同色的`<marker>`，不要讓彩色的線配灰色的箭頭。箭頭的終點要落在目標元件的外面，不要被元件蓋住。
+- **形狀要符合它是什麼**：不要每樣東西都畫成box。DB、etcd、disk用圓柱；queue用一排格子；informer、controller這種loop用帶環狀箭頭的圓；一連串的步驟用箭形（chevron）；過濾用漏斗；放行／拒絕這種判斷用菱形或閘門；optional或async的部分用虛線。***實際存在的東西要畫成像實物的圖示***：desktop畫螢幕、主機和鍵盤，laptop畫掀開的螢幕和鍵盤，phone畫機身、螢幕和home鍵，router畫帶交叉箭頭的圓柱，switch畫正面有一排port的立體盒子（有Wi-Fi AP的話加天線和訊號弧線），firewall用磚牆花紋，Internet用雲；網卡、switch、router的硬體畫成露出RJ45 / SFP接口的立體設備。範本是Ch-11的`images/ch11/home-network.svg`和`images/ch11/network-devices.svg`。box只留給一般的元件或程序。
+- **軟體和抽象的東西也用圖示**：機器用有標題列的外框，裡面分user space、kernel，各加淡底色；process用app視窗；指令用terminal；packet用包裹；網卡用接在機器邊上的小晶片；規則用清單板，再加幾張實際的規則例子。範本是Ch-11的`images/ch11/netfilter-hooks.svg`。***不要硬套比喻***，例如把packet的路徑畫成馬路、收費站，看起來像大雜燴。
+- **同類的元件一樣大、要對齊**：例如同一張圖裡的hook框都一樣大，並排的視窗一樣大、上下對齊。***位置要有意義***：元件放在它連接的東西中間，圖示貼近它所屬的線。
+- **顏色不能撞圖例**：圖例用過的顏色（例如綠色 =「送給本機」），其他無關的東西不能再用。
+- **箭頭要看得見**：箭頭的線要明顯比箭頭頭長，大約20px以上；太短的話只剩一個三角形，看不出是箭頭。
+- **不能誤導**：不要畫出暗示錯誤事實的東西，例如同一張網卡畫兩次、「寫規則」只連到其中一個hook；規則例子的條件要寫完整。圖畫不出來的，用NOTE補充。
+- **新規則只用在新圖**：上面這些規則用在之後畫的圖，之前的圖先不動。
+- **箭頭和線同色**：每種顏色的線都要有自己同色的`<marker>`，不要讓彩色的線配灰色的箭頭。箭頭的終點要落在目標元件的外面，不要被元件蓋住。線有轉彎或是曲線時，***最後一段直線要比箭頭長***，線才會從三角形底邊的中間出來；太短的話箭頭會落在轉角上，看起來變形。壓縮圖的間距之後要再檢查一次。
 - **SVG的文字不能被線蓋住**：文字靠近或壓在線上時，***文字要畫在line圖層上面***（SVG裡寫在line之後），再加一圈白邊：`<g paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">…文字…</g>`。重疊沒關係，不用為了避開線而移動文字。
 
 ### 交叉連結
@@ -230,7 +249,7 @@ icon: lucide/container      # 必填，每篇用不同的圖示
 
 - **`icon`**：每篇文章都要有，而且**盡量不同**。它會同時顯示在左側導覽列和文章h1前面；首頁上連到這篇的連結也會自動帶這個圖示。可用`lucide/…`（線條圖示）或`simple/…`（品牌標誌），圖示檔在`.venv/lib/python3.14/site-packages/zensical/templates/.icons/`。
 - **開頭目錄**：只列h2大標題，用`**目錄**`加條列。
-- **長標題要拆成主標題＋副標題**：h2只放***精簡的主標題***，完整的長問句放在下一行，寫成`*斜體*`。網站上會顯示成淡灰底、最黑文字顏色的粗體副標題；開頭目錄和右側目錄都只顯示主標題。例如：
+- **長標題要拆成主標題＋副標題**：h2只放***精簡的主標題***，完整的長問句放在下一行，寫成`*斜體*`。網站上會顯示成淡草綠底（`#e6f4d7`）、深墨藍（`#23395d`）的斜體粗體副標題，中文用宋體、英文維持無襯線體（`extra.css`的`--doc-subtitle-color`）；開頭目錄和右側目錄都只顯示主標題。例如：
 
     ```markdown
     ## 容器隔離的極限與補強
@@ -240,7 +259,7 @@ icon: lucide/container      # 必填，每篇用不同的圖示
 - **錨點**：保留中文。規則是轉小寫、去掉標點、空白換成`-`，例如`## mount常用命令總結` → `#mount常用命令總結`。不確定時建置後到HTML裡查`<h2 id="…">`。
 - **右側目錄**：全站顯示三層（h2、h3、h4），h5以下不顯示。h5本身是灰色、斜體（用`skewX`斜整行，中文和英文一起斜），大小只比h4小一點，不轉成全大寫，樣式在`extra.css`。h3和h4都可以折疊：一開始全部收起，只看到h2，點`>`展開下一層、再點收起（不會隨捲動自動展開）。implementation在`extra.js`和`extra.css`。
 - **思考題**：每章最後一個h2是`## 思考題`（也列進開頭目錄），放在最後一個section的「一句話總結」後面。題目由使用者自己寫，用編號清單，Claude只建空的h2、不出題；全部文章完成後再統一整理格式和分類。每一題都寫成可折疊的（還沒有答案就先寫「答案稍後補上。」）：***不用編號清單***，寫成`??? question "8. 題目"`（編號寫在題目裡），下一行空一行，答案縮排4格；點題目才展開答案。不要放進`1.`清單：編輯器會把清單裡的縮排改成3格，折疊就壞了。答案裡的圖***用Markdown寫法***`![說明](images/…svg){ width="75%" }`，不要用`<img>`：編輯器會把折疊框裡縮排的HTML刪掉。單數題很淡的紫色、雙數題淺灰色，沒有❓icon，右邊的`>`是紫色，間距在`extra.css`最後面。
-- **待辦不寫在文章裡**：「撰寫中」「這一節還沒寫」這類提醒，***不要放進文章***，記在`docs/k8s-deep-dive/draft/todo.md`。還沒寫的章節只留空的h2。
+- **待辦不寫在文章裡**：「撰寫中」「這一節還沒寫」這類提醒，***不要放進文章***，記在各分類的`draft/todo.md`：K8S Deep Dive是`docs/k8s-deep-dive/draft/todo.md`，Distributed System是`docs/distributed-system/draft/todo.md`。還沒寫的章節只留空的h2。
 - **導覽列**：新文章要加到`zensical.toml`的`nav`裡對應的分類。
 - **h2改名時**：記得同步更新開頭目錄的文字和錨點。
 
@@ -273,6 +292,14 @@ icon: lucide/container      # 必填，每篇用不同的圖示
 | Go：Ch-3 Channel & Select | `lucide/arrow-right-left` |
 | Go：Ch-4 sync pkg：WaitGroup / Mutex | `lucide/lock` |
 | Go：Ch-5 Concurrency Patterns | `lucide/workflow` |
+| DS：Reference | `lucide/library` |
+| DS：Ch-1 Distributed System基礎 | `lucide/share-2` |
+| DS：Ch-2 Time, Clock & Order | `lucide/clock` |
+| DS：Ch-3 Replication | `lucide/copy` |
+| DS：Ch-4 Partitioning & Sharding | `lucide/boxes` |
+| DS：Ch-5 Consistency Models & CAP | `lucide/scale` |
+| DS：Ch-6 Consensus：Raft / Paxos | `lucide/vote` |
+| DS：Ch-7 Distributed Transactions | `lucide/handshake` |
 
 ## Implementation位置
 
@@ -290,7 +317,8 @@ icon: lucide/container      # 必填，每篇用不同的圖示
 | --- | --- | --- |
 | `--doc-strong-color` | `***非常重要***` | `#74513a`灰褐 |
 | `--doc-label-color` | `**小標題**：` | `#3d6b66`灰青綠 |
-| `--doc-label2-color` | 第二層以下條列的`**小標題**：` | `#8a4f7d`灰紫紅 |
+| `--doc-label2-color` | 第二層條列的`**小標題**：` | `#8a4f7d`灰紫紅 |
+| `--doc-label3-color` | 第三層以下條列的`**小標題**：`（例如`- **解法a**：`） | `#4a6491`灰藍 |
 | `--md-typeset-a-color` | internal link（連到這個網站，包括同一頁和其他chapter）：靛藍、正體、點狀底線、後面自動加小↘ | `#4f46e5`靛藍 |
 | `--doc-ext-link-color` | external link（連到其他網站）：紫色、斜體、實線底線、後面自動加小↗ | `#7e22ce`紫 |
 | `--doc-code-color` / `--doc-code-bg` | 行內`code`：玫紅字、淺灰底 | `#c2185b` / `#eef0f2` |

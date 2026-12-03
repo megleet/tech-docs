@@ -1,0 +1,33 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='12 0 616 152' width='616' height='152'>
+<defs><marker id='ms' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='5.5' markerHeight='5.5' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#5b4fe9'/></marker><marker id='mg' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='5.5' markerHeight='5.5' orient='auto-start-reverse'><path d='M0,0 L10,5 L0,10 z' fill='#78716c'/></marker></defs>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC",sans-serif} .m{font-family:SFMono-Regular,Menlo,Consolas,monospace}</style>
+<path d='M16 4 H146 L156 14 V34 H16 Z' fill='#fff' stroke='#94a3b8' stroke-width='1.2'/><path d='M146 4 V14 H156' fill='none' stroke='#94a3b8' stroke-width='1.2'/>
+<text x='24' y='17' class='m' font-size='7.5' fill='#475569'>/etc/cni/net.d/</text><text x='24' y='29' class='m' font-size='7.5' font-weight='700' fill='#334155'>10-mynet.conflist</text>
+<path d='M60 34 V55' stroke='#78716c' stroke-width='1.6' marker-end='url(#mg)'/><text x='66' y='48' font-size='8.5' font-weight='600' fill='#78716c'>讀network config</text>
+<rect x='16' y='56' width='140' height='82' rx='6' fill='#0ea5e9'/>
+<text x='86' y='78' font-size='10.5' font-weight='700' fill='#fff' text-anchor='middle'>container runtime</text><text x='86' y='92' font-size='8.5' fill='#e0f2fe' text-anchor='middle'>containerd、CRI-O</text>
+<rect x='50' y='104' width='72' height='20' rx='4' fill='#f5b400'/><circle cx='62' cy='114' r='6' fill='#b45309'/><text x='62' y='117.2' font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>2</text><text x='94' y='117.2' class='m' font-size='8.5' font-weight='700' fill='#3b2f00' text-anchor='middle'>libcni</text>
+<rect x='172' y='4' width='248' height='144' rx='10' fill='#f3f2ff' stroke='#5b4fe9' stroke-width='1.4' stroke-dasharray='5 3'/>
+<circle cx='188' cy='16' r='6' fill='#5b4fe9'/><text x='188' y='19.2' font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>1</text><text x='198' y='20' font-size='10.5' font-weight='700' fill='#5b4fe9'>specification</text><text x='182' y='33' font-size='8' fill='#78716c'>規定怎麼呼叫plugin、傳什麼、回傳什麼</text>
+<line x1='156' y1='60' x2='435' y2='60' stroke='#5b4fe9' stroke-width='1.6' marker-end='url(#ms)'/><text x='182' y='54' font-size='9' font-weight='700' fill='#292524'>執行plugin binary</text>
+<rect x='182' y='66' width='228' height='56' rx='4' fill='#1e3a5f'/>
+<text x='190' y='78' class='m' font-size='7' font-weight='700' fill='#93c5fd'>env</text>
+<text x='222' y='78' class='m' font-size='7' fill='#e2e8f0'>CNI_COMMAND=ADD（DEL、CHECK…）</text>
+<text x='222' y='90' class='m' font-size='7' fill='#e2e8f0'>CNI_NETNS=/var/run/netns/…</text>
+<text x='222' y='102' class='m' font-size='7' fill='#e2e8f0'>CNI_IFNAME=eth0</text>
+<text x='190' y='114' class='m' font-size='7' font-weight='700' fill='#93c5fd'>stdin</text>
+<text x='222' y='114' class='m' font-size='7' fill='#e2e8f0'>network config（JSON）</text>
+<line x1='436' y1='130' x2='157' y2='130' stroke='#5b4fe9' stroke-width='1.6' marker-end='url(#ms)'/><text x='182' y='142' font-size='9' font-weight='700' fill='#292524'>stdout：result JSON<tspan font-weight='400' fill='#78716c' font-size='8'>（IP、route、interface）</tspan></text>
+<path d='M436 10 V6 Q436 4 438 4 H494 Q497 4 499 7 L502 12 H622 Q624 12 624 14 V146 Q624 148 622 148 H438 Q436 148 436 146 Z' fill='#fff8ef' stroke='#e7c9a5' stroke-width='1.4'/>
+<text x='446' y='28' class='m' font-size='9' font-weight='700' fill='#292524'>/opt/cni/bin</text>
+<circle cx='452' cy='40' r='6' fill='#f97316'/><text x='452' y='43.2' font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>3</text><text x='462' y='44' font-size='9' font-weight='700' fill='#f97316'>plugins（官方）</text>
+<rect x='446' y='48' width='44' height='20' rx='4' fill='#f97316'/><text x='468.0' y='61.2' class="m" font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>bridge</text>
+<rect x='496' y='48' width='58' height='20' rx='4' fill='#f97316'/><text x='525.0' y='61.2' class="m" font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>host-local</text>
+<rect x='560' y='48' width='52' height='20' rx='4' fill='#f97316'/><text x='586.0' y='61.2' class="m" font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>loopback</text>
+<text x='446' y='82' font-size='9' font-weight='700' fill='#64748b'>第三方：照spec implement</text>
+<rect x='446' y='88' width='44' height='20' rx='4' fill='#64748b'/><text x='468.0' y='101.2' class="m" font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>calico</text>
+<rect x='496' y='88' width='46' height='20' rx='4' fill='#64748b'/><text x='519.0' y='101.2' class="m" font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>flannel</text>
+<rect x='548' y='88' width='60' height='20' rx='4' fill='#64748b'/><text x='578.0' y='101.2' class="m" font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>cilium-cni</text>
+<rect x='446' y='116' width='56' height='20' rx='4' fill='#f5b400'/><circle cx='458' cy='126' r='6' fill='#b45309'/><text x='458' y='129.2' font-size='8.5' font-weight='700' fill='#fff' text-anchor='middle'>2</text><text x='484' y='129.2' class='m' font-size='8.5' font-weight='700' fill='#3b2f00' text-anchor='middle'>skel</text>
+<text x='508' y='129' font-size='8' fill='#78716c'>寫plugin用的lib</text>
+</svg>

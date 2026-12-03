@@ -62,7 +62,7 @@
   <text x="800" y="62" font-size="18" font-weight="700" fill="#1e293b" text-anchor="middle">container runtime</text>
   <text x="800" y="84" font-size="13" fill="#475569" text-anchor="middle">containerd / CRI-O</text>
   <text x="800" y="161" font-size="18" font-weight="700" fill="#5b4300" text-anchor="middle">CNI plugin</text>
-  <text x="800" y="183" font-size="13" fill="#5b4300" text-anchor="middle">建veth、分配IP、設路由</text>
+  <text x="800" y="183" font-size="13" fill="#5b4300" text-anchor="middle">建veth、allocate IP、設route</text>
   <text x="770" y="446" font-size="18" font-weight="700" fill="#5b4300" text-anchor="middle">cni0</text>
   <text x="770" y="468" font-size="13" fill="#5b4300" text-anchor="middle">host上的bridge</text>
 

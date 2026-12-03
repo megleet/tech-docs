@@ -58,7 +58,7 @@ spec:
 
 <img src="images/ch08/pod-requests-formula.svg" alt="Pod的requests（scheduler用的值）= max(Σ一般container + Σsidecar, 最大的init container)。一般container和sidecar一起跑，全部加起來；init container依序跑，一次只跑一個，所以只取最大的。例子：log-agent改寫成sidecar，再加一個要400m的init container，400m = max(web的250m + log-agent的50m, init container的400m)" width="100%">
 
-**resources也可以寫在Pod這一層**：在`spec.resources`寫整個Pod的額度，由Pod裡所有container共用，不用逐一分配。這是**Pod-level resources**，只支援CPU、mem和hugepages：
+**resources也可以寫在Pod這一層**：在`spec.resources`寫整個Pod的額度，由Pod裡所有container共用，不用逐一allocate。這是**Pod-level resources**，只支援CPU、mem和hugepages：
 
 ```yaml
 spec:
@@ -118,7 +118,7 @@ Kubernetes用`requests`和`limits`管理的資源有三種：**CPU**、**mem**�
 
 - **`requests`**：保證能從scheduler拿到的量。
   - **scheduler只看`requests`**：決定Pod能不能放進一台Node。它***不看`limits`，也不看實際用量***。
-  - **CPU緊張時依比例分配**：`requests.cpu`會寫進cgroup。
+  - **CPU緊張時依比例allocate**：`requests.cpu`會寫進cgroup。
   - **mem緊張時evict**：Node的mem不夠時，用量超過`requests`越多的Pod，越先被evict。
 - **`limits`**：不能超過的上限。寫進cgroup。
   - CPU用到上限會被throttle，mem超過上限會被OOM kill。
@@ -129,7 +129,7 @@ Kubernetes用`requests`和`limits`管理的資源有三種：**CPU**、**mem**�
 
 | 欄位                                                  | cgroup v2的檔案 | 效果                                                              |
 | ----------------------------------------------------- | --------------- | ----------------------------------------------------------------- |
-| `requests.cpu`                                      | `cpu.weight`  | CPU不夠用時，各container依這個比例分配                            |
+| `requests.cpu`                                      | `cpu.weight`  | CPU不夠用時，各container依這個比例allocate                            |
 | `limits.cpu`                                        | `cpu.max`     | `500m`寫成`50000 100000`：每100ms最多用50ms                   |
 | `requests.memory`                                   | 不寫進cgroup    | 只給scheduler和eviction用                                         |
 | `limits.memory`                                     | `memory.max`  | `128Mi`寫成`134217728`，超過就OOM kill                        |
@@ -138,23 +138,23 @@ Kubernetes用`requests`和`limits`管理的資源有三種：**CPU**、**mem**�
 > [!TIP]
 > 💡 **共享和綁核**
 >
-> 限制container用CPU有兩種方式：一種是**共享**，container不固定在哪個核，和別人一起用所有的核，CPU不夠時照`cpu.weight`的比例分配；另一種是**綁核**，用cgroup的`cpuset.cpus`指定container***只能在哪幾個核上跑***，這幾個核不和別人共用。在Kubernetes裡，綁核由kubelet的CPU Manager處理，不用自己設`cpuset`。
+> 限制container用CPU有兩種方式：一種是**共享**，container不固定在哪個核，和別人一起用所有的核，CPU不夠時照`cpu.weight`的比例allocate；另一種是**綁核**，用cgroup的`cpuset.cpus`指定container***只能在哪幾個核上跑***，這幾個核不和別人共用。在Kubernetes裡，綁核由kubelet的CPU Manager處理，不用自己設`cpuset`。
 
 #### 🧮 實際寫進cgroup的值怎麼算
 
 - **`limits.cpu` → `cpu.max`**：這個檔案裡有兩個數字，用空格隔開，例如`50000 100000`，單位都是微秒（µs）：
   - **週期（第二個數字）**：多久重新計算一次，kubelet default設成100000µs（100ms），一般不會改；
-  - **配額（第一個數字）**：每個週期內，最多能用多少CPU時間：
-    - **配額 = `limits.cpu` × 週期**：`500m`是0.5 × 100000 = 50000，寫成`50000 100000`，每100ms最多用50ms，也就是***半個CPU***；`2`寫成`200000 100000`，每100ms可以用200ms，因為同時跑在2個CPU上。
+  - **quota（第一個數字）**：每個週期內，最多能用多少CPU時間：
+    - **quota = `limits.cpu` × 週期**：`500m`是0.5 × 100000 = 50000，寫成`50000 100000`，每100ms最多用50ms，也就是***半個CPU***；`2`寫成`200000 100000`，每100ms可以用200ms，因為同時跑在2個CPU上。
 
-<img src="images/ch08/cpu-max-quota.svg" alt="cpu.max的配額和週期。limits.cpu: 500m寫成cpu.max 50000 100000：每個100ms的週期裡，前50ms（配額）可以跑，後50ms被throttled，等下一個週期，0到300ms重複三次。limits.cpu: 2寫成cpu.max 200000 100000：每個週期裡CPU 1和CPU 2各跑100ms，2個CPU × 100ms = 配額200ms，可以一直跑" width="100%">
+<img src="images/ch08/cpu-max-quota.svg" alt="cpu.max的quota和週期。limits.cpu: 500m寫成cpu.max 50000 100000：每個100ms的週期裡，前50ms（quota）可以跑，後50ms被throttled，等下一個週期，0到300ms重複三次。limits.cpu: 2寫成cpu.max 200000 100000：每個週期裡CPU 1和CPU 2各跑100ms，2個CPU × 100ms = quota 200ms，可以一直跑" width="100%">
 
 其他幾個值比較單純：
 
 - **`limits.memory` → `memory.max`**：直接換算成bytes。`128Mi`是128 × 1024 × 1024 = `134217728`。
 - **`requests.memory`**：不寫進cgroup，只給scheduler和eviction用。
-- **`requests.cpu` → `cpu.weight`**：`cpu.weight`是***搶CPU時的分配比例***，只在CPU不夠用時才有作用。
-  - **例子**：Node只有1個CPU，A、B兩個container都想用滿。A的`cpu.weight`是100、B是300，就照100：300分配，A拿到25%、B拿到75%；B閒著時，A可以用滿100%。
+- **`requests.cpu` → `cpu.weight`**：`cpu.weight`是***搶CPU時的allocation比例***，只在CPU不夠用時才有作用。
+  - **例子**：Node只有1個CPU，A、B兩個container都想用滿。A的`cpu.weight`是100、B是300，就照100：300的比例allocate，A拿到25%、B拿到75%；B閒著時，A可以用滿100%。
   - **和`cpu.max`的差別**：`cpu.max`是硬上限，CPU閒著也不能超過；`cpu.weight`平常不限制任何人，只決定搶CPU時誰拿得多。
   - **為什麼分兩步**：Kubernetes最早是照cgroup v1設計的，v1用`cpu.shares`表示權重，約定**1個CPU = 1024 shares**，所以kubelet到現在還是先算出**shares** = millicpu × 1024 ÷ 1000，例如`250m` → 256；cgroup v2改用`cpu.weight`，範圍變成1～10000、default 100，所以container runtime（例如runc）再把shares換算成`cpu.weight`，過程見下圖。
 
@@ -510,7 +510,7 @@ Scheduler Cache用`assumedPods`把assumed的Pod標記出來。
 
 ### 🧩 4. 多個scheduler：什麼時候不用default
 
-上面講的都是default scheduler（`kube-scheduler`）的實作。下面看什麼時候需要換成其他scheduler。
+上面講的都是default scheduler（`kube-scheduler`）的implementation。下面看什麼時候需要換成其他scheduler。
 
 ***大部分情況用default scheduler就夠了***。真的需要時，在Pod寫`spec.schedulerName: <名字>`，default scheduler就會跳過它，交給那個scheduler排。
 
@@ -519,13 +519,13 @@ Scheduler Cache用`assumedPods`把assumed的Pod標記出來。
 | 情況                                                         | 為什麼default不夠                                                                                           | 常見的選擇                                              |
 | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
 | **AI訓練、MPI這類一組Pod要一起跑**                     | default一次排一個Pod，可能只排上一半，另一半排不上，已經排上的那一半就白白占著資源（gang scheduling的問題） | Volcano、KAI Scheduler、scheduler-plugins的coscheduling |
-| **很多團隊共用一個GPU或batch cluster，要分配額、排隊** | default沒有「團隊配額」和「job排隊」的概念                                                                  | Kueue（搭配default scheduler）、YuniKorn、Volcano       |
+| **很多團隊共用一個GPU或batch cluster，要分quota、排隊** | default沒有「團隊quota」和「job排隊」的概念                                                                  | Kueue（搭配default scheduler）、YuniKorn、Volcano       |
 | **線上服務和batch混合部署，要依實際負載排**            | default只看`requests`，不看實際用量                                                                       | Koordinator、scheduler-plugins的Trimaran                |
 
 #### 🪜 建議的順序
 
 1. 先用default scheduler，再加上affinity、taint、spread這些設定；
-2. 需要配額或排隊時，加**Kueue**，scheduler還是用default；
+2. 需要quota或排隊時，加**Kueue**，scheduler還是用default；
 3. 真的需要gang scheduling或GPU的特殊排法，才換成Volcano或KAI這類scheduler。
 
 *換scheduler的代價不小*：要多維護一個元件，兩個scheduler同時運作時也可能互搶資源。所以沒有明確的需求，就不要換。
@@ -626,15 +626,14 @@ default scheduler內建的Score plugin，可以分成三組，每組回答一個
 - **Preference scores和Filter同名**：<span class="doc-name doc-name-official">NodeAffinity</span>、<span class="doc-name doc-name-linux">TaintToleration</span>、<span class="doc-name doc-name-self">InterPodAffinity</span>、<span class="doc-name doc-name-self">PodTopologySpread</span>在Filter裡檢查***必須符合***的條件（`required`、`NoSchedule`、`DoNotSchedule`），在Score裡看***盡量符合***的條件。
 - **讓Pod集中到少數Node**：把NodeResourcesFit的`scoringStrategy`改成`MostAllocated`，用得越滿score越高，空出來的Node可以關掉省錢。
 - **讓Pod分散到不同Node**：靠內建的**PodTopologySpread**。
-
   - 沒設定時，它也有default的分散規則：按Node和zone分散，用的是`ScheduleAnyway`，***不會擋住Pod，只影響score***；
   - 要強制分散，就在Pod寫`topologySpreadConstraints`。
-- **ImageLocality也看image有多普及**：**加分 = image size × 有這個image的Node比例**。只有少數Node有這個image時，加分很少，避免Pod因為image都擠到同一台。例如：
+- **ImageLocality也看image有多普及**：**加分 = image size × 有這個image的Node比例**。只有少數Node有這個image時，加分很少，避免Pod因為image都擠到同一台。例如下表。
 
-  | 500MB的image在 | 算進去的size | score                                    |
-  | -------------- | ------------ | ---------------------------------------- |
-  | 10台裡1台      | 50MB         | (50 − 23) ÷ (1000 − 23) × 100 ≈ 3   |
-  | 10台都有       | 500MB        | (500 − 23) ÷ (1000 − 23) × 100 ≈ 49 |
+| 500MB的image在<span class="in-bullet"></span> | 算進去的size | score                                    |
+| -------------- | ------------ | ---------------------------------------- |
+| 10台裡1台      | 50MB         | (50 − 23) ÷ (1000 − 23) × 100 ≈ 3   |
+| 10台都有       | 500MB        | (500 − 23) ÷ (1000 − 23) × 100 ≈ 49 |
 
 #### ⚙️ 複雜的plugin需要precompute
 
@@ -822,10 +821,12 @@ pod-p搶佔完，還在queue裡等pod-v結束。等pod-p重排時，pod-lo的提
 
 *Kubernetes不認得GPU，GPU Pod是怎麼被排上去的？*
 
-Kubernetes內建的資源只有`cpu`、`memory`、`ephemeral-storage`幾種。GPU這類硬體，Kubernetes本身不認得：***不知道Node上有幾張GPU，也不知道怎麼把GPU交給container***。這兩件事分給兩個機制：
+Kubernetes內建的資源只有`cpu`、`memory`、`ephemeral-storage`幾種。GPU、FPGA、RDMA NIC等其他硬體device，Kubernetes本身不認得：***不知道Node上有幾個，也不知道怎麼把device交給container***。這兩件事分給兩個機制：
 
-- **Extended Resource**：用「名字＋整數」記數量，例如`nvidia.com/gpu`。Pod寫在`resources.limits`，表示要幾張；Node的`status.capacity`和`status.allocatable`記著有幾張（Node中的status來自[device plugin](#-2-device-plugin告訴kubernetes-gpu的數量)）。
-- **Device Plugin**：在Node上回報有幾張GPU；Pod排上Node之後，kubelet呼叫device plugin的`Allocate`，device plugin回傳建立container時要加上的device file、driver lib，container才用得到GPU。
+- **Extended Resource**：**用「名字＋整數」記數量**，例如`nvidia.com/gpu: 2`。Pod寫在`resources.limits`，表示要幾個；Node的`status.capacity`和`status.allocatable`記著有幾個（Node中的status來自[device plugin](#-2-device-plugin告訴kubernetes-gpu的數量)）。
+- **Device Plugin**：**在Node上回報有幾個device**；Pod排上Node之後，kubelet呼叫device plugin的`Allocate`，***device plugin回傳建立container時要加上的device file、driver lib的mount、env var***，container才用得到device。
+
+下面用最常見的NVIDIA GPU舉例。
 
 ### 🎮 1. Extended Resource：GPU怎麼寫在Pod上
 
@@ -854,11 +855,11 @@ spec:
 
 ### 🔌 2. Device Plugin：告訴Kubernetes GPU的數量
 
-Device Plugin是[kubelet直接呼叫的interface](chap-3-kubernetes-architecture-operations.md#-1-kubelet與各個interface)之一，每種硬體有自己的device plugin，例如NVIDIA GPU、Intel FPGA、SR-IOV網卡。每台Node上跑一個，通常用**DaemonSet部署**。它做三件事：
+Device Plugin是[kubelet直接呼叫的interface](chap-3-kubernetes-architecture-operations.md#-1-kubelet與各個interface)之一，每種硬體有自己的device plugin，例如NVIDIA GPU、Intel FPGA、SR-IOV NIC。每台Node上跑一個，通常用**DaemonSet部署**。它做三件事：
 
-1. **註冊**：啟動後透過unix socket向kubelet註冊，說「我管`nvidia.com/gpu`」。
-2. **回報GPU數量和健康狀態**：用`ListAndWatch`這個gRPC stream，**持續告訴kubelet這台Node的GPU ID列表和健康狀態：** 例如`GPU0`～`GPU3`，以及哪幾張壞了。*kubelet把ID列表留在自己的mem裡，把數量寫進Node的`status.capacity`和`status.allocatable`*，例如`nvidia.com/gpu: 4`，**scheduler才看得到**。
-3. **分配**：Pod排上這台Node、container啟動前，***kubelet***從自己的ID列表挑好要給哪幾張GPU，再呼叫plugin的`Allocate`。plugin回傳**container要用GPU需要的東西：device file（例如`/dev/nvidia0`）、driver lib的mount path、env var（例如`NVIDIA_VISIBLE_DEVICES`）**。kubelet把這些參數寫入container creation request，透過[CRI](chap-3-kubernetes-architecture-operations.md#-1-kubelet與各個interface)交給container runtime。container runtime依據request建立container，container才可以使用GPU。
+1. **註冊Device**：啟動後透過unix socket向kubelet註冊，說「我管`nvidia.com/gpu`」。
+2. **回報num和health**：用`ListAndWatch`這個gRPC stream，**持續告訴kubelet這台Node的GPU ID列表和健康狀態：** 例如`GPU0`～`GPU3`，以及哪幾張壞了。*kubelet把ID列表留在自己的mem裡，把數量寫進Node的`status.capacity`和`status.allocatable`*，例如`nvidia.com/gpu: 4`，**scheduler才看得到**。
+3. **Allocate**：Pod排上這台Node、container啟動前，***kubelet***從自己的ID列表挑好要給哪幾張GPU，再呼叫plugin的`Allocate`。*plugin回傳**container要用GPU需要的東西：device file（例如`/dev/nvidia0`）、driver lib的mount path、env var（例如`NVIDIA_VISIBLE_DEVICES`）***。kubelet把這些參數寫入container creation request，透過[CRI](chap-3-kubernetes-architecture-operations.md#-1-kubelet與各個interface)交給container runtime。container runtime依據request建立container。这样，container里就会出现 GPU device和driver的path，才可以使用GPU。
 
 ![device plugin的三步。gpu-node-a上有device plugin（DaemonSet）和kubelet。① 註冊：device plugin告訴kubelet「我管nvidia.com/gpu」。② ListAndWatch：device plugin持續回報GPU0～3和健不健康，kubelet把GPU ID列表留在mem裡，只把數量寫進API server裡Node的status（nvidia.com/gpu: 4），scheduler就看得到4張。③ kubelet挑GPU1，呼叫Allocate(GPU1)，device plugin回傳device file、lib、env var，kubelet建立container時把它們加上，container裡就有GPU1](images/ch08/device-plugin-flow.svg){ width="100%" }
 
@@ -873,15 +874,15 @@ kubectl describe node gpu-node-a | grep -A6 Allocatable
 > [!TIP]
 > `-A6`的意思是：印出找到`Allocatable`的那一行，再加上它***後面（After）的6行***。
 
-Device Plugin只負責記帳和分配，Node上還要有另外兩個元件：
+Device Plugin只負責記帳和allocate，Node上還要有另外兩個元件：
 
 | 元件                                                                                                                    | 作用                                               |
 | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| <span class="doc-gpu-num doc-gpu-plugin">1</span><span class="doc-gpu doc-gpu-plugin">Device Plugin</span>              | 向kubelet註冊、回報、分配GPU                       |
+| <span class="doc-gpu-num doc-gpu-plugin">1</span><span class="doc-gpu doc-gpu-plugin">Device Plugin</span>              | 向kubelet註冊、回報、allocate GPU                       |
 | <span class="doc-gpu-num doc-gpu-driver">2</span><span class="doc-gpu doc-gpu-driver">GPU driver</span>                 | host上的驅動程式，沒有它GPU不能用                  |
 | <span class="doc-gpu-num doc-gpu-toolkit">3</span><span class="doc-gpu doc-gpu-toolkit">NVIDIA Container Toolkit</span> | 讓container runtime把GPU和driver的lib帶進container |
 
-![GPU Node上的三個元件。① Device Plugin：和kubelet用gRPC相連，負責註冊、回報、分配GPU。② GPU driver：host這一層的驅動程式，壓在所有東西底下，沒有它GPU不能用。③ NVIDIA Container Toolkit：裝在container runtime（例如containerd）上，把GPU和lib帶進container。kubelet透過CRI叫container runtime建立container，container裡有/dev/nvidia1和driver lib；/dev/nvidia1對應最下面的GPU1](images/ch08/gpu-node-components.svg){ width="90%" }
+![GPU Node上的三個元件。① Device Plugin：和kubelet用gRPC相連，負責註冊、回報、allocate GPU。② GPU driver：host這一層的驅動程式，壓在所有東西底下，沒有它GPU不能用。③ NVIDIA Container Toolkit：裝在container runtime（例如containerd）上，把GPU和lib帶進container。kubelet透過CRI叫container runtime建立container，container裡有/dev/nvidia1和driver lib；/dev/nvidia1對應最下面的GPU1](images/ch08/gpu-node-components.svg){ width="90%" }
 
 ***三個缺一不可***。通常用**NVIDIA GPU Operator**一次裝好，它還會裝**GPU Feature Discovery**，替Node加上GPU型號的label，例如`nvidia.com/gpu.product`。
 
@@ -928,11 +929,11 @@ default一張GPU只能給一個container，`nvidia.com/gpu`也不能寫0.5。inf
 | **MPS**<br />Multi-Process Service | 多個Pod/process**同時**在同一張GPU上跑    | 中：可以限制每個Pod/process的mem和運算量 |
 | **MIG**<br />Multi-Instance GPU    | A100、H100這類GPU在硬體上切成幾個獨立的instance | 好：硬體隔離，各自有mem和運算單元        |
 
-![Time-slicing：輪流用。運算那一排沿著時間是A、B、C、A、B、C，同一時間只有一個Pod在跑；mem那一排A、B、C連在一起，大家共用，沒有界線](images/ch08/gpu-share-timeslicing.svg){ width="70%" }
+![Time-slicing：輪流用。運算那一排沿著時間是A、B、C、A、B、C，同一時間只有一個Pod在跑；mem那一排A、B、C連在一起，大家共用，沒有界線](images/ch08/gpu-share-timeslicing.svg){ width="80%" }
 
-![MPS：同時跑，軟性上限。運算和mem都被A、B、C同時各用一部分，中間用虛線隔開，虛線是可以設定的上限，不是硬體隔離](images/ch08/gpu-share-mps.svg){ width="70%" }
+![MPS：同時跑，軟性上限。運算和mem都被A、B、C同時各用一部分，中間用虛線隔開，虛線是可以設定的上限，不是硬體隔離](images/ch08/gpu-share-mps.svg){ width="80%" }
 
-![MIG：硬體切開。A100切成3g.20gb、2g.10gb、1g.5gb、1g.5gb四塊，各自有運算和mem（20GB、10GB、5GB、5GB），中間是黑色的硬體牆；A、B、C各用一塊，最後一塊空著](images/ch08/gpu-share-mig.svg){ width="70%" }
+![MIG：硬體切開。A100切成3g.20gb、2g.10gb、1g.5gb、1g.5gb四塊，各自有運算和mem（20GB、10GB、5GB、5GB），中間是黑色的硬體牆；A、B、C各用一塊，最後一塊空著](images/ch08/gpu-share-mig.svg){ width="80%" }
 
 - **Time-slicing、MPS**：在device plugin的config裡打開，plugin把1張GPU回報成好幾份，例如4份。Pod照樣寫`nvidia.com/gpu: 1`，拿到的是其中一份。
 - **MIG**：切好的每一種規格是一種Extended Resource，Pod寫例如`nvidia.com/mig-1g.10gb: 1`。
@@ -1030,7 +1031,7 @@ Pod排上之後，kubelet再請DRA driver把device準備好、交給container。
 >
 > - **大部分還是device plugin**：NVIDIA GPU Operator default裝的是device plugin；vLLM、KServe這些常見的部署方式，Pod寫的也都是`nvidia.com/gpu`。一個Pod用一張或幾張完整的GPU，device plugin就夠用。
 > - **跨Node的NVLink要用DRA**：GB200 NVL72這類機櫃，好幾台Node的GPU用NVLink連成一個domain。NVIDIA的DRA driver用一種叫**ComputeDomain**的資源來管理它，device plugin做不到。
-> - **其他用DRA的共用方式還在早期**：用DRA分配整張GPU、事先切好的MIG已經可以用；動態切MIG、MPS還是alpha。
+> - **其他用DRA的共用方式還在早期**：用DRA allocate整張GPU、事先切好的MIG已經可以用；dynamic切MIG、MPS還是alpha。
 > - **二選一**：GPU Operator可以裝device plugin，也可以裝DRA driver，但同一個cluster只能選一種。
 
 ## 思考題

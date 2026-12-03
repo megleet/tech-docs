@@ -10,7 +10,7 @@
 <rect x="20" y="14" width="300" height="250" rx="16" fill="#f1ecfa" stroke="#7c5cbf" stroke-width="2.5"/>
 </g>
 <text x="170" y="50" font-size="24" font-weight="800" fill="#5b3fa0" text-anchor="middle">program</text>
-<text x="170" y="76" font-size="15" font-weight="800" fill="#7c5cbf" text-anchor="middle">靜態表現</text>
+<text x="170" y="76" font-size="15" font-weight="800" fill="#7c5cbf" text-anchor="middle">static表現</text>
 <text x="170" y="104" font-size="13.5" font-weight="600" fill="#475569" text-anchor="middle">平常都安安靜靜地待在disk上</text>
 <!-- disk -->
 <path d="M90 140 V 214 A 80 14 0 0 0 250 214 V 140" fill="#6d4fc2"/>
@@ -27,7 +27,7 @@
 <rect x="420" y="14" width="460" height="250" rx="16" fill="#fde7f1" stroke="#d81b60" stroke-width="2.5"/>
 </g>
 <text x="650" y="50" font-size="24" font-weight="800" fill="#ad1457" text-anchor="middle">process</text>
-<text x="650" y="76" font-size="15" font-weight="800" fill="#d81b60" text-anchor="middle">動態表現</text>
+<text x="650" y="76" font-size="15" font-weight="800" fill="#d81b60" text-anchor="middle">dynamic表現</text>
 <text x="650" y="104" font-size="13.5" font-weight="700" fill="#0e7c66" text-anchor="middle">資料和狀態以及執行環境的總和</text>
 <g font-size="13.5" font-weight="700" fill="#334155" text-anchor="middle">
 <rect x="440" y="122" width="420" height="34" rx="8" fill="#ffffff" stroke="#f0a1c0" stroke-width="1.5"/>

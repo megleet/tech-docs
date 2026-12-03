@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 421 242" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+  <!-- intro (slide text) -->
+  <g font-size="10" font-weight="600" fill="#2b2b3a">
+    <text x="0" y="11"><tspan font-weight="800" fill="#dc2626">Leap Second:</tspan> At 23:59:59 UTC on the last day of a month</text>
+    <text x="0" y="24">(usually 30 June or 31 December), one of three things happens:</text>
+  </g>
+  <g font-size="9">
+    <text x="4" y="40" fill="#d6457f">▶ The clock immediately jumps forward to 00:00:00, skipping one second (<tspan font-weight="700">negative leap second</tspan>)</text>
+    <text x="4" y="53" fill="#8a8f9c">▶ The clock moves to 00:00:00 after one second, as usual</text>
+    <text x="4" y="66" fill="#6d4fc2">▶ The clock moves to 23:59:60 after one second, then to 00:00:00</text>
+    <text x="14" y="78" fill="#6d4fc2">one second later (<tspan font-weight="700">positive leap second</tspan>)</text>
+  </g>
+
+  <g transform="translate(0 86)">
+    <!-- header -->
+    <path d="M0 6 A6 6 0 0 1 6 0 L415 0 A6 6 0 0 1 421 6 L421 22 L0 22 Z" fill="#3b3355"/>
+    <g fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">
+      <text x="56.5" y="15">Type</text>
+      <text x="237" y="15">Starting at 23:59:58, each cell = 1 SI second</text>
+      <text x="391" y="15">Minute</text>
+    </g>
+
+    <!-- body background -->
+    <path d="M0 22 L421 22 L421 118 A6 6 0 0 1 415 124 L6 124 A6 6 0 0 1 0 118 Z" fill="#ffffff"/>
+
+    <!-- label column -->
+    <rect x="0" y="22" width="113" height="34" fill="#d6457f"/>
+    <rect x="0" y="56" width="113" height="34" fill="#8a8f9c"/>
+    <path d="M0 90 L113 90 L113 124 L6 124 A6 6 0 0 1 0 118 Z" fill="#6d4fc2"/>
+    <g text-anchor="middle" fill="#ffffff">
+      <g font-size="10" font-weight="700">
+        <text x="56.5" y="37">Negative leap second</text>
+        <text x="56.5" y="71">Normal</text>
+        <text x="56.5" y="105">Positive leap second</text>
+      </g>
+      <g font-size="7.5" fill-opacity="0.85">
+        <text x="56.5" y="50">skips 23:59:59</text>
+        <text x="56.5" y="84">as usual</text>
+        <text x="56.5" y="118">adds 23:59:60</text>
+      </g>
+    </g>
+
+    <!-- cell colours: same second = same colour -->
+    <rect x="113" y="22" width="62" height="34" fill="#eceef2"/>
+    <rect x="175" y="22" width="62" height="34" fill="#d6f2e4"/>
+    <rect x="237" y="22" width="62" height="34" fill="#fde4cf"/>
+    <rect x="299" y="22" width="62" height="34" fill="#fbe1ec"/>
+    <rect x="113" y="56" width="62" height="34" fill="#eceef2"/>
+    <rect x="175" y="56" width="62" height="34" fill="#e6e3ff"/>
+    <rect x="237" y="56" width="62" height="34" fill="#d6f2e4"/>
+    <rect x="299" y="56" width="62" height="34" fill="#fde4cf"/>
+    <rect x="113" y="90" width="62" height="34" fill="#eceef2"/>
+    <rect x="175" y="90" width="62" height="34" fill="#e6e3ff"/>
+    <rect x="237" y="90" width="62" height="34" fill="#ffd23f"/>
+    <rect x="299" y="90" width="62" height="34" fill="#d6f2e4"/>
+
+    <!-- second cells -->
+    <g font-family="Menlo, monospace" font-size="10.5" text-anchor="middle" fill="#3b3355">
+      <text x="144" y="43">23:59:58</text>
+      <text x="206" y="43">00:00:00</text>
+      <text x="268" y="43">00:00:01</text>
+      <text x="330" y="43">00:00:02</text>
+
+      <text x="144" y="77">23:59:58</text>
+      <text x="206" y="77">23:59:59</text>
+      <text x="268" y="77">00:00:00</text>
+      <text x="330" y="77">00:00:01</text>
+
+      <text x="144" y="111">23:59:58</text>
+      <text x="206" y="111">23:59:59</text>
+      <text x="268" y="111" fill="#4a3600" font-weight="700">23:59:60</text>
+      <text x="330" y="111">00:00:00</text>
+    </g>
+
+    <!-- minute length -->
+    <g font-size="11" font-weight="700" text-anchor="middle">
+      <text x="391" y="43" fill="#a8305f">59 s</text>
+      <text x="391" y="77" fill="#4b5160">60 s</text>
+      <text x="391" y="111" fill="#4b3596">61 s</text>
+    </g>
+
+    <!-- grid lines -->
+    <g stroke="#ffffff" stroke-width="1.5">
+      <line x1="113" y1="56" x2="421" y2="56"/>
+      <line x1="113" y1="90" x2="421" y2="90"/>
+      <line x1="175" y1="22" x2="175" y2="124"/>
+      <line x1="237" y1="22" x2="237" y2="124"/>
+      <line x1="299" y1="22" x2="299" y2="124"/>
+      <line x1="361" y1="22" x2="361" y2="124"/>
+    </g>
+    <rect x="0.5" y="0.5" width="420" height="123" rx="6" fill="none" stroke="#c9c4d8"/>
+  </g>
+
+  <!-- footnote -->
+  <g font-size="9" fill="#6b6b7b">
+    <text x="0" y="225">This is announced about 6 months beforehand (IERS Bulletin C).</text>
+    <text x="0" y="238">From 1972 to 2016, 27 leap seconds were inserted, all positive.</text>
+  </g>
+</svg>

@@ -14,6 +14,8 @@ icon: simple/kubernetes
 
 <img src="images/ch03/k8s-components.svg" alt="Kubernetes架構：control plane上的API Server、Scheduler、Controller Manager和etcd；Node上的kubelet透過CRI、CSI、Device Plugin API和各元件互動，container runtime再透過CNI、OCI設定網路和執行container，kube-proxy把Service規則寫進kernel" width="744">
 
+想看這些元件怎麼一起運作，可以看[Kubernetes services（Understanding Kubernetes Networking Part 4）](https://www.youtube.com/watch?v=BZk2HUKsxAQ)的***前10分鐘***，它把整個Kubernetes架構的流程走一遍。
+
 ### 🧩 1. kubelet與各個interface
 
 kubelet是Node上最核心的組件。它本身不直接操作container：Node上的元件透過一組***標準interface***互動，其中CRI、CSI、Device Plugin是kubelet直接呼叫的，CNI、OCI則由container runtime呼叫：
@@ -52,9 +54,9 @@ Linux（namespace、cgroups）
 | **位置**       | 每個Node各一個。通常以DaemonSet的形式執行，所以每台機器都會有一個kube-proxy Pod                                 |
 | **和誰溝通**   | **直接和API Server溝通**，用REST watch監看Service和EndpointSlice的變化。它**不經過kubelet** |
 | **做什麼**     | 把「Service的虛擬IP（ClusterIP）→ 後端Pod IP」的轉發規則，寫進Node的Linux kernel                               |
-| **怎麼寫規則** | default用iptables，也可以用nftables，都是設定kernel的netfilter                                               |
+| **怎麼寫規則** | default用iptables，也可以用nftables，都是設定kernel的[netfilter](chap-11-network.md#-4-iptables和netfilter)                                               |
 
-所以比喻裡的「Service = 部門總機」，負責替總機設定轉接規則的，就是每台Node上的kube-proxy；真正轉接電話（轉發封包）的，是kernel的netfilter。
+所以比喻裡的「Service = 部門總機」，負責替總機設定轉接規則的，就是每台Node上的kube-proxy；真正轉接電話（轉發packet）的，是kernel的netfilter。
 
 ```
 API Server
@@ -70,7 +72,7 @@ Linux kernel（netfilter）
 
 |                  | CNI plugin                                          | kube-proxy                                       |
 | ---------------- | --------------------------------------------------- | ------------------------------------------------ |
-| **負責**   | Pod本身的網路：替Pod建立網卡、分配IP，讓Pod之間互通 | Service的網路：把send到Service IP的流量轉給後端Pod |
+| **負責**   | Pod本身的網路：替Pod建立network interface、allocate IP，讓Pod之間互通 | Service的網路：把send到Service IP的流量轉給後端Pod |
 | **誰呼叫** | container runtime，建立、刪除Pod時各執行一次        | 自己一直在跑，監看API Server                     |
 
 另外，有些CNI會***取代kube-proxy***，例如Cilium用eBPF直接處理Service轉發。這時cluster裡就不需要kube-proxy。
@@ -426,7 +428,7 @@ bindAddress: 0.0.0.0
 | `kubeadm.yaml`裡的那一段                                                                 | 內容                                                  | kubeadm把它寫到哪裡                                                                   | 最後誰讀取                                                       |
 | ------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
 | `InitConfiguration`                                                                      | 這台機器自己的config，例如IP、container runtime的socket | 只在`init`時使用                                                                    | kubeadm自己                                                      |
-| `ClusterConfiguration`整份                                                               | 整個cluster共用的config，例如版本、網段                 | `kube-system`裡的ConfigMap `kubeadm-config`                                       | 之後的`kubeadm join`、`kubeadm upgrade`                      |
+| `ClusterConfiguration`整份                                                               | 整個cluster共用的config，例如版本、subnet                 | `kube-system`裡的ConfigMap `kubeadm-config`                                       | 之後的`kubeadm join`、`kubeadm upgrade`                      |
 | `ClusterConfiguration`的`apiServer` / `controllerManager` / `scheduler` / `etcd` | 各元件的參數，例如`extraArgs`                       | 對應的[Static Pod](#static-pod) YAML，`/etc/kubernetes/manifests/*.yaml`裡的啟動參數 | 那4個Static Pod                                                  |
 | `KubeletConfiguration`                                                                   | kubelet的config                                         | host上的`/var/lib/kubelet/config.yaml`，另外存一份成ConfigMap `kubelet-config`    | 直接跑在host上的kubelet；之後`join`的Node也從ConfigMap拿同一份 |
 | `KubeProxyConfiguration`                                                                 | kube-proxy的config                                      | ConfigMap `kube-proxy`                                                              | kube-proxy的**DaemonSet** Pod                              |
@@ -585,7 +587,7 @@ kubectl get secrets -n kube-system | grep bootstrap-token
 > # → Taints:  node-role.kubernetes.io/control-plane:NoSchedule
 > ```
 >
-> - **taint是什麼**：加在Node上的「**排斥標記**」。`NoSchedule`表示scheduler***不會***把一般Pod分配到這個Node，除非Pod宣告了對應的***toleration***。
+> - **taint是什麼**：加在Node上的「**排斥標記**」。`NoSchedule`表示scheduler***不會***把一般Pod schedule到這個Node，除非Pod宣告了對應的***toleration***。
 > - **為什麼Master要有**：讓app的Pod只跑在Worker上，不和control plane搶資源，也避免app影響API Server和etcd。
 >
 > 要讓一般的Pod也能跑在Master上，有兩種做法：
@@ -683,7 +685,7 @@ kubectl apply -f https://github.com/flannel-io/flannel/releases/latest/download/
 ```
 
 - **只要執行一次**：它建立的是DaemonSet，已經join的Node和之後才join的Node，都會自動有一個Flannel Pod。
-- **網段要一致**：Flannel default的Pod網段是`10.244.0.0/16`，和[Step 2](#-為kubeadm-init準備執行參數optional)`kubeadm.yaml`裡的`podSubnet`一樣。換別的CNI plugin時，要確認兩邊config相同。
+- **subnet要一致**：Flannel default的Pod subnet是`10.244.0.0/16`，和[Step 2](#-為kubeadm-init準備執行參數optional)`kubeadm.yaml`裡的`podSubnet`一樣。換別的CNI plugin時，要確認兩邊config相同。
 
 裝好之後，再跑一次`kubectl get nodes`和`kubectl get pods -n kube-system`，確認所有Node都變成`Ready`、CoreDNS變成`Running`。
 

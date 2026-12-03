@@ -28,3 +28,14 @@ icon: lucide/house
 - [Ch-3 Channel & Select](go-concurrency/chap-3-channel-select.md)
 - [Ch-4 sync pkg：WaitGroup / Mutex](go-concurrency/chap-4-sync-pkg.md)
 - [Ch-5 Concurrency Patterns](go-concurrency/chap-5-concurrency-patterns.md)
+
+## Distributed System
+
+- [Reference](distributed-system/reference.md)
+- [Ch-1 Distributed System基礎](distributed-system/chap-1-basics.md)
+- [Ch-2 Time, Clock & Order](distributed-system/chap-2-time-clock-order.md)
+- [Ch-3 Replication](distributed-system/chap-3-replication.md)
+- [Ch-4 Partitioning & Sharding](distributed-system/chap-4-partitioning.md)
+- [Ch-5 Consistency Models & CAP](distributed-system/chap-5-consistency-cap.md)
+- [Ch-6 Consensus：Raft / Paxos](distributed-system/chap-6-consensus.md)
+- [Ch-7 Distributed Transactions](distributed-system/chap-7-distributed-transactions.md)

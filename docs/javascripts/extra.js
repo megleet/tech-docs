@@ -25,6 +25,28 @@ document$.subscribe(() => {
     h1.prepend(icon);
   }
 
+  // Tables / images that belong to a bullet: the editor breaks block content
+  // indented under a bullet, so the Markdown keeps it at top level right after
+  // the list, and JS moves it into the list's last item.
+  // - Table: put <span class="in-bullet"></span> in any cell.
+  // - Image: add .in-bullet to its attr list, ![...](x.svg){ width="100%" .in-bullet }.
+  // - Bullet in the middle of a list: end the list after that bullet, put the
+  //   table / image, then continue the list. The two lists are joined back into one.
+  document.querySelectorAll(".md-typeset .in-bullet").forEach((mark) => {
+    const wrap = mark.tagName === "IMG" ? mark.closest("p") || mark
+      : mark.closest(".md-typeset__scrollwrap") || mark.closest(".md-typeset__table") || mark.closest("table");
+    if (!wrap) return;
+    const list = wrap.previousElementSibling;
+    if (!list || !/^(UL|OL)$/.test(list.tagName) || !list.lastElementChild) return;
+    list.lastElementChild.append(wrap);
+    wrap.classList.add("doc-in-bullet");
+    const rest = list.nextElementSibling;
+    if (rest && rest.tagName === list.tagName) {
+      list.append(...rest.children);
+      rest.remove();
+    }
+  });
+
   // Grouped tables: a tag with "doc-group" starts a group. Every group-column
   // cell of that group gets the tag's background color (as a CSS var, so dark
   // mode still works); cells after the first hide their top line.
@@ -248,6 +270,14 @@ document$.subscribe(() => {
     let before = "";
     for (let n = el.previousSibling; n; n = n.previousSibling) before = n.textContent + before;
     if (onlyEmojiOrSpace.test(before)) el.classList.add("doc-label");
+  });
+
+  // A bullet whose label starts with a circled number ("- **① GC pause**：") already
+  // has its own marker, so hide the bullet dot
+  document.querySelectorAll(".md-typeset li > strong:first-child, .md-typeset li > p:first-child > strong:first-child").forEach((el) => {
+    const prev = el.previousSibling;
+    if (prev && prev.textContent.trim()) return;
+    if (/^[①-⑳]/.test(el.textContent.trim())) el.closest("li").classList.add("doc-numbered");
   });
 
   // *Italic with **bold** inside*: the em also has its own text, so it is a small

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 731 321" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d6457f"/></marker>
+    <marker id="a-back" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f9d76"/></marker>
+    <marker id="a-c3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c99a00"/></marker>
+    <marker id="a-icmp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#ff8fc0"/></marker>
+    <marker id="a-reply" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6d4fc2"/></marker>
+    <marker id="a-br" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4ade80"/></marker>
+  </defs>
+  <rect x="4" y="4" width="731" height="321" fill="#ffffff"/>
+
+  <!-- host frame -->
+  <rect x="8" y="8" width="723" height="313" rx="12" fill="#f4f5f7" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="22" y="30" font-size="15" font-weight="800" fill="#1e293b">host</text>
+
+  <!-- c1 / c2 / c3 frames -->
+  <rect x="24" y="40" width="194" height="98" rx="10" fill="#f5f3ff" stroke="#6d4fc2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="36" y="60" font-size="14" font-weight="800" fill="#3b2a7a">c1<tspan font-size="11" font-weight="500" fill="#64748b">  network namespace</tspan></text>
+  <text x="36" y="80" font-size="11" font-family="Menlo, Consolas, monospace" fill="#1e293b">10.10.0.0/24 dev eth0</text>
+  <text x="36" y="97" font-size="11" font-weight="700" fill="#1f9d76">① 同一個subnet：直接從eth0送</text>
+
+  <rect x="272" y="40" width="174" height="98" rx="10" fill="#f5f3ff" stroke="#6d4fc2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="284" y="60" font-size="14" font-weight="800" fill="#3b2a7a">c2<tspan font-size="11" font-weight="500" fill="#64748b">  network namespace</tspan></text>
+  <text x="284" y="80" font-size="11" font-family="Menlo, Consolas, monospace" fill="#1e293b">MAC 26:88:93:e4:cd:ae</text>
+  <text x="284" y="97" font-size="10" fill="#64748b">收到ARP、ping，回覆</text>
+
+  <rect x="500" y="40" width="174" height="98" rx="10" fill="#f5f3ff" stroke="#6d4fc2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="512" y="60" font-size="14" font-weight="800" fill="#3b2a7a">c3<tspan font-size="11" font-weight="500" fill="#64748b">  network namespace</tspan></text>
+  <text x="512" y="80" font-size="11" font-family="Menlo, Consolas, monospace" fill="#1e293b">MAC 7e:31:5a:c8:02:9f</text>
+  <text x="512" y="97" font-size="10" fill="#64748b">收到ARP：問的不是我，丟掉</text>
+
+  <!-- everything below the frame text moves up 18 -->
+  <g transform="translate(0 -18)">
+  <!-- eth0 chips -->
+  <rect x="74" y="122" width="94" height="24" rx="7" fill="#ffd23f"/>
+  <text x="121" y="138.5" font-size="12" font-weight="700" fill="#4a3600" text-anchor="middle">eth0<tspan font-size="10" font-weight="400" dx="5">10.10.0.11</tspan></text>
+  <rect x="312" y="122" width="94" height="24" rx="7" fill="#ffd23f"/>
+  <text x="359" y="138.5" font-size="12" font-weight="700" fill="#4a3600" text-anchor="middle">eth0<tspan font-size="10" font-weight="400" dx="5">10.10.0.12</tspan></text>
+  <rect x="540" y="122" width="94" height="24" rx="7" fill="#ffd23f"/>
+  <text x="587" y="138.5" font-size="12" font-weight="700" fill="#4a3600" text-anchor="middle">eth0<tspan font-size="10" font-weight="400" dx="5">10.10.0.13</tspan></text>
+
+  <!-- bridge -->
+  <rect x="24" y="236" width="691" height="95" rx="12" fill="#5b4fe9"/>
+  <text x="34" y="268" font-size="14" font-weight="800" fill="#ffffff">br0</text>
+  <text x="34" y="281" font-size="11" font-weight="500" fill="#e4e1ff">bridge</text>
+  <text x="34" y="294" font-size="10" fill="#e4e1ff">10.10.0.1</text>
+
+  <!-- veth pair links -->
+  <g stroke="#475569" stroke-width="4" stroke-linecap="round">
+    <line x1="121" y1="146" x2="121" y2="222"/>
+    <line x1="359" y1="146" x2="359" y2="222"/>
+    <line x1="587" y1="146" x2="587" y2="222"/>
+  </g>
+
+  <!-- step arrows (hug the veth lines) -->
+  <path d="M131 162 V 218" fill="none" stroke="#1f9d76" stroke-width="2" marker-end="url(#a-back)"/>
+  <path d="M141 162 V 218" fill="none" stroke="#d6457f" stroke-width="2" marker-end="url(#a-out)"/>
+  <path d="M369 218 V 162" fill="none" stroke="#1f9d76" stroke-width="2" marker-end="url(#a-back)"/>
+  <path d="M379 162 V 218" fill="none" stroke="#1f9d76" stroke-width="2" marker-end="url(#a-back)"/>
+  <path d="M389 218 V 162" fill="none" stroke="#d6457f" stroke-width="2" marker-end="url(#a-out)"/>
+  <path d="M597 218 V 162" fill="none" stroke="#1f9d76" stroke-width="2" marker-end="url(#a-back)"/>
+
+  <!-- veth chips (on bridge edge) -->
+  <rect x="91" y="222" width="60" height="28" rx="7" fill="#d6457f"/>
+  <text x="121" y="240" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">veth-c1</text>
+  <rect x="329" y="222" width="60" height="28" rx="7" fill="#d6457f"/>
+  <text x="359" y="240" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">veth-c2</text>
+  <rect x="557" y="222" width="60" height="28" rx="7" fill="#d6457f"/>
+  <text x="587" y="240" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">veth-c3</text>
+
+  <!-- ③ ARP (yellow): flood to every other port, routed along the bottom -->
+  <path d="M105 250 V 321 H 383 V 256" fill="none" stroke="#4ade80" stroke-width="2" marker-end="url(#a-br)"/>
+  <path d="M383 321 H 587 V 256" fill="none" stroke="#4ade80" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-br)"/>
+  <text x="157" y="315" font-size="11" font-weight="700" fill="#86efac">③ ARP：轉給其他所有port</text>
+  <text x="485.0" y="315" font-size="11" font-weight="700" fill="#86efac" text-anchor="middle">③ ARP也轉給veth-c3</text>
+
+  <!-- ⑤ ICMP (pink): goes through the FDB, only to veth-c2 -->
+  <path d="M137 250 V 279 H 155" fill="none" stroke="#ff8fc0" stroke-width="2" marker-end="url(#a-icmp)"/>
+  <path d="M323 279 H 335 V 256" fill="none" stroke="#ff8fc0" stroke-width="2" marker-end="url(#a-icmp)"/>
+
+  <!-- FDB -->
+  <rect x="157" y="255" width="166" height="46" rx="6" fill="#ece9ff"/>
+  <text x="167" y="269" font-size="9.5" font-weight="800" fill="#3b2a7a">FDB<tspan font-size="8.5" font-weight="500" fill="#64748b">（③、④步學到）</tspan></text>
+  <g font-size="8.5" font-family="Menlo, Consolas, monospace" fill="#1e293b">
+    <text x="167" y="282">c2:25:db:53:35:dc → veth-c1</text>
+    <text x="167" y="294">26:88:93:e4:cd:ae → veth-c2</text>
+  </g>
+  <text x="157" y="249" font-size="11" font-weight="700" fill="#ffb3d6">⑥ ICMP：查FDB，只轉給veth-c2</text>
+
+  <!-- labels over lines (halo) -->
+  <g paint-order="stroke" stroke="#f4f5f7" stroke-width="4" stroke-linejoin="round">
+    <text x="115" y="170" text-anchor="end" font-size="10" fill="#64748b">veth pair</text>
+    <text x="353" y="170" text-anchor="end" font-size="10" fill="#64748b">veth pair</text>
+    <text x="581" y="170" text-anchor="end" font-size="10" fill="#64748b">veth pair</text>
+    <text x="149" y="178" font-size="11" font-weight="700" fill="#1f9d76">② ARP broadcast</text>
+    <text x="149" y="190" font-size="10" fill="#64748b">誰是10.10.0.12？</text>
+    <text x="149" y="204" font-size="11" font-weight="700" fill="#d6457f">⑤ ICMP</text>
+    <text x="149" y="216" font-size="10" fill="#64748b">目的MAC填c2的eth0</text>
+    <text x="397" y="178" font-size="11" font-weight="700" fill="#1f9d76">③ ARP送進c2</text>
+    <text x="397" y="191" font-size="11" font-weight="700" fill="#1f9d76">④ ARP reply</text>
+    <text x="397" y="203" font-size="10" fill="#64748b">10.10.0.12是我</text>
+    <text x="397" y="217" font-size="11" font-weight="700" fill="#d6457f">⑥ ICMP送進c2</text>
+    <text x="615" y="178" font-size="11" font-weight="700" fill="#1f9d76">③ ARP送進c3</text>
+    <text x="615" y="190" font-size="10" fill="#64748b">⑥ ICMP不會送到這裡</text>
+  </g>
+  </g>
+</svg>

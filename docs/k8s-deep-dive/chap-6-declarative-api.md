@@ -153,9 +153,9 @@ Istio是一個***Service Mesh***：不用改app的程式，就能替cluster裡�
 
 Istio有兩種模式：
 
-1）**每個Node**上放一個ztunnel DaemonSet的**ambient mode**。
+① **每個Node**上放一個ztunnel DaemonSet的**ambient mode**。
 
-2）**每個Pod**裡放一個Envoy的**sidecar mode**。
+② **每個Pod**裡放一個Envoy的**sidecar mode**。
 
 兩者的差別在***網絡******proxy放在哪裡***：
 
@@ -189,7 +189,7 @@ sidecar mode架構如下。這一節用**sidecar mode說明**，因為它最能�
 Pod裡的container***共用同一個network namespace***（見[Ch-4](chap-4-container-orchestration-pod.md#-1-共用network-namespace的結果)），所以只要改這個network namespace的iptables規則，就能讓app的流量都先經過Envoy：
 
 - **規則做什麼**：app的outbound流量，轉到Envoy的port 15001；inbound流量，轉到port 15006；Envoy自己的outbound流量（UID 1337）不轉，避免繞圈。
-- **誰設定iptables**：不是Envoy，也不是使用者。***sidecar mode下***有兩種方式：
+- **誰設定[iptables](chap-11-network.md#-4-iptables和netfilter)**：不是Envoy，也不是使用者。***sidecar mode下***有兩種方式：
   - **init container `istio-init`**：和Envoy一起，由[sidecar injection](#-3-sidecar怎麼自動加進pod)自動加進Pod。它在app啟動前執行`istio-iptables`程式寫好規則，然後結束。改iptables需要`NET_ADMIN`（Linux改網路設定的capability）權限，所以每個Pod裡都多了一個高權限的container。很多cluster用Pod Security Admission限制Pod的權限，`baseline`以上的等級不允許`NET_ADMIN`，這種Pod會直接被拒絕。
   - **Istio CNI plugin**：安裝Istio時部署的DaemonSet，在每個Node上加一個CNI plugin。建立Pod網路時就把規則寫好，Pod裡不需要高權限的init container，官方建議用這種。
 
@@ -350,7 +350,7 @@ Kubernetes裡所有元件都透過API Server讀寫object：不管是你用**kube
 | **② Authorization**        | 確認這個身分能不能對這個resource做這個動作     | [RBAC](#rbac)：Role / RoleBinding                                                 |
 | **③ Mutating admission**   | **修改**object                       | `ServiceAccount` admission controller替Pod加上token volume；Istio inject Envoy |
 | **④ Schema validation**    | 檢查欄位型別、必填欄位                         | `replicas`寫成字串就失敗                                                       |
-| **⑤ Validating admission** | **只檢查、不修改**，不符合規定就拒絕 | `PodSecurity`拒絕高權限的Pod；`ResourceQuota`拒絕超過配額的request           |
+| **⑤ Validating admission** | **只檢查、不修改**，不符合規定就拒絕 | `PodSecurity`拒絕高權限的Pod；`ResourceQuota`拒絕超過quota的request           |
 | **⑥ Write**                | 存進etcd                                       |                                                                                  |
 
 - **① AuthN ② AuthZ**：[Ch-9的ServiceAccountToken](chap-9-volume.md#-6-serviceaccounttokenpod怎麼存取api-server)用curl實際跑過一次：token負責① AuthN，RBAC負責② AuthZ。
@@ -370,7 +370,7 @@ Kubernetes裡所有元件都透過API Server讀寫object：不管是你用**kube
 > [!NOTE]
 > 表裡的***Kyverno***是CNCF的**policy engine**：用YAML寫規則（`ClusterPolicy`這個CRD），例如「image不能用`latest` tag」「Pod一定要設`resources.limits`」，再由它的admission webhook在③、⑤檢查或修改object。
 
-「Dynamic」指的就是第二種： **不改API Server、不重啟，用API object動態註冊**自己的admission邏輯。註冊這件事本身也是聲明式的。
+「Dynamic」指的就是第二種： **不改API Server、不重啟，用API objectdynamic註冊**自己的admission邏輯。註冊這件事本身也是聲明式的。
 
 Dynamic Admission Control有兩類：
 
@@ -513,7 +513,7 @@ kubectl scale deployment nginx --replicas=10
 > [!TIP]
 > 💡 **一句話總結**
 >
-> ***每個write request都照同一個流程：authentication → authorization → mutating admission → schema validation → validating admission → write到etcd***。Admission Control是在write之前插入自己邏輯的地方；用webhook或CEL policy，透過API object動態註冊，不用改API Server。
+> ***每個write request都照同一個流程：authentication → authorization → mutating admission → schema validation → validating admission → write到etcd***。Admission Control是在write之前插入自己邏輯的地方；用webhook或CEL policy，透過API objectdynamic註冊，不用改API Server。
 
 ## API object的組織方式
 

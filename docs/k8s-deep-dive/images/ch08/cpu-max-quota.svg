@@ -29,7 +29,7 @@
 <rect x="647" y="44" width="91" height="34" rx="6" fill="#94a3b8"/>
 </g>
 <g font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">
-<text x="218" y="58">配額50ms</text><text x="218" y="72" font-weight="600" fill="#d9f2e8">可以跑</text>
+<text x="218" y="58">quota 50ms</text><text x="218" y="72" font-weight="600" fill="#d9f2e8">可以跑</text>
 <text x="312" y="58">throttled</text><text x="312" y="72" font-weight="600" fill="#eef2f7">等下一個週期</text>
 <text x="408" y="65">50ms</text><text x="502" y="65">throttled</text>
 <text x="598" y="65">50ms</text><text x="692" y="65">throttled</text>
@@ -45,7 +45,7 @@
 <text x="455" y="115">CPU 1</text><text x="455" y="141">CPU 2</text>
 <text x="645" y="115">CPU 1</text><text x="645" y="141">CPU 2</text>
 </g>
-<text x="172" y="164" font-size="11" font-weight="700" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">每個週期：2個CPU × 100ms = 配額200ms，可以一直跑</text>
+<text x="172" y="164" font-size="11" font-weight="700" fill="#475569" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">每個週期：2個CPU × 100ms = quota 200ms，可以一直跑</text>
 
 <!-- time axis -->
 <path d="M170 180 H 740" fill="none" stroke="#475569" stroke-width="1.5"/>

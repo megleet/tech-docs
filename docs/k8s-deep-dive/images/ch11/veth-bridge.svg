@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 312 222" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect x="4" y="4" width="312" height="222" fill="#ffffff"/>
+
+  <!-- host frame -->
+  <rect x="8" y="8" width="304" height="214" rx="10" fill="#f4f5f7" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="16" y="23" font-size="11" font-weight="800" fill="#1e293b">host</text>
+
+  <!-- network namespaces -->
+  <rect x="32" y="30" width="126" height="62" rx="8" fill="#f5f3ff" stroke="#6d4fc2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="40" y="43" font-size="11" font-weight="800" fill="#3b2a7a">c1<tspan font-size="9" font-weight="500" fill="#64748b">  network namespace</tspan></text>
+  <rect x="174" y="30" width="126" height="62" rx="8" fill="#f5f3ff" stroke="#6d4fc2" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="182" y="43" font-size="11" font-weight="800" fill="#3b2a7a">c2<tspan font-size="9" font-weight="500" fill="#64748b">  network namespace</tspan></text>
+
+  <!-- bridge -->
+  <rect x="40" y="141" width="252" height="73" rx="10" fill="#5b4fe9"/>
+  <text x="166" y="166" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle">br0（bridge）</text>
+  <text x="166" y="180" font-size="9.5" fill="#e4e1ff" text-anchor="middle">虛擬switch：接上來的interface就是它的port</text>
+  <rect x="106" y="187" width="120" height="20" rx="4" fill="#ece9ff"/>
+  <text x="166" y="201" font-size="9.5" fill="#3b2a7a" text-anchor="middle"><tspan font-weight="800">FDB</tspan>：MAC address → port</text>
+
+  <!-- veth pair cables -->
+  <g stroke="#475569" stroke-width="4" stroke-linecap="round">
+    <line x1="95" y1="84" x2="95" y2="128"/>
+    <line x1="237" y1="84" x2="237" y2="128"/>
+  </g>
+
+  <!-- eth0 chips (container end) -->
+  <rect x="60" y="50" width="70" height="34" rx="7" fill="#ffd23f"/>
+  <text x="95" y="64" font-size="11" font-weight="700" fill="#4a3600" text-anchor="middle">eth0</text>
+  <text x="95" y="77" font-size="9" fill="#4a3600" text-anchor="middle">10.10.0.11</text>
+  <rect x="202" y="50" width="70" height="34" rx="7" fill="#ffd23f"/>
+  <text x="237" y="64" font-size="11" font-weight="700" fill="#4a3600" text-anchor="middle">eth0</text>
+  <text x="237" y="77" font-size="9" fill="#4a3600" text-anchor="middle">10.10.0.12</text>
+
+  <!-- veth chips (host end = bridge ports) -->
+  <rect x="60" y="128" width="70" height="26" rx="6" fill="#d6457f"/>
+  <text x="95" y="145" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">veth-c1</text>
+  <rect x="202" y="128" width="70" height="26" rx="6" fill="#d6457f"/>
+  <text x="237" y="145" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">veth-c2</text>
+  <g font-size="9" fill="#e4e1ff" text-anchor="middle">
+    <text x="95" y="166">port</text>
+    <text x="237" y="166">port</text>
+  </g>
+
+  <!-- veth pair label (shared, between the two cables) -->
+  <g paint-order="stroke" stroke="#f4f5f7" stroke-width="4" stroke-linejoin="round" text-anchor="middle">
+    <text x="166" y="108" font-size="10" font-weight="700" fill="#1e293b">veth pair</text>
+    <text x="166" y="120" font-size="9" fill="#64748b">一端在container，一端在host</text>
+  </g>
+</svg>

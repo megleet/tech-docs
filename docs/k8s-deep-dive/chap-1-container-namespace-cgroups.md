@@ -59,7 +59,7 @@ icon: lucide/container
 
 **program vs process**：
 
-<img src="images/ch01/program-vs-process.svg" alt="program vs process：左邊program是靜態表現，平常都安安靜靜地待在disk上，是Data + Code的二進位檔，即executable image；運行起來之後，右邊process是動態表現，變成了電腦裡的資料和狀態以及執行環境的總和：Data + code in mem / cache / register、stack / instruction、opened files / socket，以及各種設備的狀態資訊的一個集合" width="85%">
+<img src="images/ch01/program-vs-process.svg" alt="program vs process：左邊program是static表現，平常都安安靜靜地待在disk上，是Data + Code的二進位檔，即executable image；運行起來之後，右邊process是dynamic表現，變成了電腦裡的資料和狀態以及執行環境的總和：Data + code in mem / cache / register、stack / instruction、opened files / socket，以及各種設備的狀態資訊的一個集合" width="85%">
 
 ### 🔄 3. Container / app同生命週期
 
@@ -252,7 +252,7 @@ lo        Link encap:Local Loopback
           ...
 ```
 
-看得到的網卡「變少」了，只剩兩個；host上至少有四個。***這兩個網卡正是那個Docker container裡的網卡***：新的`bash`加入了container process（PID 25686）的network namespace，所以它看到的網路設備和container裡一樣。
+看得到的network interface「變少」了，只剩兩個；host上至少有四個。***這兩個network interface正是那個Docker container裡的network interface***：新的`bash`加入了container process（PID 25686）的network namespace，所以它看到的網路設備和container裡一樣。
 
 ### 🔍 4. 從host確認兩個process共用同一個namespace
 
@@ -351,7 +351,7 @@ echo <pid> > /sys/fs/cgroup/demo/cgroup.procs
 
 > [!WARNING]
 > - **cgroup的限制不會反映在`/proc`、`/sys`**：`free`、`top`讀的是`/proc/meminfo`、`/proc/stat`，`nproc`讀的是CPU數量，看到的都是***host的值***，不是cgroup的限制。
->   - **解法：LXCFS**：在host上用FUSE動態產生「container視角」的`/proc`檔案，再用bind mount蓋到container的`/proc/meminfo`等路徑上。
+>   - **解法：LXCFS**：在host上用FUSE dynamic產生「container視角」的`/proc`檔案，再用bind mount蓋到container的`/proc/meminfo`等路徑上。
 >   - **FUSE**：kernel把filesystem的請求，delegate給user-space的程式處理。
 > - **不要和cgroup namespace混淆**：[cgroup namespace](#namespace)只是讓container看到的`/proc/self/cgroup`路徑變短，**不負責限制**。限制是cgroups本身做的。
 

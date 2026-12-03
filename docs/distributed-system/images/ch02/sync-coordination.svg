@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 498 110" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+  <!-- header -->
+  <path d="M0 6 A6 6 0 0 1 6 0 L492 0 A6 6 0 0 1 498 6 L498 22 L0 22 Z" fill="#3b3355"/>
+  <g fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="57.5" y="15.5">分類</text>
+    <text x="193" y="15.5">項目</text>
+    <text x="384.5" y="15.5">說明</text>
+  </g>
+
+  <!-- Synchronization group -->
+  <rect x="0" y="22" width="115" height="44" fill="#6d4fc2"/>
+  <rect x="115" y="22" width="156" height="44" fill="#ece8f8"/>
+  <rect x="271" y="22" width="227" height="44" fill="#ffffff"/>
+  <text x="57.5" y="48.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Synchronization</text>
+  <g font-size="12" font-weight="700" fill="#4b3596">
+    <text x="123" y="37.5">Process synchronization</text>
+    <text x="123" y="59.5">Data synchronization</text>
+  </g>
+  <g font-size="12" fill="#444444">
+    <text x="279" y="37.5">一個process要<tspan font-weight="700" fill="#4b3596">WAIT</tspan>另一個process</text>
+    <text x="279" y="59.5">所有data replica都<tspan font-weight="700" fill="#4b3596">一樣</tspan>（THE SAME）</text>
+  </g>
+
+  <!-- Coordination group -->
+  <path d="M0 66 L115 66 L115 110 L6 110 A6 6 0 0 1 0 104 Z" fill="#d6457f"/>
+  <rect x="115" y="66" width="156" height="44" fill="#fbe6ee"/>
+  <path d="M271 66 L498 66 L498 104 A6 6 0 0 1 492 110 L271 110 Z" fill="#ffffff"/>
+  <text x="57.5" y="92.5" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="700">Coordination</text>
+  <g font-size="12" font-weight="700" fill="#a8305f">
+    <text x="123" y="81.5">Leader election</text>
+    <text x="123" y="103.5">Global constraint</text>
+  </g>
+  <g font-size="12" fill="#444444">
+    <text x="279" y="81.5">選出leader當<tspan font-weight="700" fill="#a8305f">coordinator</tspan></text>
+    <text x="279" y="103.5">Uniqueness、Lock、Global counter</text>
+  </g>
+
+  <!-- grid lines -->
+  <g stroke="#d9d6e3" stroke-width="1">
+    <line x1="115" y1="44" x2="498" y2="44"/>
+    <line x1="115" y1="66" x2="498" y2="66"/>
+    <line x1="115" y1="88" x2="498" y2="88"/>
+    <line x1="271" y1="22" x2="271" y2="110"/>
+  </g>
+  <rect x="0.5" y="0.5" width="497" height="109" rx="6" fill="none" stroke="#c9c4d8"/>
+</svg>

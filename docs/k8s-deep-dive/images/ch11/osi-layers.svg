@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 530 152" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <rect x="4" y="4" width="530" height="152" fill="#ffffff"/>
+  <!-- header -->
+  <rect x="8" y="8" width="44" height="24" fill="#e2457f"/>
+  <text x="15" y="24" font-size="11" font-weight="800" fill="#ffffff">Layer</text>
+  <rect x="54" y="8" width="70" height="24" fill="#e2457f"/>
+  <text x="61" y="24" font-size="11" font-weight="800" fill="#ffffff">Name</text>
+  <rect x="126" y="8" width="114" height="24" fill="#e2457f"/>
+  <text x="133" y="24" font-size="11" font-weight="800" fill="#ffffff">Protocol</text>
+  <rect x="242" y="8" width="62" height="24" fill="#e2457f"/>
+  <text x="249" y="24" font-size="11" font-weight="800" fill="#ffffff">Data unit</text>
+  <rect x="306" y="8" width="82" height="24" fill="#e2457f"/>
+  <text x="313" y="24" font-size="11" font-weight="800" fill="#ffffff">Address</text>
+  <rect x="390" y="8" width="140" height="24" fill="#e2457f"/>
+  <text x="397" y="24" font-size="11" font-weight="800" fill="#ffffff">In Kubernetes</text>
+  <!-- L7 -->
+  <rect x="8" y="34" width="44" height="22" fill="#fef6d8"/>
+  <text x="15" y="49" font-size="11" font-weight="800" fill="#a16207">L7</text>
+  <rect x="54" y="34" width="70" height="22" fill="#fef6d8"/>
+  <text x="61" y="49" font-size="11" fill="#1e293b">Application</text>
+  <rect x="126" y="34" width="114" height="22" fill="#fef6d8"/>
+  <text x="133" y="49" font-size="11" fill="#1e293b">HTTP / gRPC / DNS</text>
+  <rect x="242" y="34" width="62" height="22" fill="#fef6d8"/>
+  <text x="249" y="49" font-size="11" fill="#1e293b">message</text>
+  <rect x="306" y="34" width="82" height="22" fill="#fef6d8"/>
+  <text x="313" y="49" font-size="11" fill="#1e293b">—</text>
+  <rect x="390" y="34" width="140" height="22" fill="#fef6d8"/>
+  <text x="397" y="49" font-size="11" fill="#1e293b">Ingress / Gateway API</text>
+  <!-- L4 -->
+  <rect x="8" y="58" width="44" height="22" fill="#fff1e3"/>
+  <text x="15" y="73" font-size="11" font-weight="800" fill="#c2410c">L4</text>
+  <rect x="54" y="58" width="70" height="22" fill="#fff1e3"/>
+  <text x="61" y="73" font-size="11" fill="#1e293b">Transport</text>
+  <rect x="126" y="58" width="114" height="22" fill="#fff1e3"/>
+  <text x="133" y="73" font-size="11" fill="#1e293b">TCP / UDP</text>
+  <rect x="242" y="58" width="62" height="22" fill="#fff1e3"/>
+  <text x="249" y="73" font-size="11" fill="#1e293b">segment</text>
+  <rect x="306" y="58" width="82" height="22" fill="#fff1e3"/>
+  <text x="313" y="73" font-size="11" fill="#1e293b">port</text>
+  <rect x="390" y="58" width="140" height="22" fill="#fff1e3"/>
+  <text x="397" y="73" font-size="11" fill="#1e293b">Service port / kube-proxy</text>
+  <!-- L3 -->
+  <rect x="8" y="82" width="44" height="22" fill="#e0f7fa"/>
+  <text x="15" y="97" font-size="11" font-weight="800" fill="#0e7490">L3</text>
+  <rect x="54" y="82" width="70" height="22" fill="#e0f7fa"/>
+  <text x="61" y="97" font-size="11" fill="#1e293b">Network</text>
+  <rect x="126" y="82" width="114" height="22" fill="#e0f7fa"/>
+  <text x="133" y="97" font-size="11" fill="#1e293b">IP</text>
+  <rect x="242" y="82" width="62" height="22" fill="#e0f7fa"/>
+  <text x="249" y="97" font-size="11" fill="#1e293b">packet</text>
+  <rect x="306" y="82" width="82" height="22" fill="#e0f7fa"/>
+  <text x="313" y="97" font-size="11" fill="#1e293b">IP address</text>
+  <rect x="390" y="82" width="140" height="22" fill="#e0f7fa"/>
+  <text x="397" y="97" font-size="11" fill="#1e293b">Pod IP / routing table</text>
+  <!-- L2 -->
+  <rect x="8" y="106" width="44" height="22" fill="#e2e8f0"/>
+  <text x="15" y="121" font-size="11" font-weight="800" fill="#334155">L2</text>
+  <rect x="54" y="106" width="70" height="22" fill="#e2e8f0"/>
+  <text x="61" y="121" font-size="11" fill="#1e293b">Data link</text>
+  <rect x="126" y="106" width="114" height="22" fill="#e2e8f0"/>
+  <text x="133" y="121" font-size="11" fill="#1e293b">Ethernet / Wi-Fi</text>
+  <rect x="242" y="106" width="62" height="22" fill="#e2e8f0"/>
+  <text x="249" y="121" font-size="11" fill="#1e293b">frame</text>
+  <rect x="306" y="106" width="82" height="22" fill="#e2e8f0"/>
+  <text x="313" y="121" font-size="11" fill="#1e293b">MAC address</text>
+  <rect x="390" y="106" width="140" height="22" fill="#e2e8f0"/>
+  <text x="397" y="121" font-size="11" fill="#1e293b">bridge / ARP</text>
+  <!-- L1 -->
+  <rect x="8" y="130" width="44" height="22" fill="#f1f5f9"/>
+  <text x="15" y="145" font-size="11" font-weight="800" fill="#475569">L1</text>
+  <rect x="54" y="130" width="70" height="22" fill="#f1f5f9"/>
+  <text x="61" y="145" font-size="11" fill="#1e293b">Physical</text>
+  <rect x="126" y="130" width="114" height="22" fill="#f1f5f9"/>
+  <text x="133" y="145" font-size="11" fill="#1e293b">cable / fiber / radio</text>
+  <rect x="242" y="130" width="62" height="22" fill="#f1f5f9"/>
+  <text x="249" y="145" font-size="11" fill="#1e293b">bit</text>
+  <rect x="306" y="130" width="82" height="22" fill="#f1f5f9"/>
+  <text x="313" y="145" font-size="11" fill="#1e293b">—</text>
+  <rect x="390" y="130" width="140" height="22" fill="#f1f5f9"/>
+  <text x="397" y="145" font-size="11" fill="#1e293b">—</text>
+</svg>

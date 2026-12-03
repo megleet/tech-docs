@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 288 276" font-family="Inter, Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker>
+    <marker id="a-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c99a00"/></marker>
+  </defs>
+  <rect x="4" y="4" width="288" height="276" fill="#ffffff"/>
+
+  <!-- network namespace frame -->
+  <rect x="8" y="8" width="210" height="268" rx="9" fill="#f5f3ff" stroke="#6d4fc2" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="16" y="22" font-size="11" font-weight="800" fill="#3b2a7a">network namespace</text>
+
+  <!-- flow arrows -->
+  <g fill="none" stroke="#475569" stroke-width="2">
+    <path d="M70.5 64 V 76" marker-end="url(#a-flow)"/>
+    <path d="M70.5 114 V 124" marker-end="url(#a-flow)"/>
+    <path d="M113 162 V 172" marker-end="url(#a-flow)"/>
+    <path d="M98 212 V 215 H 65 V 230" marker-end="url(#a-flow)"/>
+    <path d="M128 212 V 215 H 162 V 230" marker-end="url(#a-flow)"/>
+  </g>
+  <path d="M208 251 H 254" fill="none" stroke="#c99a00" stroke-width="2.5" marker-end="url(#a-out)"/>
+
+  <!-- process -->
+  <rect x="23" y="30" width="95" height="34" rx="8" fill="#1f9d76"/>
+  <text x="70.5" y="45" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">process</text>
+  <text x="70.5" y="58" font-size="9.5" fill="#d6f5ea" text-anchor="middle">例如nginx</text>
+
+  <!-- socket: box with a port opening -->
+  <rect x="23" y="80" width="95" height="34" rx="8" fill="#0e9fb3"/>
+  <rect x="30" y="88" width="20" height="18" rx="2.5" fill="#ffffff"/>
+  <path d="M33 91 H 47 V 100 H 44 V 103 H 36 V 100 H 33 Z" fill="#075e6a"/>
+  <g fill="#e8fbff"><rect x="35" y="92" width="1.6" height="3"/><rect x="38" y="92" width="1.6" height="3"/><rect x="41" y="92" width="1.6" height="3"/><rect x="44" y="92" width="1.6" height="3"/></g>
+  <text x="84" y="95" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">socket</text>
+  <text x="84" y="108" font-size="9.5" fill="#d9f7fb" text-anchor="middle">port :80</text>
+
+  <!-- protocol stack settings (gear) -->
+  <rect x="126" y="30" width="77" height="84" rx="8" fill="#64748b"/>
+  <polygon points="176.3,47.6 176.5,50.0 172.8,51.6 172.4,53.2 174.5,56.6 173.0,58.5 169.2,57.1 167.8,57.8 166.9,61.8 164.5,62.0 162.9,58.3 161.3,57.9 157.9,60.0 156.0,58.5 157.4,54.7 156.7,53.3 152.7,52.4 152.5,50.0 156.2,48.4 156.6,46.8 154.5,43.4 156.0,41.5 159.8,42.9 161.2,42.2 162.1,38.2 164.5,38.0 166.1,41.7 167.7,42.1 171.1,40.0 173.0,41.5 171.6,45.3 172.3,46.7" fill="#ffffff"/>
+  <circle cx="164.5" cy="50" r="3.6" fill="#64748b"/>
+  <text x="164.5" y="76" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">protocol stack</text>
+  <text x="164.5" y="88" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">的設定</text>
+  <text x="164.5" y="100" font-size="8.5" fill="#e2e8f0" text-anchor="middle">/proc/sys/net</text>
+  <text x="164.5" y="110" font-size="8.5" fill="#e2e8f0" text-anchor="middle">例如ip_forward</text>
+
+  <!-- routing table -->
+  <rect x="23" y="128" width="180" height="34" rx="8" fill="#6d4fc2"/>
+  <text x="113" y="143" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">routing table</text>
+  <text x="113" y="156" font-size="9.5" fill="#e9e2ff" text-anchor="middle">決定從哪個interface出去、交給誰</text>
+
+  <!-- netfilter (funnel) -->
+  <polygon points="18,176 208,176 184,212 42,212" fill="#d6457f"/>
+  <text x="113" y="191" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">iptables / nftables規則</text>
+  <text x="113" y="205" font-size="9.5" fill="#ffe3ee" text-anchor="middle">kernel的netfilter：NAT、過濾</text>
+
+  <!-- interfaces -->
+  <rect x="18" y="234" width="94" height="34" rx="8" fill="#ffd23f"/>
+  <text x="65" y="249" font-size="12" font-weight="700" fill="#4a3600" text-anchor="middle">lo</text>
+  <text x="65" y="262" font-size="9.5" fill="#4a3600" text-anchor="middle">127.0.0.1：給自己</text>
+  <rect x="116" y="234" width="92" height="34" rx="8" fill="#ffd23f"/>
+  <text x="162" y="249" font-size="12" font-weight="700" fill="#4a3600" text-anchor="middle">eth0</text>
+  <text x="162" y="262" font-size="9.5" fill="#4a3600" text-anchor="middle">IP、MAC：給別人</text>
+
+  <!-- numbers (match the list in the article) -->
+  <circle cx="25" cy="82" r="7" fill="#ffffff" stroke="#0b7f8f" stroke-width="1.5"/>
+  <text x="25" y="85.3" font-size="9.5" font-weight="800" fill="#0b7f8f" text-anchor="middle">1</text>
+  <circle cx="128" cy="32" r="7" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+  <text x="128" y="35.3" font-size="9.5" font-weight="800" fill="#475569" text-anchor="middle">2</text>
+  <circle cx="25" cy="130" r="7" fill="#ffffff" stroke="#6d4fc2" stroke-width="1.5"/>
+  <text x="25" y="133.3" font-size="9.5" font-weight="800" fill="#6d4fc2" text-anchor="middle">3</text>
+  <circle cx="22" cy="179" r="7" fill="#ffffff" stroke="#d6457f" stroke-width="1.5"/>
+  <text x="22" y="182.3" font-size="9.5" font-weight="800" fill="#d6457f" text-anchor="middle">4</text>
+  <circle cx="20" cy="236" r="7" fill="#ffffff" stroke="#b08400" stroke-width="1.5"/>
+  <text x="20" y="239.3" font-size="9.5" font-weight="800" fill="#b08400" text-anchor="middle">5</text>
+
+  <!-- labels over lines -->
+  <g paint-order="stroke" stroke="#f5f3ff" stroke-width="4" stroke-linejoin="round">
+    <text x="76" y="74" font-size="10" font-weight="700" fill="#1e293b">send()</text>
+  </g>
+  <g paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">
+    <text x="259" y="255" font-size="11" font-weight="700" fill="#1e293b">外面</text>
+    <text x="232" y="245" font-size="9" fill="#64748b" text-anchor="middle">veth pair</text>
+  </g>
+</svg>

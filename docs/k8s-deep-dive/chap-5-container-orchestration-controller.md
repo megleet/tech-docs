@@ -75,11 +75,14 @@ for {
 
 以`replicas: 2`為例：
 
-1. **數實際狀態**：找出所有帶`app: nginx` label的Pod，數出有幾個。實際負責數Pod的是Deployment底下的ReplicaSet controller，見[ownerReferences](#-4-ownerreferences記錄誰擁有誰)。
-2. **讀期望狀態**：`replicas`的值是2。
-3. **比較、調整**：少了就建立Pod，多了就刪除Pod。例如手動刪掉一個Pod，controller發現只剩1個，就再建立一個。
+1. **數實際狀態**：找出所有帶`app: nginx` label的Pod，數出有幾個。實際負責數Pod的是Deployment底下的ReplicaSet controller，見[ownerReferences](#-4-ownerreferences記錄誰擁有誰)<span class="analogy">比喻：恆溫器用溫度計量現在的室溫</span>。
+2. **讀期望狀態**：`replicas`的值是2<span class="analogy">比喻：讀你設定的75°F</span>。
+3. **比較、調整**：少了就建立Pod，多了就刪除Pod。例如手動刪掉一個Pod，controller發現只剩1個，就再建立一個<span class="analogy">比喻：室溫太高就開冷氣，到了就關；有人開窗讓房間變熱，它會自己再開</span>。
 
 主要的編排邏輯都在第3步。這個比較、調整的動作叫***reconcile***，整個循環也叫reconcile loop或sync loop。文件裡看到這幾個詞，指的都是同一件事：***控制循環***。
+
+- **controller是恆溫器，不是冷氣**：恆溫器只負責比較和下決定，真正吹冷氣的是冷氣機。controller也一樣，ReplicaSet controller不會自己啟動container，只是在API Server建一個Pod object，之後由scheduler選Node、kubelet真正把container跑起來。
+- **只看現在差多少**：恆溫器不管房間是怎麼變熱的，只看現在幾度。controller也是比較「現在」和「期望」的差距，不依賴某一個event，所以漏掉一個event也沒關係，下一輪比較時一樣會補上。
 
 reconcile的結果，通常是對被控制object的write：建立Pod、刪除Pod，或更新Pod的某個欄位。**使用者只寫期望狀態，「怎麼做到」交給controller**，這就是[聲明式API](chap-3-kubernetes-architecture-operations.md#聲明式api)能運作的原因。
 
@@ -311,7 +314,7 @@ kubectl rollout undo deployment/nginx-deployment --to-revision=2
 
 *Pod的IP會變，client要怎麼穩定地找到它們？*
 
-Service是Kubernetes用來***把一組Pod暴露給外界存取***的機制。例如一個Deployment有3個Pod，就可以定義一個Service；client只要連到這個Service，就會連到其中一個Pod。為什麼需要它，見[第3章的存取關係：Service](chap-3-kubernetes-architecture-operations.md#存取關係service)。
+Service是***一組Pod的abstraction***：替這組Pod提供一個***固定的存取入口***。例如一個Deployment有3個Pod，就可以定義一個Service；client只要連到這個Service，就會連到其中一個Pod。為什麼需要它，見[第3章的存取關係：Service](chap-3-kubernetes-architecture-operations.md#存取關係service)。
 
 ### 🚪 1. 什麼是Service：一組Pod的固定入口
 
@@ -346,13 +349,15 @@ Service有兩種被存取的方式，其中DNS又分成兩種：
 │
 └── ② DNS：連my-svc.my-namespace.svc.cluster.local
           ├── ⓐ Normal Service：DNS解析成Service的VIP → 接下來和①一樣
-          └── ⓑ Headless Service：DNS直接解析成Pod的IP（不分配VIP）
+          └── ⓑ Headless Service：DNS直接解析成Pod的IP（不allocate VIP）
 ```
 
 - **① VIP**：Virtual IP，不屬於任何一台機器的虛擬IP。連到它的request，由每個Node上的kube-proxy轉到Service背後的某一個Pod。
 - **② DNS**：連Service的DNS名稱，例如`my-svc.my-namespace.svc.cluster.local`，由CoreDNS解析。依Service有沒有VIP，又分成兩種：
   - **ⓐ Normal Service**：有VIP，DNS名稱只是VIP的別名。
-  - **ⓑ Headless Service**：***不分配VIP***，DNS名稱直接解析成Pod的IP。DNS會return所有ready Pod的IP，由client自己選一個連。
+  - **ⓑ Headless Service**：***不allocate VIP***，DNS名稱直接解析成Pod的IP。DNS會return所有ready Pod的IP，由client自己選一個連。
+
+VIP在Service的YAML裡就是`clusterIP`欄位，所以有VIP的Service也叫ClusterIP Service。想看ClusterIP Service的整個流程，可以看[Kubernetes services（Understanding Kubernetes Networking Part 4）](https://youtu.be/BZk2HUKsxAQ?list=PLSAko72nKb8QWsfPpBlsw-kOdMBD7sra-&t=1050)的***17:30～37:00***。
 
 Headless Service的寫法，只差在`clusterIP: None`：
 
@@ -360,7 +365,7 @@ Headless Service的寫法，只差在`clusterIP: None`：
 
 ```yaml
 spec:
-  clusterIP: None         # headless Service：不分配VIP
+  clusterIP: None         # headless Service：不allocate VIP
   selector:
     app: nginx
 ```
@@ -428,7 +433,7 @@ kind: Service
 metadata:
   name: nginx
 spec:
-  clusterIP: None             # headless：不分配VIP
+  clusterIP: None             # headless：不allocate VIP
   selector:
     app: nginx
   ports:
@@ -1388,7 +1393,7 @@ Pod失敗時，依`restartPolicy`有兩種處理方式：
 
 用Job做平行處理時，關鍵是***每個Pod怎麼知道自己要做哪一份工作***。依照工作項是不是事先知道、總數知不知道，常見的有四種用法：
 
-| 用法 | `completions` | `parallelism` | 怎麼分配工作 | 適合 |
+| 用法 | `completions` | `parallelism` | 怎麼分工作 | 適合 |
 | --- | --- | --- | --- | --- |
 | **[Indexed Job](#-3-indexed-job每個pod處理不同的部分)** | N | 自訂 | 每個Pod讀`JOB_COMPLETION_INDEX` | 工作項事先知道，例如切成N份的資料 |
 | **固定數量 + queue** | N | 自訂 | 每個Pod從queue拿**一個**工作項 | 總數知道，但內容由別的程式放進queue |

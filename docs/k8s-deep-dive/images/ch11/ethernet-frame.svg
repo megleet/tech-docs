@@ -1,0 +1,43 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='4 8 608 96' width='608' height='96'>
+<rect x='6' y='10' width='604' height='92' rx='7' fill='#f8fafc' stroke='#475569' stroke-width='1.3'/>
+<text x='105.0' y='87' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#475569' text-anchor='middle'>frame（L2）</text>
+<rect x='205' y='15' width='363' height='82' rx='7' fill='#ecfeff' stroke='#0e9fb3' stroke-width='1.3'/>
+<text x='269.0' y='87' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#0e9fb3' text-anchor='middle'>packet（L3）</text>
+<rect x='387' y='20' width='176' height='72' rx='7' fill='#fff7ed' stroke='#f97316' stroke-width='1.3'/>
+<text x='439.0' y='87' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#f97316' text-anchor='middle'>segment（L4）</text>
+<rect x='12' y='40' width='62' height='34' rx='3' fill='#475569'/>
+<text x='43.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>dst MAC</text>
+<text x='43.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#e2e8f0' text-anchor='middle'>下一站的MAC</text>
+<rect x='76' y='40' width='50' height='34' rx='3' fill='#475569'/>
+<text x='101.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>src MAC</text>
+<text x='101.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#e2e8f0' text-anchor='middle'>自己的MAC</text>
+<rect x='128' y='40' width='70' height='34' rx='3' fill='#475569'/>
+<text x='163.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>EtherType</text>
+<text x='163.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#e2e8f0' text-anchor='middle'>0x0800 = IPv4</text>
+<text x='105.0' y='34' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#475569' text-anchor='middle'>MAC header</text>
+<rect x='210' y='40' width='58' height='34' rx='3' fill='#0e9fb3'/>
+<text x='239.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>src IP</text>
+<text x='239.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#cffafe' text-anchor='middle'>10.244.0.2</text>
+<rect x='270' y='40' width='58' height='34' rx='3' fill='#0e9fb3'/>
+<text x='299.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>dst IP</text>
+<text x='299.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#cffafe' text-anchor='middle'>10.244.1.3</text>
+<rect x='330' y='40' width='50' height='34' rx='3' fill='#0e9fb3'/>
+<text x='355.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>protocol</text>
+<text x='355.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#cffafe' text-anchor='middle'>6 = TCP</text>
+<text x='295.0' y='34' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#0e9fb3' text-anchor='middle'>IP header</text>
+<rect x='392' y='40' width='48' height='34' rx='3' fill='#f97316'/>
+<text x='416.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>src port</text>
+<text x='416.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#ffedd5' text-anchor='middle'>51234</text>
+<rect x='442' y='40' width='44' height='34' rx='3' fill='#f97316'/>
+<text x='464.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>dst port</text>
+<text x='464.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#ffedd5' text-anchor='middle'>80</text>
+<text x='439.0' y='34' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#f97316' text-anchor='middle'>TCP header</text>
+<rect x='490' y='40' width='68' height='34' rx='3' fill='#f5b400'/>
+<text x='524.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#3b2f00' text-anchor='middle'>payload</text>
+<text x='524.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#5c4a00' text-anchor='middle'>HTTP request</text>
+<text x='524.0' y='34' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#a16207' text-anchor='middle'>data</text>
+<rect x='574' y='40' width='30' height='34' rx='3' fill='#475569'/>
+<text x='589.0' y='54' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9' font-weight='700' fill='#fff' text-anchor='middle'>FCS</text>
+<text x='589.0' y='66' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='8' font-weight='400' fill='#e2e8f0' text-anchor='middle'>CRC</text>
+<text x='589.0' y='34' font-family='Inter, Helvetica Neue, Helvetica, Arial, "PingFang TC", sans-serif' font-size='9.5' font-weight='700' fill='#475569' text-anchor='middle'>trailer</text>
+</svg>

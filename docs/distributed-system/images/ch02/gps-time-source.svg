@@ -1,0 +1,135 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 580 306' width='580' height='306'>
+<defs>
+<radialGradient id='ocean' cx='45%' cy='20%' r='80%'><stop offset='0' stop-color='#5cc4ff'/><stop offset='1' stop-color='#1d6fd0'/></radialGradient>
+<linearGradient id='panel' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#6d5ff5'/><stop offset='1' stop-color='#3f2fd1'/></linearGradient>
+<linearGradient id='foil' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffd56b'/><stop offset='1' stop-color='#e09a12'/></linearGradient>
+<clipPath id='frame'><rect x='4' y='4' width='572' height='298' rx='10'/></clipPath>
+</defs>
+<rect x='4' y='4' width='572' height='298' rx='10' fill='#f4f5fa' stroke='#e3e5ee'/>
+<g clip-path='url(#frame)'>
+<circle cx='300' cy='560' r='470' fill='#dbe7ff'/>
+<circle cx='300' cy='560' r='396' fill='#9cc2ff'/>
+<circle cx='300' cy='560' r='330' fill='url(#ocean)'/>
+<path d='M176.4,254.0 L201.7,257.6 L238.6,243.9 L256.9,253.0 L277.4,236.8 L247.1,226.2Z' fill='#bfe3a0' stroke='#7fae5b' stroke-width='.8' stroke-linejoin='round'/>
+<path d='M322.7,234.8 L343.7,249.1 L372.0,248.2 L395.2,267.1 L431.0,265.8 L414.2,246.1Z' fill='#bfe3a0' stroke='#7fae5b' stroke-width='.8' stroke-linejoin='round'/>
+<path d='M440.8,295.1 L472.1,295.0 L488.4,318.9 L466.3,322.4Z' fill='#bfe3a0' stroke='#7fae5b' stroke-width='.8' stroke-linejoin='round'/>
+<path d='M130.0,308.0 L150.7,279.2 L178.0,285.9Z' fill='#bfe3a0' stroke='#7fae5b' stroke-width='.8' stroke-linejoin='round'/>
+<circle cx='300' cy='560' r='330' fill='none' stroke='#1d6fb8' stroke-width='1.4'/>
+</g>
+<g transform='translate(300.0,230.0) rotate(0)'>
+<rect x='-26' y='-34' width='52' height='34' rx='3' fill='#334155'/>
+<rect x='-20' y='-28' width='40' height='5' rx='1.5' fill='#475569'/>
+<circle cx='14' cy='-25.5' r='1.4' fill='#4ade80'/>
+<rect x='-20' y='-19' width='40' height='5' rx='1.5' fill='#475569'/>
+<circle cx='14' cy='-16.5' r='1.4' fill='#4ade80'/>
+<rect x='-20' y='-10' width='40' height='5' rx='1.5' fill='#475569'/>
+<circle cx='14' cy='-7.5' r='1.4' fill='#4ade80'/>
+<line x1='8' y1='-34' x2='8' y2='-44' stroke='#334155' stroke-width='2'/>
+<path d='M0,-50 A10,10 0 0 0 16,-44' fill='none' stroke='#334155' stroke-width='3' stroke-linecap='round'/>
+<circle cx='8' cy='-47' r='2.2' fill='#e8436b'/>
+</g>
+<g opacity='1'>
+<path d='M100.0,74.0 L206.9,99.3 L302.7,164.0 L306.9,179.1' fill='none' stroke='#e8436b' stroke-width='2.2' stroke-linejoin='round'/>
+<path d='M306.9,179.1 L301.2,173.5 L308.9,171.3Z' fill='#e8436b'/>
+</g>
+<circle cx='206.9' cy='99.3' r='2.6' fill='#fff' stroke='#e8436b' stroke-width='1.4'/>
+<circle cx='302.7' cy='164.0' r='2.6' fill='#fff' stroke='#e8436b' stroke-width='1.4'/>
+<g opacity='1'>
+<path d='M500.0,66.0 L390.5,98.8 L308.5,164.1 L308.1,179.0' fill='none' stroke='#e8436b' stroke-width='2.2' stroke-linejoin='round'/>
+<path d='M308.1,179.0 L304.3,171.9 L312.3,172.1Z' fill='#e8436b'/>
+</g>
+<circle cx='390.5' cy='98.8' r='2.6' fill='#fff' stroke='#e8436b' stroke-width='1.4'/>
+<circle cx='308.5' cy='164.1' r='2.6' fill='#fff' stroke='#e8436b' stroke-width='1.4'/>
+<g opacity='0.4'>
+<path d='M210.0,84.0 L246.7,93.0 L305.4,164.0 L307.5,179.0' fill='none' stroke='#e8436b' stroke-width='1.6' stroke-linejoin='round'/>
+</g>
+<g opacity='0.4'>
+<path d='M396.0,86.0 L361.0,94.0 L308.7,164.1 L308.1,179.0' fill='none' stroke='#e8436b' stroke-width='1.6' stroke-linejoin='round'/>
+</g>
+<g transform='translate(210,84) rotate(-8) scale(0.6)' opacity='0.55'>
+<line x1='-8' y1='0' x2='-13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='-45' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='-37' y1='-9' x2='-37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-29' y1='-9' x2='-29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-21' y1='-9' x2='-21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-45' y1='0' x2='-13' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='8' y1='0' x2='13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='13' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='21' y1='-9' x2='21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='29' y1='-9' x2='29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='37' y1='-9' x2='37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='13' y1='0' x2='45' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<rect x='-9' y='-11' width='18' height='22' rx='2' fill='url(#foil)' stroke='#b7791f' stroke-width='.8'/>
+<circle cx='0' cy='0' r='5.5' fill='#fff' stroke='#5b21b6' stroke-width='1.2'/>
+<line x1='0' y1='0' x2='0' y2='-3.6' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+<line x1='0' y1='0' x2='2.6' y2='0' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+</g>
+<g transform='translate(396,86) rotate(8) scale(0.6)' opacity='0.55'>
+<line x1='-8' y1='0' x2='-13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='-45' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='-37' y1='-9' x2='-37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-29' y1='-9' x2='-29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-21' y1='-9' x2='-21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-45' y1='0' x2='-13' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='8' y1='0' x2='13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='13' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='21' y1='-9' x2='21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='29' y1='-9' x2='29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='37' y1='-9' x2='37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='13' y1='0' x2='45' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<rect x='-9' y='-11' width='18' height='22' rx='2' fill='url(#foil)' stroke='#b7791f' stroke-width='.8'/>
+<circle cx='0' cy='0' r='5.5' fill='#fff' stroke='#5b21b6' stroke-width='1.2'/>
+<line x1='0' y1='0' x2='0' y2='-3.6' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+<line x1='0' y1='0' x2='2.6' y2='0' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+</g>
+<g transform='translate(100,74) rotate(-14) scale(1)' opacity='1'>
+<line x1='-8' y1='0' x2='-13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='-45' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='-37' y1='-9' x2='-37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-29' y1='-9' x2='-29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-21' y1='-9' x2='-21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-45' y1='0' x2='-13' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='8' y1='0' x2='13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='13' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='21' y1='-9' x2='21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='29' y1='-9' x2='29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='37' y1='-9' x2='37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='13' y1='0' x2='45' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<rect x='-9' y='-11' width='18' height='22' rx='2' fill='url(#foil)' stroke='#b7791f' stroke-width='.8'/>
+<circle cx='0' cy='0' r='5.5' fill='#fff' stroke='#5b21b6' stroke-width='1.2'/>
+<line x1='0' y1='0' x2='0' y2='-3.6' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+<line x1='0' y1='0' x2='2.6' y2='0' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+</g>
+<g transform='translate(500,66) rotate(14) scale(1)' opacity='1'>
+<line x1='-8' y1='0' x2='-13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='-45' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='-37' y1='-9' x2='-37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-29' y1='-9' x2='-29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-21' y1='-9' x2='-21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='-45' y1='0' x2='-13' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='8' y1='0' x2='13' y2='0' stroke='#64748b' stroke-width='2'/>
+<rect x='13' y='-9' width='32' height='18' rx='1.5' fill='url(#panel)'/>
+<line x1='21' y1='-9' x2='21' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='29' y1='-9' x2='29' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='37' y1='-9' x2='37' y2='9' stroke='#a5b4fc' stroke-width='.7'/>
+<line x1='13' y1='0' x2='45' y2='0' stroke='#a5b4fc' stroke-width='.7'/>
+<rect x='-9' y='-11' width='18' height='22' rx='2' fill='url(#foil)' stroke='#b7791f' stroke-width='.8'/>
+<circle cx='0' cy='0' r='5.5' fill='#fff' stroke='#5b21b6' stroke-width='1.2'/>
+<line x1='0' y1='0' x2='0' y2='-3.6' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+<line x1='0' y1='0' x2='2.6' y2='0' stroke='#5b21b6' stroke-width='1.2' stroke-linecap='round'/>
+</g>
+<text x='18.0' y='26.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13.5' font-weight='700' fill='#1f2937' text-anchor='start' >GPS as time source</text>
+<text x='102.0' y='104.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='600' fill='#5b21b6' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='4' stroke-linejoin='round'>about 30 satellites, each carrying</text>
+<text x='102.0' y='118.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='600' fill='#5b21b6' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='4' stroke-linejoin='round'>an atomic clock</text>
+<rect x='196' y='40' width='252' height='20' rx='10' fill='#fde68a'/>
+<text x='322.0' y='54.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='700' fill='#7c4a03' text-anchor='middle' >satellite broadcasts current time and location</text>
+<text x='16.0' y='212.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='12' font-weight='700' fill='#e8436b' text-anchor='start' paint-order='stroke' stroke='#dbe7ff' stroke-width='4' stroke-linejoin='round'>距離 = 光速 × delay</text>
+<text x='16.0' y='227.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='700' fill='#475569' text-anchor='start' paint-order='stroke' stroke='#dbe7ff' stroke-width='4' stroke-linejoin='round'>≥ 4 satellites → solve x, y, z + clock offset</text>
+<text x='16.0' y='242.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='400' fill='#6b7280' text-anchor='start' paint-order='stroke' stroke='#dbe7ff' stroke-width='4' stroke-linejoin='round'>修正：atmospheric effects、relativity</text>
+<text x='334.0' y='200.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='700' fill='#1e3a8a' text-anchor='start' paint-order='stroke' stroke='#9cc2ff' stroke-width='4' stroke-linejoin='round'>in datacenters, need</text>
+<text x='334.0' y='214.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='700' fill='#1e3a8a' text-anchor='start' paint-order='stroke' stroke='#9cc2ff' stroke-width='4' stroke-linejoin='round'>antenna on the roof</text>
+<text x='566.0' y='194.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11.5' font-weight='700' fill='#3b5bdb' text-anchor='end' paint-order='stroke' stroke='#dbe7ff' stroke-width='4' stroke-linejoin='round'>Ionosphere</text>
+<text x='566.0' y='208.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='400' fill='#5a6fb8' text-anchor='end' paint-order='stroke' stroke='#dbe7ff' stroke-width='4' stroke-linejoin='round'>電離層</text>
+<text x='566.0' y='280.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11.5' font-weight='700' fill='#1e3a8a' text-anchor='end' paint-order='stroke' stroke='#9cc2ff' stroke-width='4' stroke-linejoin='round'>Troposphere</text>
+<text x='566.0' y='294.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='10.5' font-weight='400' fill='#1e3a8a' text-anchor='end' paint-order='stroke' stroke='#9cc2ff' stroke-width='4' stroke-linejoin='round'>對流層</text>
+</svg>
