@@ -40,7 +40,7 @@ icon: lucide/palette
 - ***編號用圓圈數字***：小標題或段落要編號時，寫`**① GC pause**`、`**② I/O stall**`（數字後面空一格），不要寫`1）`、`2）`。使用者說「1）2）3）」時也一樣轉成①②③。bullet的小標題用圓圈數字開頭時，***不顯示bullet的點***（`extra.js`加`.doc-numbered`，CSS拿掉點），圓圈數字本身就是記號。程式碼裡的註解不改。
 - ***只有條列（`-`、`1.`）開頭的才上色***：一般段落開頭的`**不適合用CRD的場景**：`是黑色粗體。
 - 小標題前面可以有emoji，例如`- ✅ **包含了**：`，仍然算小標題。
-- 小標題本身是連結時（例如`- **[init container](…)**：`），連結***跟著小標題的顏色***，底線和一般連結一樣粗，不用藍色。樣式在`extra.css`的`strong.doc-label a`。
+- 小標題本身是連結時（例如`- **[init container](…)**：`），連結***跟著小標題的顏色***，底線和一般連結一樣粗，不用藍色。樣式在`extra.css`的`strong.doc-label a`。***external link例外***：小標題是external link時（例如Ch-2 Reference的`Distributed Systems lecture series`），維持external link的紫色、斜體、↗，***不用綠色***，因為綠色是重點小標題的顏色。
 - 句子中間碰巧接冒號的粗體**不算**小標題，維持黑色。
 - 表格裡的粗體一律是黑色粗體，**不另外上色**。
 
@@ -132,6 +132,8 @@ icon: lucide/palette
 - ***開頭一定要寫「比喻：」***，這樣看原始Markdown也知道這是比喻。
 - 網站上會顯示成灰色、小一點的字；`extra.js`把開頭的「比喻：」換成灰底的「比喻」小標籤。
 - 同一組條列的比喻接成同一個故事，例如Ch-8的Filter、Score、assume、Bind都用餐廳帶位。
+- **一個詞的比喻**：放在說明後面的括號裡，寫成`<span class="paren-word">（排隊）</span>`，網站上顯示成玫瑰色粗體，和一般粗體的咖啡色分開。
+- **括號裡的一個詞**：只用一個詞比喻時，寫成`<span class="paren-word">（排隊）</span>`，用全形括號，括號一起包進span。網站上顯示成琥珀色粗體（`--doc-paren-word`，`#b45309`），不用再加`**`。例如Ch-2的（排隊）、（一致）、（總統）、（法律）。
 
 ### 程式碼區塊
 
@@ -182,7 +184,7 @@ icon: lucide/palette
 - ***表格不要包`<div>`***：`extra.css`有`.row-header-table`樣式（第一欄用表頭底色），但要把表格包在`<div class="row-header-table" markdown>`裡。Office Viewer存檔時會把div裡的表格和`</div>`一起刪掉，只剩開頭那行div，後面的內容也可能被截掉。所以不要用。
 - ***表格不要在Markdown裡縮排到bullet底下***：Office Viewer存檔時會刪掉表格前面的空行，表格就接到bullet那一行後面，變成一串`|`。表格屬於某個bullet時，照下面寫，`extra.js`會在網頁上把它搬進那個bullet裡，看起來就是縮排在bullet底下：
   - **表格**：bullet寫完（例如「見下表。」），空一行，表格放在***最外層***，任一格加一個空的`<span class="in-bullet"></span>`，例如`| target<span class="in-bullet"></span> | 做什麼 |`。
-  - **圖片**：一樣放在最外層，在後面的屬性加`.in-bullet`，例如`![…](images/x.svg){ width="100%" .in-bullet }`。
+  - **圖片**：一樣放在最外層，在後面的屬性加`.in-bullet`，例如`![…](images/x.svg){ width="100%" .in-bullet }`。bullet有子清單、圖片要和子bullet的文字對齊時，再加`.in-sub`，例如`{ width="60%" .in-bullet .in-sub }`（Ch-2 NTP的Stratum & Delay）。
   - **圖片放在bullet的文字和它的子清單中間**：圖片寫在bullet文字的***下一行***，縮排和文字對齊，中間不空行，也不要寫成`- ![…]`（會多一個點）。CSS（`li > img`）會讓它自己一行。
   - **只會搬進前面那個list的最後一個bullet**。表格屬於中間的bullet時，就在那個bullet後面結束list，放表格，再接著寫剩下的bullet，`extra.js`會把前後兩個list接回一個。例如Ch-11「table、chain、rule、target」的target表格。
 - ***提示框裡的表格不要用`<br>`***：Office Viewer存檔時會把`<br>`刪掉，同一格的兩段內容就黏在一起。一格只放一項，放不下就拆成兩列。
@@ -258,7 +260,7 @@ icon: lucide/container      # 必填，每篇用不同的圖示
     ```
 - **錨點**：保留中文。規則是轉小寫、去掉標點、空白換成`-`，例如`## mount常用命令總結` → `#mount常用命令總結`。不確定時建置後到HTML裡查`<h2 id="…">`。
 - **右側目錄**：全站顯示三層（h2、h3、h4），h5以下不顯示。h5本身是灰色、斜體（用`skewX`斜整行，中文和英文一起斜），大小只比h4小一點，不轉成全大寫，樣式在`extra.css`。h3和h4都可以折疊：一開始全部收起，只看到h2，點`>`展開下一層、再點收起（不會隨捲動自動展開）。implementation在`extra.js`和`extra.css`。
-- **思考題**：每章最後一個h2是`## 思考題`（也列進開頭目錄），放在最後一個section的「一句話總結」後面。題目由使用者自己寫，用編號清單，Claude只建空的h2、不出題；全部文章完成後再統一整理格式和分類。每一題都寫成可折疊的（還沒有答案就先寫「答案稍後補上。」）：***不用編號清單***，寫成`??? question "8. 題目"`（編號寫在題目裡），下一行空一行，答案縮排4格；點題目才展開答案。不要放進`1.`清單：編輯器會把清單裡的縮排改成3格，折疊就壞了。答案裡的圖***用Markdown寫法***`![說明](images/…svg){ width="75%" }`，不要用`<img>`：編輯器會把折疊框裡縮排的HTML刪掉。單數題很淡的紫色、雙數題淺灰色，沒有❓icon，右邊的`>`是紫色，間距在`extra.css`最後面。
+- **思考題**：每章最後一個h2是`## 思考題`（也列進開頭目錄），放在最後一個section的「一句話總結」後面。題目由使用者自己寫，用編號清單，Claude只建空的h2、不出題；全部文章完成後再統一整理格式和分類。每一題都寫成可折疊的（還沒有答案就先寫「答案稍後補上。」）：***不用編號清單***，寫成`??? question "8. 題目"`（編號寫在題目裡），下一行空一行，答案縮排4格；點題目才展開答案。不要放進`1.`清單：編輯器會把清單裡的縮排改成3格，折疊就壞了。答案裡的圖***用Markdown寫法***`![說明](images/…svg){ width="75%" }`，不要用`<img>`：編輯器會把折疊框裡縮排的HTML刪掉。單數題很淡的紫色、雙數題淺灰色，沒有❓icon，右邊的`>`是紫色；題目是灰色字（`#6b7280`），答案是一般的黑字，而且比題目***多縮排1.6rem***，間距在`extra.css`最後面。
 - **待辦不寫在文章裡**：「撰寫中」「這一節還沒寫」這類提醒，***不要放進文章***，記在各分類的`draft/todo.md`：K8S Deep Dive是`docs/k8s-deep-dive/draft/todo.md`，Distributed System是`docs/distributed-system/draft/todo.md`。還沒寫的章節只留空的h2。
 - **導覽列**：新文章要加到`zensical.toml`的`nav`裡對應的分類。
 - **h2改名時**：記得同步更新開頭目錄的文字和錨點。
@@ -330,6 +332,8 @@ icon: lucide/container      # 必填，每篇用不同的圖示
 | `--doc-code-block-bg` | 程式碼區塊背景 | `#f6f7f8` |
 | `--doc-em-line` | `*小提醒*`的黃色虛線底線 | `#e0a800` |
 | `--doc-analogy` / `--doc-analogy-bg` | 小比喻的灰字 / 「比喻」小標籤的底色 | `#7a8394` / `#eceff3` |
+| `--doc-paren-word` | 括號裡一個詞的比喻（`paren-word`） | `#be185d` |
+| `--doc-paren-word` | 括號裡一個詞的比喻（`paren-word`） | `#b45309` |
 | `--doc-subtitle-bg` | h2下面的副標題背景（文字用最黑的`--md-default-fg-color`） | `#f3f4f6` |
 
 ### 間距

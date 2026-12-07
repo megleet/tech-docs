@@ -8,6 +8,7 @@ icon: lucide/clock
 - [Basic Concepts](#basic-concepts)
 - [Physical Time：Time Systems](#physical-timetime-systems)
 - [Logical Time：Events Order Clock](#logical-timeevents-order-clock)
+- [Computer Time](#computer-time)
 - [思考題](#思考題)
 - [Reference](#reference)
 
@@ -22,11 +23,11 @@ Distributed system裡需要time的兩個核心概念：***Synchronization***和*
 ![Synchronization與Coordination](images/ch02/sync-coordination.svg){ width="80%" }
 
 - **Synchronization**：**讓節點之間的狀態一致**，可以是執行的步調，也可以是資料<span class="analogy">比喻：廚房裡每個廚師的步調和手上的菜單都要對得上</span>。
-  - **Process synchronization**：*一個process等另一個做完*。distributed system裡只能靠**timeout**判斷對方是不是掛了。
-  - **Data synchronization**：*讓每個replica的內容一樣*。兩邊同時被改時，要知道**誰先誰後**。
+  - **Process synchronization**：*一個process等另一個做完<span class="paren-word">（排隊）</span>*。distributed system裡只能靠**timeout**判斷對方是不是掛了。
+  - **Data synchronization**：*讓每個replica的內容一樣<span class="paren-word">（一致）</span>*。兩邊同時被改時，要知道**誰先誰後**。
 - **Coordination**：**讓節點對「who does what, what is allowed」有共識**，大家照同一套規則行動<span class="analogy">比喻：廚房要有人說了算，也要有大家都守的規矩</span>。
-  - **Leader election**：*選一個leader統一做決定（總統）*，靠heartbeat和lease確認它還活著。
-  - **Global constraint**：*整個cluster都要遵守的規則（法律）*，例如ID不能重複、distributed lock、全域遞增的編號。
+  - **Leader election**：*選一個leader統一做決定<span class="paren-word">（總統）</span>*，靠heartbeat和lease確認它還活著。
+  - **Global constraint**：*整個cluster都要遵守的規則<span class="paren-word">（法律）</span>*，例如ID不能重複、distributed lock、全域遞增的編號。
 
 兩類的差別：***Synchronization管是否一樣，Coordination管誰說了算***。所以[時間不可靠](#how-time-could-go-wrong)時，它們都會出問題。
 
@@ -118,13 +119,102 @@ Distributed system裡需要time的兩個核心概念：***Synchronization***和*
       > **ppm**（parts per million）是百萬分之一，11 ppm就是每秒差約11 µs。
       >
 
-
-
 ## Logical Time：Events Order Clock
 
 *Events order clock是一個counter of events，讓所有節點的event有TOTAL ORDER across nodes，同時保留causality和concurrent的關係。*
 
-![Time Systems和Events Order Clock的對比。Time Systems：counter of seconds，TOTAL ORDER across nodes，UTC is people's favorite，例如2026-12-03T10:30:00Z。Events Order Clock：counter of events，TOTAL ORDER across nodes，to preserve causality && concurrent。中間的箭頭：physical clock could NOT capture CAUSALITY / CONCURRENT relationship，we need LOGICAL CLOCKS。](images/ch02/time-vs-event-clock.svg){ width="85%" }
+### Why Need Logical Time
+
+下圖對比兩種counter：**Physical Time**（Time Systems）數的是秒，**Logical Time**（Events Order Clock）數的是event。physical clock分不出causality和concurrent，所以需要logical clock。
+
+![Time Systems和Events Order Clock的對比。Time Systems（Physical Time）：counter of seconds，TOTAL ORDER across nodes，UTC is people's favorite，例如2026-12-03T10:30:00Z。Events Order Clock（Logical Time）：counter of events，TOTAL ORDER across nodes，to preserve causality && concurrent。中間的箭頭：physical clock could NOT capture CAUSALITY / CONCURRENT relationship，we need LOGICAL CLOCKS。](images/ch02/time-vs-event-clock.svg){ width="85%" }
+
+### 2種Logical Time
+
+#### Causality & Concurrency
+
+![Lamport clock和Vector clock的比較：可以檢測concurrent events嗎？Lamport clock：Total Order with Causality（所有event排成一條線），e1 → e2 ⟹ T(e1) < T(e2)，反向不一定成立（e1 → e2 ⇍ T(e1) < T(e2)，也可能是concurrent）；不能檢測concurrent events，less storage、more compact。Vector clock：Partial Order with Causality（會分岔的圖，沒有路徑相連的event是concurrent），e1 → e2 ⟺ T(e1) < T(e2)、e1 = e2 ⟺ T(e1) = T(e2)、e1 ∥ e2 ⟺ T(e1) ∥ T(e2)；可以檢測concurrent events，more storage、more info。](images/ch02/lamport-vs-vector.svg){ width="70%" }
+
+| 符號 | 意思 | 說明 |
+| --- | --- | --- |
+| **→** | ***happened‑before*** | e1 → e2表示e1發生在e2之前，而且e1可能影響e2，例如同一個process裡的先後，或是e1送出message、e2收到 |
+| **∥** | ***concurrent*** | e1 ∥ e2表示兩者互相沒有happened-before的關係，誰也影響不了誰 |
+| **⟹** | 單向推出 | 如果左邊成立，右邊一定成立，反過來不一定 |
+| **⟺** | 雙向 | 左右兩邊一定同時成立或同時不成立 |
+| **T(e)** | timestamp | event e的timestamp |
+
+#### Lamport Clock
+
+- **e1 → e2 ⟹ T(e1) < T(e2)**：***只能單向推論***。e1在e2之前，T(e1)一定比較小；但反過來不成立，T(e1) < T(e2)時，e1可能在e2之前，也可能和e2 concurrent，但***不可能在e2之後***，為什麼見[思考題2](#思考題)。
+
+![Lamport clock的message例子：P1、P2、P3三個process的時鐘速度不同（每次加6、8、10）。m1～m5是process之間的message，收到message時，如果自己的時鐘比message上的時間小，就改成message的時間 + 1（例如m4：60+1 = 61，m5：69+1 = 70），修正過的時鐘另外標出。Lamport Clock：T1 < T2 ⇒ concurrent or causality；causality ⇒ T1 < T2。Vector Clock：causality ⇔ T1 < T2。Problem：T_rcv(m1) < T_snd(m2)不能表達causality，也就是說無法判斷event(16) → event(20)，也有可能是concurrent；如果我們希望Time(event A) < Time(event B)一定推出event A cause event B，就要使用vector clock。](images/ch02/lamport-clock-messages.svg){ .in-bullet }
+
+#### Vector Clock
+
+- **雙向（⟺）都成立**：只看timestamp就能判斷兩個event的關係，見下表。例子是3個process的vector clock，每個entry是一個process的counter。
+
+| 公式<span class="in-bullet"></span>  | 意思                                                    | 例子                   |
+| ------------------------------------ | ------------------------------------------------------- | ---------------------- |
+| **e1 → e2 ⟺ T(e1) < T(e2)**  | **每個entry都 ≤**，而且至少一個entry <           | [1, 0, 0] < [2, 1, 0]  |
+| **e1 = e2 ⟺ T(e1) = T(e2)**   | **每個entry都==**，是同一個event                       | [2, 1, 0] = [2, 1, 0]  |
+| **e1 ∥ e2 ⟺ T(e1) ∥ T(e2)** | **有的entry大、有的entry小**，不能比大小，是concurrent | [2, 0, 0] ∥ [0, 1, 0] |
+
+![Vector clock in motion：capturing potential causality when exchanging messages。Vᵢ = array，Vᵢ[j] = Vᵢ眼中j的時間。例子(a)和(b)都有P1、P2、P3三個process，每個vector裡自己那一格標成金色。(a)：P2的(0,1,0)送m1給P1得到(1,1,0)；P1的(2,1,0)送m2給P3得到(2,1,1)；P1的(4,1,0)送m3給P2得到(4,2,0)；P2的(4,3,0)送m4給P3，和(2,1,1)合起來得到(4,3,2)。(b)：P1的(2,1,0)送m3給P2得到(2,2,0)；P2的(2,3,0)送m4給P3得到(2,3,1)；P1的(4,1,0)送m2給P3，和(2,3,1)合起來得到(4,3,2)。右邊的counter / ts算式：(4,1,0)和(2,3,1)每一格取max，P3自己那一格再+1，得到(4,3,2)。](images/ch02/vector-clock-messages.svg){ width="85%" .in-bullet }
+
+> [!NOTE]
+> **Version vector**和vector clock長得一樣，都是「每個節點一格counter」的array，比較和合併的規則也一樣：合併時每一格取max；每一格都 ≤ 就是比較舊，有的大、有的小就是concurrent。差別在***數的東西不同***：
+>
+> ![Vector clock vs version vector。Vector Clock：events causality / concurrent relationship，比較兩個event有3種結果：Event(A) → Event(B)、B → A、or A ∥ B。Version Vector：replica (data) version tracker，比較兩個replica有3種結果：synchronized、outdated (overwrite)、or in conflict。](images/ch02/vector-clock-vs-version-vector.svg){ width="85%" }
+>
+> - **Vector clock**：數***event***。process的send、receive、local event都+1，用來判斷任兩個event之間的causality。
+> - **Version vector**：數***資料的版本***。只有replica***寫入資料***時才+1，replica之間同步時合併，用來判斷同一份資料的兩個版本誰比較新。
+> - **用途**：***標記conflict***，然後使用app邏輯處理。
+>   ![Version vector：replica A、B、C holding the SAME DATA，每個replica接受兩種events：① Update ② SYNC from other replicas。一開始三個都是(A:0,B:0,C:0)。A accepts update變成(A:1,B:0,C:0)，SYNC到B和C，兩邊都變成(A:1,B:0,C:0)。之後B accepts update變成(A:1,B:1,C:0)，C accepts update變成(A:1,B:0,C:1)。Happen-before / causality：對每個i，V_A[i] ≤ V_B[i]，且V_A ≠ V_B ⟺ V_A < V_B，例如(A:1,B:0,C:0) < (A:1,B:1,C:0)。Concurrent：otherwise，例如(A:1,B:1,C:0) ∥ (A:1,B:0,C:1)，是conflict。](images/ch02/version-vector.svg){ width="75%" }
+
+## Computer Time
+
+![Computer time的4個部分：Source of Truth是NTP（UTC），periodic sync到hardware；My Own Pace是oscillator，local tick到hardware；Combined | Hardware是NTP + Oscillator，exposed as software；Bugfree | Software分成Time-of-Day Clock vs Monotonic Clock，most OS/Lang provide both clocks。](images/ch02/computer-time.svg){ width="100%" }
+
+### Source of Truth：NTP (UTC)
+
+**NTP**（Network Time Protocol）是電腦取得UTC的方式：最上層的server接著原子鐘或GPS，一層一層把時間傳下去，client透過網路向server對時。
+
+#### NTP如何取得Real Time
+
+- **① UTC**：可以把NTP看成UTC的***Reliable Time Provider***。
+- **② TAI / GPS**：NTP從原子鐘或GPS時鐘sync time（見[TAI & GPS](#tai--gps)）。
+- **③ 調整**：GPS receiver根據秒數差（GPS比UTC快18秒），把GPS time調整成UTC；NTP同時考慮leap seconds，在合適的時機通知client。
+
+#### NTP如何處理Leap Seconds
+
+- **① Leap second通知**：NTP server透過特定的flag（**Leap Indicator**），提前幾小時到幾天，通知NTP client即將發生的leap second。
+- **② Leap second調整**：leap second發生時（通常在6月30日或12月31日的最後一秒），client的kernel在當天的最後一秒插入（或刪除）一秒。
+- **③ 時間同步**：NTP client收到leap second的通知後，會在指定時間按照NTP protocol調整時間，確保時鐘和UTC保持同步。
+
+#### Stratum & Delay
+
+- **Delay**：client送request、server回response，總共記下4個timestamp：t1 client送出、t2 server收到、t3 server回覆、t4 client收到。
+  - **Round-trip delay**：δ = (t4 − t1) − (t3 − t2)，扣掉server處理的時間。
+  - **Clock skew**：θ = (t2 − t1 + t3 − t4) / 2，假設去程和回程的delay一樣。
+  - **精準度**：去回程不對稱時，誤差最多δ/2，所以***NTP sync could be as good as the network delay***：internet上約幾ms，LAN約1ms以下。
+
+![Estimating time over a network：NTP client在t1送出request: t1，NTP server在t2收到，在t3送出response: (t1, t2, t3)，client在t4收到。client這邊經過t4 − t1，server這邊經過t3 − t2。Round-trip network delay：δ = (t4 − t1) − (t3 − t2)。Estimated server time when client receives response：t3 + δ/2。Estimated clock skew：θ = t3 + δ/2 − t4 = (t2 − t1 + t3 − t4) / 2。](images/ch02/ntp-delay-offset.svg){ width="60%" .in-bullet .in-sub }
+
+- **Stratum**：NTP server分層，數字越大，離時間來源越遠：
+  - **Stratum 0**：reference clock（原子鐘、GPS），本身不在網路上。
+  - **Stratum 1**：直接接reference clock的primary server。
+  - **Stratum 2～15**：向上一層對時的secondary server。
+  - **Stratum 16**：unsynchronized，還沒對到時間。
+
+![NTP stratum：最上面是Authoritative clock（Stratum 0），往下依序是Primary servers（Stratum 1）、Secondary servers（Stratum 2）、Tertiary servers（Stratum 3）、Quaternary servers（Stratum 4）。上一層是server、下一層是client；同一層的server之間是symmetric peers；Stratum 3用broadcast/multicast把時間傳給Stratum 4。](images/ch02/ntp-stratum.svg){ width="60.5%" .in-bullet .in-sub }
+
+### My Own Pace：Oscillator
+
+![How computer uses quartz crystal oscillation to track time：① Quartz crystal以穩定的頻率振動，頻率由crystal kind、cut、physical pressure決定，產生pulses from oscillator。② Each pulse DECREMENT counter by ONE：input pulses送進micro-controller的counter，每個pulse讓counter −1。③ counter == 0時產生INTERRUPT，也就是一次clock tick。④ Counter從holding register重新載入值X（val == X），重新開始倒數。](images/ch02/quartz-oscillation.svg){ width="80%" }
+
+### Combined Hardware：NTP + Oscillator
+
+### Bugfree Software：Time-of-Day Clock vs Monotonic Clock
 
 ## 思考題
 
@@ -133,6 +223,20 @@ Distributed system裡需要time的兩個核心概念：***Synchronization***和*
     **TAI**（International Atomic Time）：從1958年開始，全世界的原子鐘一起數秒。TAI是***事後才算出來的時間***：BIPM每個月收集全世界大約80個實驗室、400多個原子鐘的資料，加權平均後，計算出來的。所以TAI是一個「紙上的時間」，沒有任何一個時鐘當下就在輸出TAI。
 
     GPS衛星需要的是每一刻都能廣播出去的時間，不能等一個月後才知道準確值。所以GPS只能自己維護一套原子鐘（衛星和地面控制站），算出自己的**GPS time**，再向UTC(USNO)校正（不算leap second）。GPS time在1980-01-06啟用，選擇和那一刻的UTC對齊，而那時TAI已經領先19秒，所以***GPS = TAI − 19 s***。
+
+??? question "2. Lamport clock裡T(e1) < T(e2)時，為什麼e1不可能發生在e2之後？"
+
+    用反證法：***假設e1發生在e2之後***，也就是e2 → e1。
+
+    - **Lamport clock的保證**：只要e2 → e1，T(e2)就一定比T(e1)小。因為從e2一路影響到e1的每一步，timestamp只會往上加：同一個process裡每個event都比前一個大；收到message時，取「自己的時鐘」和「message的時間」的max再+1，一定比送出的時間大。
+    - **矛盾**：這樣會得到T(e2) < T(e1)，和題目的T(e1) < T(e2)相反，所以假設不成立。
+
+    所以T(e1) < T(e2)時，只排除了「e2 → e1」，剩下兩種可能：e1 → e2，或e1 ∥ e2。
+
+    **例子**：m1～m5那張圖裡，P2收到m1時是16，P3送出m2時是20，16 < 20。
+    
+    - **20不可能影響16**：P3在20之後送出的任何message，到了P2都會被改成比20大的值，不可能回頭變成16。
+    - **16也沒有影響20**：P3送出m2之前沒有收到過P2的消息，所以兩者是concurrent。
 
 ## Reference
 

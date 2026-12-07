@@ -38,8 +38,17 @@ document$.subscribe(() => {
     if (!wrap) return;
     const list = wrap.previousElementSibling;
     if (!list || !/^(UL|OL)$/.test(list.tagName) || !list.lastElementChild) return;
-    list.lastElementChild.append(wrap);
+    const item = list.lastElementChild;
+    item.append(wrap);
     wrap.classList.add("doc-in-bullet");
+    // .in-sub: indent the image to the sub-bullets' text (bullet has a nested list)
+    if (mark.classList.contains("in-sub")) {
+      const sub = item.querySelector(":scope > ul > li, :scope > ol > li");
+      if (sub) {
+        const px = sub.getBoundingClientRect().left - item.getBoundingClientRect().left;
+        wrap.style.marginLeft = (px / parseFloat(getComputedStyle(item).fontSize)) + "em";
+      }
+    }
     const rest = list.nextElementSibling;
     if (rest && rest.tagName === list.tagName) {
       list.append(...rest.children);
@@ -337,12 +346,13 @@ document$.subscribe(() => {
 
   // Long callouts (NOTE / TIP / WARNING taller than BOX_MIN px): show only the
   // first BOX_SHOW px, fade out the rest, and add the same expand / collapse button.
+  // Images inside a box may still be loading, so measure again after each one loads.
   const BOX_MIN = 420;
   const BOX_SHOW = 280;
-  document.querySelectorAll(".md-typeset div.admonition").forEach((box) => {
+  const setupBox = (box) => {
     if (box.dataset.collapseReady) return;
-    box.dataset.collapseReady = "true";
     if (box.getBoundingClientRect().height < BOX_MIN) return;
+    box.dataset.collapseReady = "true";
     const button = document.createElement("button");
     button.type = "button";
     button.className = "doc-code-toggle";
@@ -358,6 +368,12 @@ document$.subscribe(() => {
     });
     box.after(button);
     collapse(true);
+  };
+  document.querySelectorAll(".md-typeset div.admonition").forEach((box) => {
+    setupBox(box);
+    box.querySelectorAll("img").forEach((img) => {
+      if (!img.complete) img.addEventListener("load", () => setupBox(box), { once: true });
+    });
   });
 
   // Right-side TOC: items with a sub-list get a toggle; all collapsed by default,

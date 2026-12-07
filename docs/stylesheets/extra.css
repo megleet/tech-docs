@@ -49,6 +49,8 @@
   --doc-c-gold: #c9900a;  --doc-c-teal: #139e8e;  --doc-c-pink: #e0408a;
   /* Analogy after a point: <span class="analogy">…</span> */
   --doc-analogy: #7a8394;      --doc-analogy-bg: #eceff3;
+  /* One-word analogy in parentheses: <span class="paren-word">（排隊）</span> */
+  --doc-paren-word: #be185d;
 }
 
 /* Dark scheme */
@@ -59,6 +61,7 @@
   --doc-label-color: #8fbfb8;
   --doc-analogy: #9aa3b2;
   --doc-analogy-bg: rgba(255, 255, 255, 0.08);
+  --doc-paren-word: #f9a8d4;
   --doc-label2-color: #d9a6cc;
   --doc-label3-color: #a3b8dc;
   --doc-code-color: #ff8fb1;
@@ -516,10 +519,8 @@
   text-underline-offset: 0.2em;
 }
 
-/* External link inside a label: label color wins (still italic, solid underline, ↗) */
-.md-typeset strong.doc-label a.doc-ext-link:not(.md-content__button) {
-  color: inherit;
-}
+/* External link inside a label keeps the external purple (not the teal label color):
+   `a.doc-ext-link` above already outranks `strong.doc-label a` */
 
 .md-typeset a.doc-ext-link:not(.md-content__button)::after {
   content: "↗";
@@ -816,6 +817,12 @@
   vertical-align: 0.06em;
 }
 
+/* One-word analogy in parentheses after a definition: rose bold */
+.md-typeset .paren-word {
+  color: var(--doc-paren-word);
+  font-weight: 700;
+}
+
 /* Foldable 思考題 (`1. ??? question "…"`): tighter gap between items */
 .md-typeset > details.question {
   margin-top: 0;
@@ -890,6 +897,17 @@
 
 .md-typeset > details.question > summary {
   padding-left: 0.8rem;
+}
+
+/* Foldable 思考題: question in gray, answer indented under it */
+.md-typeset > details.question > summary {
+  color: #6b7280;
+}
+[data-md-color-scheme="slate"] .md-typeset > details.question > summary {
+  color: #9ca3af;
+}
+.md-typeset > details.question > :not(summary) {
+  margin-left: 1.6rem;
 }
 
 /* Home page: chapter lists in two columns (one column on narrow screens).

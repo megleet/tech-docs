@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 7 395 188" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9aa0ad"/></marker></defs>
+<text x="0" y="27.5" font-size="11" font-weight="700" fill="#c2410c">A</text>
+<line x1="12" y1="24" x2="302" y2="24" stroke="#2b2b3a" stroke-width="1.6"/>
+<text x="0" y="49.5" font-size="11" font-weight="700" fill="#9333ea">B</text>
+<line x1="12" y1="46" x2="302" y2="46" stroke="#2b2b3a" stroke-width="1.6"/>
+<text x="0" y="79.5" font-size="11" font-weight="700" fill="#db2777">C</text>
+<line x1="12" y1="76" x2="302" y2="76" stroke="#2b2b3a" stroke-width="1.6"/>
+<line x1="127" y1="28" x2="180.7" y2="44.7" stroke="#9aa0ad" stroke-width="1.6" marker-end="url(#ag)"/>
+<line x1="126" y1="28" x2="167.0" y2="72.7" stroke="#9aa0ad" stroke-width="1.6" marker-end="url(#ag)"/>
+<text x="182" y="37" font-size="8.5" font-weight="700" fill="#7b8190">SYNC</text>
+<ellipse cx="40" cy="24" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="4.8" y="18" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(A:0,B:0,C:0)</text>
+<ellipse cx="40" cy="46" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="4.8" y="59" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(A:0,B:0,C:0)</text>
+<ellipse cx="40" cy="76" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="4.8" y="89" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(A:0,B:0,C:0)</text>
+<ellipse cx="125" cy="24" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="89.8" y="18" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,B:0,C:0)</text>
+<ellipse cx="185" cy="46" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="149.8" y="59" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,B:0,C:0)</text>
+<ellipse cx="170" cy="76" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="134.8" y="89" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,B:0,C:0)</text>
+<ellipse cx="265" cy="46" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="229.8" y="59" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,<tspan font-weight="700" fill="#9333ea">B:1</tspan>,C:0)</text>
+<ellipse cx="265" cy="76" rx="1.8" ry="3.6" fill="#55596a"/>
+<text x="229.8" y="89" font-family="Menlo, monospace" font-size="9" fill="#2b2b3a">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,B:0,<tspan font-weight="700" fill="#db2777">C:1</tspan>)</text>
+<text x="165" y="18" font-size="9" font-weight="700" fill="#c2410c">← A accepts update</text>
+<text x="305" y="59" font-size="9" font-weight="700" fill="#9333ea">← B accepts update</text>
+<text x="305" y="89" font-size="9" font-weight="700" fill="#db2777">← C accepts update</text>
+<text x="0" y="110" font-size="9.5" fill="#7a7f8c">Replica A, B, C are holding the <tspan font-weight="700" fill="#2b2b3a">SAME DATA</tspan></text>
+<text x="0" y="124" font-size="9.5" fill="#7a7f8c">每個replica接受兩種events：<tspan font-weight="700" fill="#2b2b3a">① Update</tspan>　<tspan font-weight="700" fill="#2b2b3a">② SYNC</tspan> from other replicas</text>
+<line x1="0" y1="132" x2="380" y2="132" stroke="#d6d8df" stroke-dasharray="3 2"/>
+<text x="0" y="146" font-size="9.5" font-weight="700" fill="#2b2b3a">Happen-Before | Causality：<tspan font-family="'STIX Two Math', 'Times New Roman', serif" font-style="italic" font-weight="400" font-size="11" fill="#7a7f8c">∀i, V<tspan font-size="8" baseline-shift="sub">A</tspan>[i] ≤ V<tspan font-size="8" baseline-shift="sub">B</tspan>[i]<tspan font-family="-apple-system, 'PingFang TC', sans-serif" font-style="normal" font-size="9.5">，且</tspan>V<tspan font-size="8" baseline-shift="sub">A</tspan> ≠ V<tspan font-size="8" baseline-shift="sub">B</tspan>  ⟺  V<tspan font-size="8" baseline-shift="sub">A</tspan> &lt; V<tspan font-size="8" baseline-shift="sub">B</tspan></tspan></text>
+<text x="10" y="160" font-size="9" fill="#7a7f8c">e.g. <tspan font-family="Menlo, monospace">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,B:0,C:0)</tspan> &lt; <tspan font-family="Menlo, monospace">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,<tspan font-weight="700" fill="#9333ea">B:1</tspan>,C:0)</tspan></text>
+<text x="0" y="176" font-size="9.5" font-weight="700" fill="#2b2b3a">Concurrent：Otherwise</text>
+<text x="10" y="190" font-size="9" fill="#7a7f8c">e.g. <tspan font-family="Menlo, monospace">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,<tspan font-weight="700" fill="#9333ea">B:1</tspan>,C:0)</tspan> ∥ <tspan font-family="Menlo, monospace">(<tspan font-weight="700" fill="#c2410c">A:1</tspan>,B:0,<tspan font-weight="700" fill="#db2777">C:1</tspan>)</tspan></text>
+<rect x="186" y="181" width="52" height="12" rx="6" fill="#dc2626"/>
+<text x="212" y="190" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">conflict</text>
+</svg>

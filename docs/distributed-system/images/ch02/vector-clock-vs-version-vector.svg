@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 64" font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+<!-- side by side; each card = 8 + its chip row + 8 (VC 195, VV 245); chip = text + 6 + 6 -->
+<rect x="1" y="1" width="211" height="62" rx="6" fill="#ffffff" stroke="#c9bdf0"/>
+<path d="M1 7 A6 6 0 0 1 7 1 L206 1 A6 6 0 0 1 212 7 L212 21 L1 21 Z" fill="#ece8f8"/>
+<text x="9" y="15.5" font-size="12" font-weight="700" fill="#6d4fc2">Vector Clock</text>
+<text x="9" y="35" font-size="10" fill="#2b2b3a">Events causality / concurrent relationship</text>
+<rect x="9.0" y="42" width="99.1" height="14" rx="7" fill="#4b5160"/>
+<text x="58.5" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Event(A) → Event(B)</text>
+<rect x="112.1" y="42" width="39.3" height="14" rx="7" fill="#4b5160"/>
+<text x="131.8" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">B → A</text>
+<text x="155.39999999999998" y="52" font-size="9" fill="#7a7f8c">or</text>
+<rect x="168.0" y="42" width="36.2" height="14" rx="7" fill="#d6457f"/>
+<text x="186.1" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">A ∥ B</text>
+<rect x="218" y="1" width="261" height="62" rx="6" fill="#ffffff" stroke="#a8dad2"/>
+<path d="M218 7 A6 6 0 0 1 224 1 L473 1 A6 6 0 0 1 479 7 L479 21 L218 21 Z" fill="#d7f0ec"/>
+<text x="226" y="15.5" font-size="12" font-weight="700" fill="#0f766e">Version Vector</text>
+<text x="226" y="35" font-size="10" fill="#2b2b3a">Replica (data) version tracker</text>
+<rect x="226.0" y="42" width="69.6" height="14" rx="7" fill="#2f8f3a"/>
+<text x="260.8" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Synchronized</text>
+<rect x="299.6" y="42" width="100.4" height="14" rx="7" fill="#d97706"/>
+<text x="349.8" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">Outdated (overwrite)</text>
+<text x="404.0" y="52" font-size="9" fill="#7a7f8c">or</text>
+<rect x="416.6" y="42" width="54.6" height="14" rx="7" fill="#dc2626"/>
+<text x="443.9" y="52" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">In conflict</text>
+</svg>

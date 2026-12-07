@@ -1,0 +1,145 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 738 428' width='738' height='428'>
+<defs><filter id='sh' x='-20%' y='-5%' width='140%' height='110%'><feDropShadow dx='0' dy='1.5' stdDeviation='2' flood-color='#1e1b4b' flood-opacity='.12'/></filter></defs>
+<rect x='2' y='2' width='734' height='424' rx='10' fill='#f4f5fa' stroke='#e3e5ee'/>
+<rect x='190' y='22' width='62' height='28' rx='14' fill='#5b4fe9'/>
+<text x='221.0' y='41.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='14' font-weight='700' fill='#fff' text-anchor='middle'>P<tspan font-size='10' dy='3'>1</tspan></text>
+<rect x='196' y='56' width='50' height='242' rx='6' fill='#fff' filter='url(#sh)'/>
+<text x='221.0' y='71.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>0</text>
+<line x1='202' y1='78' x2='240' y2='78' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='93.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>6</text>
+<line x1='202' y1='100' x2='240' y2='100' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='115.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>12</text>
+<line x1='202' y1='122' x2='240' y2='122' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='137.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>18</text>
+<line x1='202' y1='144' x2='240' y2='144' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='159.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>24</text>
+<line x1='202' y1='166' x2='240' y2='166' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='181.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>30</text>
+<line x1='202' y1='188' x2='240' y2='188' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='203.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>36</text>
+<line x1='202' y1='210' x2='240' y2='210' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='225.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>42</text>
+<line x1='202' y1='232' x2='240' y2='232' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='247.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>48</text>
+<rect x='196' y='254' width='50' height='22' fill='#e0f2fe'/>
+<line x1='202' y1='254' x2='240' y2='254' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='269.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#0369a1' text-anchor='middle' font-variant-numeric='tabular-nums'>70</text>
+<rect x='196' y='276' width='50' height='22' fill='#e0f2fe'/>
+<line x1='202' y1='276' x2='240' y2='276' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='221.0' y='291.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#0369a1' text-anchor='middle' font-variant-numeric='tabular-nums'>76</text>
+<rect x='196' y='56' width='50' height='242' rx='6' fill='none' stroke='#5b4fe9' stroke-width='1.6'/>
+<rect x='324' y='22' width='62' height='28' rx='14' fill='#0d9488'/>
+<text x='355.0' y='41.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='14' font-weight='700' fill='#fff' text-anchor='middle'>P<tspan font-size='10' dy='3'>2</tspan></text>
+<rect x='330' y='56' width='50' height='242' rx='6' fill='#fff' filter='url(#sh)'/>
+<text x='355.0' y='71.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>0</text>
+<line x1='336' y1='78' x2='374' y2='78' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='93.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>8</text>
+<line x1='336' y1='100' x2='374' y2='100' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='115.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>16</text>
+<line x1='336' y1='122' x2='374' y2='122' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='137.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>24</text>
+<line x1='336' y1='144' x2='374' y2='144' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='159.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>32</text>
+<line x1='336' y1='166' x2='374' y2='166' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='181.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>40</text>
+<line x1='336' y1='188' x2='374' y2='188' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='203.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>48</text>
+<rect x='330' y='210' width='50' height='22' fill='#e0f2fe'/>
+<line x1='336' y1='210' x2='374' y2='210' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='225.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#0369a1' text-anchor='middle' font-variant-numeric='tabular-nums'>61</text>
+<rect x='330' y='232' width='50' height='22' fill='#e0f2fe'/>
+<line x1='336' y1='232' x2='374' y2='232' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='247.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#0369a1' text-anchor='middle' font-variant-numeric='tabular-nums'>69</text>
+<rect x='330' y='254' width='50' height='22' fill='#e0f2fe'/>
+<line x1='336' y1='254' x2='374' y2='254' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='269.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#0369a1' text-anchor='middle' font-variant-numeric='tabular-nums'>77</text>
+<rect x='330' y='276' width='50' height='22' fill='#e0f2fe'/>
+<line x1='336' y1='276' x2='374' y2='276' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='355.0' y='291.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#0369a1' text-anchor='middle' font-variant-numeric='tabular-nums'>85</text>
+<rect x='330' y='56' width='50' height='242' rx='6' fill='none' stroke='#0d9488' stroke-width='1.6'/>
+<rect x='458' y='22' width='62' height='28' rx='14' fill='#d97706'/>
+<text x='489.0' y='41.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='14' font-weight='700' fill='#fff' text-anchor='middle'>P<tspan font-size='10' dy='3'>3</tspan></text>
+<rect x='464' y='56' width='50' height='242' rx='6' fill='#fff' filter='url(#sh)'/>
+<text x='489.0' y='71.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>0</text>
+<line x1='470' y1='78' x2='508' y2='78' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='93.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>10</text>
+<line x1='470' y1='100' x2='508' y2='100' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='115.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>20</text>
+<line x1='470' y1='122' x2='508' y2='122' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='137.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>30</text>
+<line x1='470' y1='144' x2='508' y2='144' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='159.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>40</text>
+<line x1='470' y1='166' x2='508' y2='166' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='181.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>50</text>
+<line x1='470' y1='188' x2='508' y2='188' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='203.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>60</text>
+<line x1='470' y1='210' x2='508' y2='210' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='225.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>70</text>
+<line x1='470' y1='232' x2='508' y2='232' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='247.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>80</text>
+<line x1='470' y1='254' x2='508' y2='254' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='269.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>90</text>
+<line x1='470' y1='276' x2='508' y2='276' stroke='#d6d9e4' stroke-width='1' stroke-dasharray='3 2'/>
+<text x='489.0' y='291.5' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='500' fill='#334155' text-anchor='middle' font-variant-numeric='tabular-nums'>100</text>
+<rect x='464' y='56' width='50' height='242' rx='6' fill='none' stroke='#d97706' stroke-width='1.6'/>
+<rect x='462' y='99' width='54' height='24' rx='4' fill='none' stroke='#e8436b' stroke-width='2.4'/>
+<rect x='328' y='99' width='54' height='24' rx='4' fill='none' stroke='#e8436b' stroke-width='2.4'/>
+<line x1='250.0' y1='89.0' x2='315.4' y2='108.2' stroke='#334155' stroke-width='1.8'/>
+<path d='M325.0,111.0 L316.8,103.4 L314.0,113.0Z' fill='#334155'/>
+<text x='287.5' y='92.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#334155' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='5' stroke-linejoin='round'>m<tspan font-size='10' dy='3'>1</tspan></text>
+<line x1='460.0' y1='111.0' x2='394.6' y2='130.2' stroke='#334155' stroke-width='1.8'/>
+<path d='M385.0,133.0 L396.0,135.0 L393.2,125.4Z' fill='#334155'/>
+<text x='422.5' y='114.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#334155' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='5' stroke-linejoin='round'>m<tspan font-size='10' dy='3'>2</tspan></text>
+<line x1='384.0' y1='155.0' x2='449.4' y2='174.2' stroke='#334155' stroke-width='1.8'/>
+<path d='M459.0,177.0 L450.8,169.4 L448.0,179.0Z' fill='#334155'/>
+<text x='421.5' y='158.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#334155' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='5' stroke-linejoin='round'>m<tspan font-size='10' dy='3'>3</tspan></text>
+<line x1='460.0' y1='199.0' x2='394.6' y2='218.2' stroke='#334155' stroke-width='1.8'/>
+<path d='M385.0,221.0 L396.0,223.0 L393.2,213.4Z' fill='#334155'/>
+<text x='422.5' y='202.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#334155' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='5' stroke-linejoin='round'>m<tspan font-size='10' dy='3'>4</tspan></text>
+<text x='422.5' y='232.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='800' fill='#0284c7' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='5' stroke-linejoin='round'>60+1</text>
+<line x1='326.0' y1='243.0' x2='260.6' y2='262.2' stroke='#334155' stroke-width='1.8'/>
+<path d='M251.0,265.0 L262.0,267.0 L259.2,257.4Z' fill='#334155'/>
+<text x='288.5' y='246.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#334155' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='5' stroke-linejoin='round'>m<tspan font-size='10' dy='3'>5</tspan></text>
+<text x='288.5' y='276.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='800' fill='#0284c7' text-anchor='middle' paint-order='stroke' stroke='#f4f5fa' stroke-width='5' stroke-linejoin='round'>69+1</text>
+<text x='369.0' y='316.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='12' font-weight='600' fill='#6b7280' text-anchor='middle'>Concurrent message transmission using Lamport clocks.</text>
+<rect x='22' y='22' width='150' height='30' rx='8' fill='#5b4fe9'/>
+<text x='97.0' y='42.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='14' font-weight='800' fill='#fff' text-anchor='middle'>Lamport Clock</text>
+<circle cx='28' cy='67.5' r='3' fill='#5b4fe9'/>
+<text x='38.0' y='72.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='600' fill='#1f2937' text-anchor='start'>T<tspan font-size='9' dy='3'>1</tspan><tspan dy='-3'>​</tspan> &lt; T<tspan font-size='9' dy='3'>2</tspan><tspan dy='-3'>​</tspan> ⇒</text>
+<text x='38.0' y='88.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='600' fill='#1f2937' text-anchor='start'>concurrent or causality</text>
+<circle cx='28' cy='105.5' r='3' fill='#5b4fe9'/>
+<text x='38.0' y='110.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='600' fill='#1f2937' text-anchor='start'>causality ⇒ T<tspan font-size='9' dy='3'>1</tspan><tspan dy='-3'>​</tspan> &lt; T<tspan font-size='9' dy='3'>2</tspan><tspan dy='-3'>​</tspan></text>
+<rect x='22' y='128' width='150' height='30' rx='8' fill='#9333ea'/>
+<text x='97.0' y='148.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='14' font-weight='800' fill='#fff' text-anchor='middle'>Vector Clock</text>
+<circle cx='28' cy='171.5' r='3' fill='#9333ea'/>
+<text x='38.0' y='176.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='600' fill='#64748b' text-anchor='start'>causality ⇔ T<tspan font-size='9' dy='3'>1</tspan><tspan dy='-3'>​</tspan> &lt; T<tspan font-size='9' dy='3'>2</tspan><tspan dy='-3'>​</tspan></text>
+<rect x='24' y='283' width='12' height='12' rx='2' fill='#e0f2fe' stroke='#0284c7' stroke-width='1.2'/>
+<text x='42.0' y='293.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11.5' font-weight='600' fill='#0369a1' text-anchor='start'>收到message後修正的時鐘</text>
+<text x='530.0' y='32.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='15' font-weight='800' fill='#e8436b' text-anchor='start'>Problem:</text>
+<text x='530.0' y='56.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#1f2937' text-anchor='start'>If T<tspan font-size='9' dy='3'>rcv</tspan><tspan dy='-3'>​</tspan>(m<tspan font-size='9' dy='3'>1</tspan><tspan dy='-3'>​</tspan>) &lt; T<tspan font-size='9' dy='3'>snd</tspan><tspan dy='-3'>​</tspan>(m<tspan font-size='9' dy='3'>2</tspan><tspan dy='-3'>​</tspan>)</text>
+<text x='530.0' y='74.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='600' fill='#1f2937' text-anchor='start'>不能表達causality</text>
+<text x='530.0' y='92.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='400' fill='#1f2937' text-anchor='start'>也就是說無法判斷</text>
+<text x='530.0' y='110.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#1f2937' text-anchor='start'>event(16) → event(20)</text>
+<text x='530.0' y='128.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='400' fill='#1f2937' text-anchor='start'><tspan dx='70'>happen before</tspan></text>
+<text x='530.0' y='146.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='600' fill='#1f2937' text-anchor='start'>也有可能是concurrent</text>
+<text x='530.0' y='176.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='400' fill='#64748b' text-anchor='start'>如果我們希望</text>
+<text x='530.0' y='194.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#64748b' text-anchor='start'>Time(event A) &lt; Time(event B)</text>
+<text x='530.0' y='212.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='600' fill='#64748b' text-anchor='start'><tspan dx='20'>⇓ 一定推出</tspan></text>
+<text x='530.0' y='230.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='700' fill='#64748b' text-anchor='start'>event A “cause” event B</text>
+<text x='530.0' y='248.0' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='13' font-weight='800' fill='#9333ea' text-anchor='start'>使用vector clock</text>
+<path d='M524,26 C480,-2 443,-6 389,97.0' fill='none' stroke='#e8436b' stroke-width='1.4' stroke-dasharray='5 4'/>
+<path d='M389,97.0 l2,-9 M389,97.0 l9,-2' stroke='#e8436b' stroke-width='1.6' stroke-linecap='round'/>
+<path d='M524,66 L520.8,99.0' fill='none' stroke='#e8436b' stroke-width='1.4' stroke-dasharray='2 4' stroke-linecap='round'/>
+<path d='M520.0,107.0 L524.8,99.4 L516.8,98.6Z' fill='#e8436b'/>
+<line x1='20' y1='328' x2='718' y2='328' stroke='#e3e5ee' stroke-width='1'/>
+<circle cx='26' cy='344' r='2.4' fill='#475569'/>
+<text x='35' y='348' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11' fill='#475569'><tspan font-weight='700' fill='#1f2937'>時鐘速度不同：</tspan>每一列代表同一段真實時間，P1、P2、P3的時鐘每格分別走6、8、10，模擬每台電腦的時鐘快慢不一樣（clock drift）。</text>
+<circle cx='26' cy='361' r='2.4' fill='#475569'/>
+<text x='35' y='365' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11' fill='#475569'><tspan font-weight='700' fill='#1f2937'>m1、m2、m3不用改：</tspan>收到時，接收端的時鐘已經比送出時間大，例如m1在6送出、P2在16收到。</text>
+<circle cx='26' cy='378' r='2.4' fill='#475569'/>
+<text x='35' y='382' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11' fill='#475569'><tspan font-weight='700' fill='#1f2937'>m4、m5要改：</tspan></text>
+<circle cx='44' cy='395' r='2' fill='#94a3b8'/>
+<text x='53' y='399' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11' fill='#475569'><tspan font-weight='700' fill='#1f2937'>m4：</tspan>P3在60送出，P2收到時本來是56（48 + 8），56 &lt; 60，看起來在送出前就收到了，所以改成60 + 1 = 61。</text>
+<circle cx='44' cy='412' r='2' fill='#94a3b8'/>
+<text x='53' y='416' font-family='-apple-system,BlinkMacSystemFont,PingFang TC,sans-serif' font-size='11' fill='#475569'><tspan font-weight='700' fill='#1f2937'>m5：</tspan>P2在69送出，P1收到時本來是54（48 + 6），54 &lt; 69，所以改成69 + 1 = 70。</text>
+</svg>
