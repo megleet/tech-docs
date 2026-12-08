@@ -1,0 +1,41 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 276 142' width='276' height='142' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif">
+<!-- Node frames -->
+<rect x='1' y='1' width='112' height='102' rx='4' fill='#f1f5f9' stroke='#cbd5e1' stroke-width='0.8'/>
+<rect x='163' y='1' width='112' height='102' rx='4' fill='#f1f5f9' stroke='#cbd5e1' stroke-width='0.8'/>
+<text x='7' y='11' font-size='9' font-weight='800' fill='#334155'>Node A</text>
+<text x='169' y='11' font-size='9' font-weight='800' fill='#334155'>Node B</text>
+<!-- Application windows -->
+<rect x='7' y='16' width='100' height='22' rx='2' fill='#139e8e'/>
+<path d='M7,22 V18 A2,2 0 0 1 9,16 H105 A2,2 0 0 1 107,18 V22 Z' fill='#0f766e'/>
+<circle cx='11' cy='19' r='1.1' fill='#ccfbf1'/><circle cx='15' cy='19' r='1.1' fill='#ccfbf1'/><circle cx='19' cy='19' r='1.1' fill='#ccfbf1'/>
+<text x='57' y='33' text-anchor='middle' font-size='9' font-weight='700' fill='#ffffff'>Application</text>
+<rect x='169' y='16' width='100' height='22' rx='2' fill='#139e8e'/>
+<path d='M169,22 V18 A2,2 0 0 1 171,16 H267 A2,2 0 0 1 269,18 V22 Z' fill='#0f766e'/>
+<circle cx='173' cy='19' r='1.1' fill='#ccfbf1'/><circle cx='177' cy='19' r='1.1' fill='#ccfbf1'/><circle cx='181' cy='19' r='1.1' fill='#ccfbf1'/>
+<text x='219' y='33' text-anchor='middle' font-size='9' font-weight='700' fill='#ffffff'>Application</text>
+<!-- Middleware boxes -->
+<rect x='7' y='60' width='100' height='37' rx='2' fill='#475569'/>
+<text x='57' y='71' text-anchor='middle' font-size='9' font-weight='700' fill='#ffffff'>Broadcast algorithm</text>
+<text x='57' y='81' text-anchor='middle' font-size='8' font-weight='500' fill='#cbd5e1'>(middleware)</text>
+<g fill='none' stroke='#cbd5e1' stroke-width='0.8'><rect x='15' y='85' width='8' height='8'/><rect x='23' y='85' width='8' height='8'/><rect x='31' y='85' width='8' height='8'/><rect x='39' y='85' width='8' height='8'/></g>
+<rect x='169' y='60' width='100' height='37' rx='2' fill='#475569'/>
+<text x='219' y='71' text-anchor='middle' font-size='9' font-weight='700' fill='#ffffff'>Broadcast algorithm</text>
+<text x='219' y='81' text-anchor='middle' font-size='8' font-weight='500' fill='#cbd5e1'>(middleware)</text>
+<rect x='177' y='85' width='8' height='8' fill='#d97706'/><rect x='185' y='85' width='8' height='8' fill='#d97706'/>
+<g fill='none' stroke='#cbd5e1' stroke-width='0.8'><rect x='177' y='85' width='8' height='8'/><rect x='185' y='85' width='8' height='8'/><rect x='193' y='85' width='8' height='8'/><rect x='201' y='85' width='8' height='8'/></g>
+<!-- Network -->
+<rect x='1' y='125' width='274' height='16' rx='2' fill='#334155'/>
+<text x='138' y='136' text-anchor='middle'><tspan font-size='9' font-weight='800' fill='#ffffff'>Network</tspan><tspan font-size='8' font-weight='500' fill='#cbd5e1'>  point-to-point send / receive</tspan></text>
+<!-- Arrows -->
+<line x1='37' y1='38' x2='37' y2='54.5' stroke='#ea6c25' stroke-width='1.4'/><path d='M37,59.5 L34,54 L40,54Z' fill='#ea6c25'/>
+<line x1='37' y1='97' x2='37' y2='119.5' stroke='#db2777' stroke-width='1.4'/><path d='M37,124.5 L34,119 L40,119Z' fill='#db2777'/>
+<line x1='199' y1='125' x2='199' y2='102.5' stroke='#7c5ce6' stroke-width='1.4'/><path d='M199,97.5 L196,103 L202,103Z' fill='#7c5ce6'/>
+<line x1='199' y1='60' x2='199' y2='43.5' stroke='#0284c7' stroke-width='1.4'/><path d='M199,38.5 L196,44 L202,44Z' fill='#0284c7'/>
+<!-- Labels -->
+<text x='41' y='52' font-size='9' font-weight='800' fill='#ea6c25'>① broadcast</text>
+<text x='41' y='115' font-size='9' font-weight='800' fill='#db2777'>② send</text>
+<text x='203' y='115' font-size='9' font-weight='800' fill='#7c5ce6'>③ receive</text>
+<line x1='153' y1='89' x2='171' y2='89' stroke='#d97706' stroke-width='1.4'/><path d='M176.5,89 L171,86 L171,92Z' fill='#d97706'/>
+<text x='151' y='92' text-anchor='end' font-size='9' font-weight='800' fill='#d97706'>④ buffer</text>
+<text x='203' y='52' font-size='9' font-weight='800' fill='#0284c7'>⑤ deliver</text>
+</svg>

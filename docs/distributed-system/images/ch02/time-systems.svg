@@ -1,215 +1,218 @@
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1336 522' width='1336' height='522'>
 <rect width='1336' height='522' fill='#fff'/>
-<rect x='8.75' y='8.75' width='244.71' height='57.00' fill='#e3e3e3'/>
-<rect x='253.46' y='8.75' width='154.03' height='57.00' fill='#c4c4c4'/>
-<rect x='407.49' y='8.75' width='116.28' height='57.00' fill='#c4c4c4'/>
-<rect x='523.77' y='8.75' width='162.02' height='57.00' fill='#c4c4c4'/>
-<rect x='685.79' y='8.75' width='120.70' height='57.00' fill='#c4c4c4'/>
-<rect x='806.48' y='8.75' width='217.58' height='57.00' fill='#c4c4c4'/>
-<rect x='1024.06' y='8.75' width='158.34' height='57.00' fill='#c4c4c4'/>
-<rect x='1182.40' y='8.75' width='144.85' height='57.00' fill='#c4c4c4'/>
-<rect x='8.75' y='65.75' width='244.71' height='94.69' fill='#e3e3e3'/>
-<rect x='253.46' y='65.75' width='154.03' height='94.69' fill='#e2efda'/>
-<rect x='407.49' y='65.75' width='116.28' height='94.69' fill='#e2efda'/>
-<rect x='523.77' y='65.75' width='162.02' height='94.69' fill='#e2efda'/>
-<rect x='685.79' y='65.75' width='120.70' height='94.69' fill='#e2efda'/>
-<rect x='806.48' y='65.75' width='217.58' height='94.69' fill='#e2efda'/>
-<rect x='1024.06' y='65.75' width='158.34' height='94.69' fill='#e2efda'/>
-<rect x='1182.40' y='65.75' width='144.85' height='94.69' fill='#e2efda'/>
-<rect x='8.75' y='160.44' width='244.71' height='74.39' fill='#e3e3e3'/>
-<rect x='253.46' y='160.44' width='154.03' height='74.39' fill='#f5e6dc'/>
-<rect x='407.49' y='160.44' width='116.28' height='74.39' fill='#f5e6dc'/>
-<rect x='523.77' y='160.44' width='162.02' height='74.39' fill='#f5e6dc'/>
-<rect x='685.79' y='160.44' width='120.70' height='74.39' fill='#f5e6dc'/>
-<rect x='806.48' y='160.44' width='217.58' height='74.39' fill='#f5e6dc'/>
-<rect x='1024.06' y='160.44' width='158.34' height='74.39' fill='#f5e6dc'/>
-<rect x='1182.40' y='160.44' width='144.85' height='74.39' fill='#f5e6dc'/>
-<rect x='8.75' y='234.83' width='244.71' height='54.09' fill='#e3e3e3'/>
-<rect x='253.46' y='234.83' width='154.03' height='54.09' fill='#f5e6dc'/>
-<rect x='407.49' y='234.83' width='116.28' height='54.09' fill='#f5e6dc'/>
-<rect x='523.77' y='234.83' width='162.02' height='54.09' fill='#f5e6dc'/>
-<rect x='685.79' y='234.83' width='120.70' height='54.09' fill='#f5e6dc'/>
-<rect x='806.48' y='234.83' width='217.58' height='54.09' fill='#f5e6dc'/>
-<rect x='1024.06' y='234.83' width='158.34' height='54.09' fill='#f5e6dc'/>
-<rect x='1182.40' y='234.83' width='144.85' height='54.09' fill='#f5e6dc'/>
-<rect x='8.75' y='288.92' width='244.71' height='94.69' fill='#e3e3e3'/>
-<rect x='253.46' y='288.92' width='154.03' height='94.69' fill='#e3e0ec'/>
-<rect x='407.49' y='288.92' width='116.28' height='94.69' fill='#e3e0ec'/>
-<rect x='523.77' y='288.92' width='162.02' height='94.69' fill='#e3e0ec'/>
-<rect x='685.79' y='288.92' width='120.70' height='94.69' fill='#e3e0ec'/>
-<rect x='806.48' y='288.92' width='217.58' height='94.69' fill='#e3e0ec'/>
-<rect x='1024.06' y='288.92' width='158.34' height='94.69' fill='#e3e0ec'/>
-<rect x='1182.40' y='288.92' width='144.85' height='94.69' fill='#e3e0ec'/>
-<rect x='8.75' y='383.61' width='244.71' height='94.69' fill='#e3e3e3'/>
-<rect x='253.46' y='383.61' width='154.03' height='94.69' fill='#e3e0ec'/>
-<rect x='407.49' y='383.61' width='116.28' height='94.69' fill='#e3e0ec'/>
-<rect x='523.77' y='383.61' width='162.02' height='94.69' fill='#e3e0ec'/>
-<rect x='685.79' y='383.61' width='120.70' height='94.69' fill='#e3e0ec'/>
-<rect x='806.48' y='383.61' width='217.58' height='94.69' fill='#e3e0ec'/>
-<rect x='1024.06' y='383.61' width='158.34' height='94.69' fill='#e3e0ec'/>
-<rect x='1182.40' y='383.61' width='144.85' height='94.69' fill='#e3e0ec'/>
-<rect x='8.75' y='8.75' width='244.71' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='253.46' y='8.75' width='154.03' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='407.49' y='8.75' width='116.28' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='523.77' y='8.75' width='162.02' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='685.79' y='8.75' width='120.70' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='806.48' y='8.75' width='217.58' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1024.06' y='8.75' width='158.34' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1182.40' y='8.75' width='144.85' height='57.00' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='8.75' y='65.75' width='244.71' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='253.46' y='65.75' width='154.03' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='407.49' y='65.75' width='116.28' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='523.77' y='65.75' width='162.02' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='685.79' y='65.75' width='120.70' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='806.48' y='65.75' width='217.58' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1024.06' y='65.75' width='158.34' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1182.40' y='65.75' width='144.85' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='8.75' y='160.44' width='244.71' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='253.46' y='160.44' width='154.03' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='407.49' y='160.44' width='116.28' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='523.77' y='160.44' width='162.02' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='685.79' y='160.44' width='120.70' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='806.48' y='160.44' width='217.58' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1024.06' y='160.44' width='158.34' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1182.40' y='160.44' width='144.85' height='74.39' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='8.75' y='234.83' width='244.71' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='253.46' y='234.83' width='154.03' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='407.49' y='234.83' width='116.28' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='523.77' y='234.83' width='162.02' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='685.79' y='234.83' width='120.70' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='806.48' y='234.83' width='217.58' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1024.06' y='234.83' width='158.34' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1182.40' y='234.83' width='144.85' height='54.09' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='8.75' y='288.92' width='244.71' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='253.46' y='288.92' width='154.03' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='407.49' y='288.92' width='116.28' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='523.77' y='288.92' width='162.02' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='685.79' y='288.92' width='120.70' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='806.48' y='288.92' width='217.58' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1024.06' y='288.92' width='158.34' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1182.40' y='288.92' width='144.85' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='8.75' y='383.61' width='244.71' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='253.46' y='383.61' width='154.03' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='407.49' y='383.61' width='116.28' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='523.77' y='383.61' width='162.02' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='685.79' y='383.61' width='120.70' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='806.48' y='383.61' width='217.58' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1024.06' y='383.61' width='158.34' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<rect x='1182.40' y='383.61' width='144.85' height='94.69' fill='none' stroke='#8a8a8a' stroke-width='1.5'/>
-<text x='16.50' y='30.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>Time Systems</text>
-<text x='261.21' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>每天固定秒數？</text>
-<text x='415.24' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>和地球🌍</text>
-<text x='415.24' y='53.75' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>自轉一致？</text>
-<text x='531.52' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>每秒長度</text>
-<text x='531.52' y='53.75' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>恆定？</text>
-<text x='693.54' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>是否使用原子鐘</text>
-<text x='814.23' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>Epoch Starting Time</text>
-<text x='1031.81' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>和UTC之間相差時間</text>
-<text x='1190.15' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>Counter</text>
-<text x='1190.15' y='53.75' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>單調遞增</text>
-<text x='16.50' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>UT1</text>
-<text x='46.56' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>(Universal Time 1)</text>
-<text x='16.50' y='112.30' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#b5b5b5' xml:space='preserve'>宏觀／天文</text>
-<text x='261.21' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='279.00' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(86,400 UT1秒)</text>
-<text x='415.24' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='531.52' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>否</text>
-<text x='531.52' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(地球自轉速度不</text>
-<text x='531.52' y='128.09' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>constant)</text>
-<text x='693.54' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>否</text>
-<text x='693.54' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(用VLBI觀測</text>
-<text x='693.54' y='128.09' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>quasar，量地球</text>
-<text x='693.54' y='148.39' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>自轉)</text>
-<text x='814.23' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>沒有epoch</text>
-<text x='814.23' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(用地球自轉角度表示)</text>
-<text x='1031.81' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>DUT1 = UT1 − UTC</text>
-<text x='1031.81' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#4b4b4b' xml:space='preserve'>保持在±0.9秒以內</text>
-<text x='1190.15' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='16.50' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>TAI</text>
-<text x='42.41' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>(International Atomic Time)</text>
-<text x='16.50' y='206.98' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#b5b5b5' xml:space='preserve'>微觀／原子</text>
-<text x='261.21' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='279.00' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(86,400 SI秒)</text>
-<text x='415.24' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>否</text>
-<text x='531.52' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='693.54' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='693.54' y='202.48' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(約450座原子鐘</text>
-<text x='693.54' y='222.78' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>的加權平均)</text>
-<text x='814.23' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>1958-01-01T00:00:00</text>
-<text x='961.69' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(TAI)</text>
-<text x='814.23' y='202.48' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(當時和UT2一致)</text>
-<text x='1031.81' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>+37秒</text>
-<text x='1074.72' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(2017年起)</text>
-<text x='1190.15' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='16.50' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>GPS Time</text>
-<text x='16.50' y='276.88' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>(Global Positioning System Time)</text>
-<text x='261.21' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='279.00' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(86,400 SI秒)</text>
-<text x='415.24' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>否</text>
-<text x='531.52' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='693.54' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='814.23' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>1980-01-06T00:00:00</text>
-<text x='964.27' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(UTC)</text>
-<text x='1031.81' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>+18秒</text>
-<text x='1031.81' y='276.88' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(= TAI − 19秒，固定)</text>
-<text x='1190.15' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='16.50' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>UTC</text>
-<text x='16.50' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>(Coordinated Universal Time)</text>
-<text x='16.50' y='355.77' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#b5b5b5' xml:space='preserve'>統一／現代</text>
-<text x='261.21' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>否</text>
-<text x='261.21' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>86,400、86,401或</text>
-<text x='261.21' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>86,399 SI秒，依</text>
-<text x='261.21' y='371.56' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>leap second</text>
-<text x='415.24' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>大致</text>
-<text x='415.24' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(靠leap</text>
-<text x='415.24' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>second，和UT1</text>
-<text x='415.24' y='371.56' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>差距&lt;0.9秒)</text>
-<text x='531.52' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='531.52' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(1972年起)</text>
-<text x='693.54' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='693.54' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(TAI + leap</text>
-<text x='693.54' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>seconds)</text>
-<text x='814.23' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>1972-01-01T00:00:00</text>
-<text x='960.24' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(UTC)</text>
-<text x='814.23' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(1961年開始用，1972年起是現在</text>
-<text x='814.23' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>的形式)</text>
-<text x='1031.81' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>+0</text>
-<text x='1190.15' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='1190.15' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(leap second記成</text>
-<text x='1190.15' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>23:59:60)</text>
-<text x='16.50' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#1f1f1f' xml:space='preserve'>Unix/POSIX Epoch Timestamp</text>
-<text x='16.50' y='430.16' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#b5b5b5' xml:space='preserve'>kernel的系統時間</text>
-<text x='261.21' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>是</text>
-<text x='279.00' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(86,400秒，leap</text>
-<text x='261.21' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>second那天實際有</text>
-<text x='261.21' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>86,401 SI秒)</text>
-<text x='415.24' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>大致</text>
-<text x='415.24' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(跟著UTC)</text>
-<text x='531.52' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>否</text>
-<text x='531.52' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(有些NTP server會</text>
-<text x='531.52' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>smear leap second，其</text>
-<text x='531.52' y='466.25' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>他的由電腦自己處理)</text>
-<text x='693.54' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>間接</text>
-<text x='693.54' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(電腦用石英晶</text>
-<text x='693.54' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>體，透過NTP同步</text>
-<text x='693.54' y='466.25' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>到UTC)</text>
-<text x='814.23' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>1970-01-01T00:00:00</text>
-<text x='960.41' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(UTC)</text>
-<text x='1031.81' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>跟著UTC，但不算leap</text>
-<text x='1031.81' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f1f1f' xml:space='preserve'>seconds</text>
-<text x='1031.81' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(POSIX本身不smear)</text>
-<text x='1190.15' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#e0532b' xml:space='preserve'>否</text>
-<text x='1190.15' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>(leap second重複；</text>
-<text x='1190.15' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>NTP或手動校時會往</text>
-<text x='1190.15' y='466.25' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#8c8c8c' xml:space='preserve'>前或往後撥)</text>
-<text x='8.00' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#5b4fe9' xml:space='preserve'>SI秒</text>
-<text x='32.85' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#555555' xml:space='preserve'>：像一把鋼尺，刻度永遠一樣長；</text>
-<text x='220.35' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#5b4fe9' xml:space='preserve'>UT1秒</text>
-<text x='256.90' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#555555' xml:space='preserve'>：像一條橡皮筋尺，兩端固定在「地球轉一圈」的起點和終點，中間永遠畫86,400格。</text>
-<text x='8.00' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#5b4fe9' xml:space='preserve'>電腦上的時間</text>
-<text x='83.00' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#555555' xml:space='preserve'>：kernel內部存的是Unix timestamp；</text>
-<text x='297.62' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#5b4fe9' xml:space='preserve'>顯示給人看時</text>
-<text x='372.62' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#555555' xml:space='preserve'>，換算成UTC再加上時區。</text>
+<defs><clipPath id='ts-tbl'><rect x='8.75' y='8.75' width='1318.50' height='469.55' rx='8'/></clipPath></defs>
+<g clip-path='url(#ts-tbl)'>
+<rect x='8.75' y='8.75' width='244.71' height='57.00' fill='#3b3456'/>
+<rect x='253.46' y='8.75' width='154.03' height='57.00' fill='#3b3456'/>
+<rect x='407.49' y='8.75' width='116.28' height='57.00' fill='#3b3456'/>
+<rect x='523.77' y='8.75' width='162.02' height='57.00' fill='#3b3456'/>
+<rect x='685.79' y='8.75' width='120.70' height='57.00' fill='#3b3456'/>
+<rect x='806.48' y='8.75' width='217.58' height='57.00' fill='#3b3456'/>
+<rect x='1024.06' y='8.75' width='158.34' height='57.00' fill='#3b3456'/>
+<rect x='1182.40' y='8.75' width='144.85' height='57.00' fill='#3b3456'/>
+<rect x='8.75' y='65.75' width='244.71' height='94.69' fill='#d1fae5'/>
+<rect x='253.46' y='65.75' width='154.03' height='94.69' fill='#ecfdf5'/>
+<rect x='407.49' y='65.75' width='116.28' height='94.69' fill='#ecfdf5'/>
+<rect x='523.77' y='65.75' width='162.02' height='94.69' fill='#ecfdf5'/>
+<rect x='685.79' y='65.75' width='120.70' height='94.69' fill='#ecfdf5'/>
+<rect x='806.48' y='65.75' width='217.58' height='94.69' fill='#ecfdf5'/>
+<rect x='1024.06' y='65.75' width='158.34' height='94.69' fill='#ecfdf5'/>
+<rect x='1182.40' y='65.75' width='144.85' height='94.69' fill='#ecfdf5'/>
+<rect x='8.75' y='160.44' width='244.71' height='74.39' fill='#ffedd5'/>
+<rect x='253.46' y='160.44' width='154.03' height='74.39' fill='#fff7ed'/>
+<rect x='407.49' y='160.44' width='116.28' height='74.39' fill='#fff7ed'/>
+<rect x='523.77' y='160.44' width='162.02' height='74.39' fill='#fff7ed'/>
+<rect x='685.79' y='160.44' width='120.70' height='74.39' fill='#fff7ed'/>
+<rect x='806.48' y='160.44' width='217.58' height='74.39' fill='#fff7ed'/>
+<rect x='1024.06' y='160.44' width='158.34' height='74.39' fill='#fff7ed'/>
+<rect x='1182.40' y='160.44' width='144.85' height='74.39' fill='#fff7ed'/>
+<rect x='8.75' y='234.83' width='244.71' height='54.09' fill='#ffedd5'/>
+<rect x='253.46' y='234.83' width='154.03' height='54.09' fill='#fff7ed'/>
+<rect x='407.49' y='234.83' width='116.28' height='54.09' fill='#fff7ed'/>
+<rect x='523.77' y='234.83' width='162.02' height='54.09' fill='#fff7ed'/>
+<rect x='685.79' y='234.83' width='120.70' height='54.09' fill='#fff7ed'/>
+<rect x='806.48' y='234.83' width='217.58' height='54.09' fill='#fff7ed'/>
+<rect x='1024.06' y='234.83' width='158.34' height='54.09' fill='#fff7ed'/>
+<rect x='1182.40' y='234.83' width='144.85' height='54.09' fill='#fff7ed'/>
+<rect x='8.75' y='288.92' width='244.71' height='94.69' fill='#f3e8ff'/>
+<rect x='253.46' y='288.92' width='154.03' height='94.69' fill='#faf5ff'/>
+<rect x='407.49' y='288.92' width='116.28' height='94.69' fill='#faf5ff'/>
+<rect x='523.77' y='288.92' width='162.02' height='94.69' fill='#faf5ff'/>
+<rect x='685.79' y='288.92' width='120.70' height='94.69' fill='#faf5ff'/>
+<rect x='806.48' y='288.92' width='217.58' height='94.69' fill='#faf5ff'/>
+<rect x='1024.06' y='288.92' width='158.34' height='94.69' fill='#faf5ff'/>
+<rect x='1182.40' y='288.92' width='144.85' height='94.69' fill='#faf5ff'/>
+<rect x='8.75' y='383.61' width='244.71' height='94.69' fill='#f3e8ff'/>
+<rect x='253.46' y='383.61' width='154.03' height='94.69' fill='#faf5ff'/>
+<rect x='407.49' y='383.61' width='116.28' height='94.69' fill='#faf5ff'/>
+<rect x='523.77' y='383.61' width='162.02' height='94.69' fill='#faf5ff'/>
+<rect x='685.79' y='383.61' width='120.70' height='94.69' fill='#faf5ff'/>
+<rect x='806.48' y='383.61' width='217.58' height='94.69' fill='#faf5ff'/>
+<rect x='1024.06' y='383.61' width='158.34' height='94.69' fill='#faf5ff'/>
+<rect x='1182.40' y='383.61' width='144.85' height='94.69' fill='#faf5ff'/>
+<rect x='8.75' y='8.75' width='244.71' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='253.46' y='8.75' width='154.03' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='407.49' y='8.75' width='116.28' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='523.77' y='8.75' width='162.02' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='685.79' y='8.75' width='120.70' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='806.48' y='8.75' width='217.58' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1024.06' y='8.75' width='158.34' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1182.40' y='8.75' width='144.85' height='57.00' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='8.75' y='65.75' width='244.71' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='253.46' y='65.75' width='154.03' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='407.49' y='65.75' width='116.28' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='523.77' y='65.75' width='162.02' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='685.79' y='65.75' width='120.70' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='806.48' y='65.75' width='217.58' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1024.06' y='65.75' width='158.34' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1182.40' y='65.75' width='144.85' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='8.75' y='160.44' width='244.71' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='253.46' y='160.44' width='154.03' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='407.49' y='160.44' width='116.28' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='523.77' y='160.44' width='162.02' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='685.79' y='160.44' width='120.70' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='806.48' y='160.44' width='217.58' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1024.06' y='160.44' width='158.34' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1182.40' y='160.44' width='144.85' height='74.39' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='8.75' y='234.83' width='244.71' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='253.46' y='234.83' width='154.03' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='407.49' y='234.83' width='116.28' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='523.77' y='234.83' width='162.02' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='685.79' y='234.83' width='120.70' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='806.48' y='234.83' width='217.58' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1024.06' y='234.83' width='158.34' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1182.40' y='234.83' width='144.85' height='54.09' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='8.75' y='288.92' width='244.71' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='253.46' y='288.92' width='154.03' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='407.49' y='288.92' width='116.28' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='523.77' y='288.92' width='162.02' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='685.79' y='288.92' width='120.70' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='806.48' y='288.92' width='217.58' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1024.06' y='288.92' width='158.34' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1182.40' y='288.92' width='144.85' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='8.75' y='383.61' width='244.71' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='253.46' y='383.61' width='154.03' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='407.49' y='383.61' width='116.28' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='523.77' y='383.61' width='162.02' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='685.79' y='383.61' width='120.70' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='806.48' y='383.61' width='217.58' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1024.06' y='383.61' width='158.34' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+<rect x='1182.40' y='383.61' width='144.85' height='94.69' fill='none' stroke='#ffffff' stroke-width='2'/>
+</g>
+<text x='16.50' y='30.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#ffffff' xml:space='preserve'>Time Systems</text>
+<text x='261.21' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>每天固定秒數？</text>
+<text x='415.24' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>和地球🌍</text>
+<text x='415.24' y='53.75' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>自轉一致？</text>
+<text x='531.52' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>每秒長度</text>
+<text x='531.52' y='53.75' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>恆定？</text>
+<text x='693.54' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>是否使用原子鐘</text>
+<text x='814.23' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>Epoch Starting Time</text>
+<text x='1031.81' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>和UTC之間相差時間</text>
+<text x='1190.15' y='32.00' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>Counter</text>
+<text x='1190.15' y='53.75' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ffffff' xml:space='preserve'>單調遞增</text>
+<text x='16.50' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#065f46' xml:space='preserve'>UT1</text>
+<text x='46.56' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#065f46' xml:space='preserve'>(Universal Time 1)</text>
+<text x='16.50' y='112.30' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#059669' xml:space='preserve'>宏觀／天文</text>
+<text x='261.21' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='279.00' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(86,400 UT1秒)</text>
+<text x='415.24' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='531.52' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>否</text>
+<text x='531.52' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(地球自轉速度不</text>
+<text x='531.52' y='128.09' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>constant)</text>
+<text x='693.54' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>否</text>
+<text x='693.54' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(用VLBI觀測</text>
+<text x='693.54' y='128.09' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>quasar，量地球</text>
+<text x='693.54' y='148.39' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>自轉)</text>
+<text x='814.23' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>沒有epoch</text>
+<text x='814.23' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(用地球自轉角度表示)</text>
+<text x='1031.81' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>DUT1 = UT1 − UTC</text>
+<text x='1031.81' y='107.80' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#4b5563' xml:space='preserve'>保持在±0.9秒以內</text>
+<text x='1190.15' y='87.50' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='16.50' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#9a3412' xml:space='preserve'>TAI</text>
+<text x='42.41' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#9a3412' xml:space='preserve'>(International Atomic Time)</text>
+<text x='16.50' y='206.98' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#ea580c' xml:space='preserve'>微觀／原子</text>
+<text x='261.21' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='279.00' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(86,400 SI秒)</text>
+<text x='415.24' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>否</text>
+<text x='531.52' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='693.54' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='693.54' y='202.48' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(約450座原子鐘</text>
+<text x='693.54' y='222.78' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>的加權平均)</text>
+<text x='814.23' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>1958-01-01T00:00:00</text>
+<text x='961.69' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(TAI)</text>
+<text x='814.23' y='202.48' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(當時和UT對齊)</text>
+<text x='1031.81' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>+37秒</text>
+<text x='1074.72' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(2017年起)</text>
+<text x='1190.15' y='182.19' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='16.50' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#9a3412' xml:space='preserve'>GPS Time</text>
+<text x='16.50' y='276.88' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#9a3412' xml:space='preserve'>(Global Positioning System Time)</text>
+<text x='261.21' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='279.00' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(86,400 SI秒)</text>
+<text x='415.24' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>否</text>
+<text x='531.52' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='693.54' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='814.23' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>1980-01-06T00:00:00</text>
+<text x='964.27' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(UTC)</text>
+<text x='1031.81' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>+18秒</text>
+<text x='1031.81' y='276.88' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(= TAI − 19秒，固定)</text>
+<text x='1190.15' y='256.58' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='16.50' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#6b21a8' xml:space='preserve'>UTC</text>
+<text x='16.50' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#6b21a8' xml:space='preserve'>(Coordinated Universal Time)</text>
+<text x='16.50' y='355.77' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#a855f7' xml:space='preserve'>統一／現代</text>
+<text x='261.21' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>否</text>
+<text x='261.21' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>86,400、86,401或</text>
+<text x='261.21' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>86,399 SI秒，依</text>
+<text x='261.21' y='371.56' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>leap second</text>
+<text x='415.24' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>大致</text>
+<text x='415.24' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(靠leap</text>
+<text x='415.24' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>second，和UT1</text>
+<text x='415.24' y='371.56' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>差距&lt;0.9秒)</text>
+<text x='531.52' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='531.52' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(1972年起)</text>
+<text x='693.54' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='693.54' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(TAI + leap</text>
+<text x='693.54' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>seconds)</text>
+<text x='814.23' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>1972-01-01T00:00:00</text>
+<text x='960.24' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(UTC)</text>
+<text x='814.23' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(1961年開始用，1972年起是現在</text>
+<text x='814.23' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>的形式)</text>
+<text x='1031.81' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>+0</text>
+<text x='1190.15' y='310.67' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='1190.15' y='330.97' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(leap second記成</text>
+<text x='1190.15' y='351.27' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>23:59:60)</text>
+<text x='16.50' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#6b21a8' xml:space='preserve'>Unix/POSIX Epoch Timestamp</text>
+<text x='16.50' y='430.16' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='15px' font-weight='700' fill='#a855f7' xml:space='preserve'>kernel的系統時間</text>
+<text x='261.21' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>是</text>
+<text x='279.00' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(86,400秒，leap</text>
+<text x='261.21' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>second那天實際有</text>
+<text x='261.21' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>86,401 SI秒)</text>
+<text x='415.24' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>大致</text>
+<text x='415.24' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(跟著UTC)</text>
+<text x='531.52' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>否</text>
+<text x='531.52' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(有些NTP server會</text>
+<text x='531.52' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>smear leap second，其</text>
+<text x='531.52' y='466.25' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>他的由電腦自己處理)</text>
+<text x='693.54' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>間接</text>
+<text x='693.54' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(電腦用石英晶</text>
+<text x='693.54' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>體，透過NTP同步</text>
+<text x='693.54' y='466.25' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>到UTC)</text>
+<text x='814.23' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>1970-01-01T00:00:00</text>
+<text x='960.41' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#6b7280' xml:space='preserve'>(UTC)</text>
+<text x='1031.81' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>跟著UTC，但不算leap</text>
+<text x='1031.81' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='400' fill='#1f2937' xml:space='preserve'>seconds</text>
+<text x='1031.81' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(POSIX本身不smear)</text>
+<text x='1190.15' y='405.36' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='14px' font-weight='700' fill='#dc2626' xml:space='preserve'>否</text>
+<text x='1190.15' y='425.66' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>(leap second重複；</text>
+<text x='1190.15' y='445.95' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>NTP或手動校時會往</text>
+<text x='1190.15' y='466.25' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='13px' font-weight='400' fill='#6b7280' xml:space='preserve'>前或往後撥)</text>
+<text x='8.00' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#c2410c' xml:space='preserve'>SI秒</text>
+<text x='32.85' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#4b5563' xml:space='preserve'>：像一把鋼尺，刻度永遠一樣長；</text>
+<text x='220.35' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#047857' xml:space='preserve'>UT1秒</text>
+<text x='256.90' y='498.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#4b5563' xml:space='preserve'>：像一條橡皮筋尺，兩端固定在「地球轉一圈」的起點和終點，中間永遠畫86,400格。</text>
+<text x='8.00' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#9333ea' xml:space='preserve'>電腦上的時間</text>
+<text x='83.00' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#4b5563' xml:space='preserve'>：kernel內部存的是Unix timestamp；</text>
+<text x='297.62' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='700' fill='#9333ea' xml:space='preserve'>顯示給人看時</text>
+<text x='372.62' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#4b5563' xml:space='preserve'>，換算成UTC再加上時區。</text>
 <text x='533.23' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#b5b5b5' xml:space='preserve'>|</text>
-<text x='546.44' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#555555' xml:space='preserve'>2022年CGPM決議：最晚2035年起停止插入leap second，UTC和UT1的差距之後可以超過0.9秒。</text>
+<text x='546.44' y='516.55' font-family="-apple-system, 'system-ui', 'PingFang TC', sans-serif" font-size='12.5px' font-weight='400' fill='#4b5563' xml:space='preserve'>2022年CGPM決議：最晚2035年起停止插入leap second，UTC和UT1的差距之後可以超過0.9秒。</text>
 </svg>

@@ -53,6 +53,7 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ## 工作規則
 
 - **改完就驗證**：每次修改後都要建置；改了樣式或JS，就用無頭Chrome截圖確認效果，不要只憑推測。
+- **圖下面的說明用circled numbers**：圖裡有①②③時，圖下面的文字寫成`- **<span class="doc-c doc-c-orange">① X</span>**：`，編號和顏色都和圖一致；***不要用`1.` `2.`的ordered list***（見[網站排版風格](style-guide.md)的「文字和圖的編號對應」）。
 - **畫圖一定要緊湊（使用者說過無數次）**：***第一版就要緊湊***，不要等使用者說「去掉space」「box緊緊包住內容」。給使用者看任何圖之前，先做完這三步：
   1. **量文字寬度**：用無頭Chrome的canvas `measureText`量出每一段文字的寬度，不要用估的。
   2. **用量到的寬度算尺寸**：box寬 = 左右padding各約6 + icon + 最寬的那行文字；box高只夠放文字；箭頭長度只夠放它的label（約label寬 + 8）；row之間的間距只夠放label。
@@ -65,6 +66,7 @@ C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 - **新文章的清單**：
   - front matter加不重複的`icon`；
   - 開頭加只列h2的`**目錄**`；
+  - ***每個h3開頭都加emoji和編號***，編號在每個h2底下重新從1開始，例如`### 🌐 1. Source of Truth`；h4不加emoji（見[網站排版風格](style-guide.md)的Emoji）；
   - 加到`zensical.toml`的`nav`；
   - 加到首頁`index.md`的清單；
   - 更新「網站排版風格」裡的圖示表；

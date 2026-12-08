@@ -1,0 +1,60 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 449 167' width='449' height='167'>
+<rect x='17' y='160.0' width='16' height='5' rx='1.5' fill='#475569'/><rect x='273.5' y='160.0' width='16' height='5' rx='1.5' fill='#475569'/>
+<rect x='3' y='3' width='300.5' height='158.0' rx='10' fill='#ffffff' stroke='#475569' stroke-width='2'/>
+<rect x='11' y='9.0' width='12' height='8' rx='1.2' fill='none' stroke='#475569' stroke-width='1.2'/><path d='M17,17.0 v2.4 M14,19.4 h6' stroke='#475569' stroke-width='1.2' stroke-linecap='round'/>
+<text x='27.0' y='17.3' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#334155' text-anchor='start'>Computer</text>
+<circle cx='289.5' cy='14.0' r='3.6' fill='none' stroke='#94a3b8' stroke-width='1.1'/><path d='M289.5,9.4 v3.4' stroke='#94a3b8' stroke-width='1.1' stroke-linecap='round'/>
+<rect x='9' y='23.0' width='288.5' height='55.0' rx='6' fill='#e2e8f0'/>
+<text x='292.5' y='75.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='800' fill='#1f2937' text-anchor='end'>OS</text>
+<rect x='9' y='110.0' width='288.5' height='45.0' rx='6' fill='#d1fae5'/>
+<text x='292.5' y='120.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='800' fill='#1f2937' text-anchor='end'>HARDWARE</text>
+<rect x='17.0' y='30.0' width='126.0' height='34' rx='6' fill='#334155'/>
+<circle cx='40.4921875' cy='43.0' r='5.5' fill='none' stroke='#fff' stroke-width='1.2'/><path d='M40.4921875,43.0 v-3.3 M40.4921875,43.0 l2.5,1.4' stroke='#fff' stroke-width='1.2' stroke-linecap='round'/>
+<text x='50.5' y='46.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff' text-anchor='start'>System clock</text>
+<text x='50.5' y='57.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#cbd5e1' text-anchor='start'>timestamp in kernel</text>
+<rect x='208.1' y='30.0' width='81.4' height='34' rx='6' fill='#0284c7'/>
+<rect x='216.59375' y='42.5' width='11' height='9' rx='1.5' fill='none' stroke='#fff' stroke-width='1.2'/><path d='M218.79375,45.4 l2,1.6 l-2,1.6 M222.09375,49.4 h2.6' stroke='#fff' stroke-width='1' fill='none' stroke-linecap='round'/>
+<text x='232.1' y='50.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff' text-anchor='start'>NTP client</text>
+<rect x='357.3' y='30.0' width='89.8' height='34' rx='17.0' fill='#0284c7'/>
+<path d='M365.796875,46.0 a2.8,2.8 0 0 1 .8,-5.4 a3.8,3.8 0 0 1 7.2,.4 a2.6,2.6 0 0 1 2.6,5 Z' fill='#fff'/>
+<text x='381.3' y='46.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff' text-anchor='start'>NTP server</text>
+<text x='381.3' y='57.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#cbd5e1' text-anchor='start'>time.apple.com</text>
+<rect x='17.0' y='117.0' width='91.1' height='34' rx='6' fill='#5b4fe9'/>
+<rect x='25.5' y='126.5' width='10' height='7' rx='1.4' fill='none' stroke='#fff' stroke-width='1.2'/><rect x='35.5' y='128.5' width='1.6' height='3' rx='.5' fill='#fff'/><rect x='27.0' y='128.0' width='4.5' height='4' rx='.5' fill='#fff'/>
+<text x='41.0' y='133.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff' text-anchor='start'>RTC</text>
+<text x='41.0' y='144.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#cbd5e1' text-anchor='start'>battery-backed</text>
+<rect x='109.0' y='117.0' width='83.7' height='34' rx='6' fill='#ea580c'/>
+<path d='M123.046875,124.0 L126.046875,126.8 V134.6 L123.046875,136.0 L120.046875,134.6 V126.8 Z' fill='#fff'/>
+<text x='133.0' y='133.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff' text-anchor='start'>Oscillator</text>
+<text x='133.0' y='144.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#cbd5e1' text-anchor='start'>quartz crystal</text>
+<path d='M33.0,66.0 L30.0,71.5 L36.0,71.5Z' fill='#5b4fe9'/>
+<line x1='33.0' y1='115.0' x2='33.0' y2='71.5' stroke='#5b4fe9' stroke-width='1.4'/>
+<path d='M33.0,115.0 L36.0,109.5 L30.0,109.5Z' fill='#5b4fe9'/>
+<text x='40.0' y='80.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='9' font-weight='700' fill='#5b4fe9' text-anchor='start'>① Store</text>
+<text x='40.0' y='90.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>↑ read at boot</text>
+<text x='40.0' y='99.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>↓ write back every</text>
+<text x='40.0' y='108.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>11 min &amp; shutdown</text>
+<path d='M123.0,66.0 L120.0,71.5 L126.0,71.5Z' fill='#ea580c'/>
+<line x1='123.0' y1='115.0' x2='123.0' y2='71.5' stroke='#ea580c' stroke-width='1.4'/>
+<text x='131.0' y='89.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='9' font-weight='700' fill='#ea580c' text-anchor='start'>② Oscillator</text>
+<text x='131.0' y='99.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>tick → clock moves on</text>
+<text x='200.7' y='134.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='9' font-weight='700' fill='#db2777' text-anchor='start'>③ Drift</text>
+<text x='200.7' y='144.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>50–100 µs/sec (ppm)</text>
+<text x='200.7' y='153.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>→ skew θ</text>
+<path d='M145.0,47.0 L150.5,50.0 L150.5,44.0Z' fill='#0d9488'/>
+<line x1='206.1' y1='47.0' x2='150.5' y2='47.0' stroke='#0d9488' stroke-width='1.4'/>
+<text x='175.6' y='42.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='9' font-weight='700' fill='#0d9488' text-anchor='middle'>⑤ Adjust</text>
+<text x='169.2' y='58.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='end'>small</text>
+<text x='171.7' y='58.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>θ: slew</text>
+<text x='169.2' y='67.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='end'>large</text>
+<text x='171.7' y='67.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>θ: step</text>
+<text x='169.2' y='76.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='end'>huge</text>
+<text x='171.7' y='76.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='start'>θ: panic</text>
+<path d='M355.3,43.0 L349.8,40.0 L349.8,46.0Z' fill='#0284c7'/>
+<line x1='291.5' y1='43.0' x2='349.8' y2='43.0' stroke='#0284c7' stroke-width='1.4'/>
+<path d='M291.5,51.0 L297.0,54.0 L297.0,48.0Z' fill='#0284c7'/>
+<line x1='355.3' y1='51.0' x2='297.0' y2='51.0' stroke='#0284c7' stroke-width='1.4'/>
+<text x='330.4' y='37.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='9' font-weight='700' fill='#0284c7' text-anchor='middle'>④ Fetch</text>
+<text x='330.4' y='62.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='middle'>periodically</text>
+<text x='330.4' y='71.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='8' font-weight='500' fill='#6b7280' text-anchor='middle'>get offset θ</text>
+</svg>

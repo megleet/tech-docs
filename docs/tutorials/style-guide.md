@@ -37,7 +37,7 @@ icon: lucide/palette
 | `*小提醒*` | 要注意、但不是重點：例外、條件、容易忽略的細節 | 斜體加黃色虛線底線；裡面夾`**粗體**`時（`*…**重點**…*`）整句一樣斜體加底線，粗體部分保留褐色（`extra.js`加`doc-em-mixed`）；h2下面整行italic的副標題不受影響 |
 
 - ***每一層條列的小標題各用一種顏色***：第一層灰青綠（`--doc-label-color`）、第二層灰紫紅（`--doc-label2-color`）、第三層以下灰藍（`--doc-label3-color`）。新增層級的顏色時，三個都要不一樣，也不要和`***非常重要***`的灰褐撞色。
-- ***編號用圓圈數字***：小標題或段落要編號時，寫`**① GC pause**`、`**② I/O stall**`（數字後面空一格），不要寫`1）`、`2）`。使用者說「1）2）3）」時也一樣轉成①②③。bullet的小標題用圓圈數字開頭時，***不顯示bullet的點***（`extra.js`加`.doc-numbered`，CSS拿掉點），圓圈數字本身就是記號。程式碼裡的註解不改。
+- ***編號用圓圈數字***：小標題或段落要編號時，寫`**① GC pause**`、`**② I/O stall**`（數字後面空一格），不要寫`1）`、`2）`。使用者說「1）2）3）」時也一樣轉成①②③。子項目要編成`2.1`、`2.2`時，寫`<span class="doc-circ">2.1</span>`，網頁上會把2.1畫在圓圈裡，大小和①一樣（`extra.css`的`.doc-circ`）。要上色時，***不要把span包在另一個span裡***（Office Viewer存檔會把巢狀的span弄亂），圓圈和文字各用一個並排的span，例如`**<span class="doc-circ doc-c doc-c-green">2.1</span> <span class="doc-c doc-c-green">✓ 每個node的順序一樣</span>**`。bullet的小標題用圓圈數字開頭時，***不顯示bullet的點***（`extra.js`加`.doc-numbered`，CSS拿掉點），圓圈數字本身就是記號。程式碼裡的註解不改。
 - ***只有條列（`-`、`1.`）開頭的才上色***：一般段落開頭的`**不適合用CRD的場景**：`是黑色粗體。
 - 小標題前面可以有emoji，例如`- ✅ **包含了**：`，仍然算小標題。
 - 小標題本身是連結時（例如`- **[init container](…)**：`），連結***跟著小標題的顏色***，底線和一般連結一樣粗，不用藍色。樣式在`extra.css`的`strong.doc-label a`。***external link例外***：小標題是external link時（例如Ch-2 Reference的`Distributed Systems lecture series`），維持external link的紫色、斜體、↗，***不用綠色***，因為綠色是重點小標題的顏色。
@@ -100,6 +100,7 @@ icon: lucide/palette
 | 封包、數據包、資料包 | packet（例如ICMP packet、收送packet） |
 | 網卡 | network interface；指硬體時寫NIC（例如RDMA NIC） |
 | 網段、路由表、交換機、網關、廣播 | subnet、routing table、switch、gateway、broadcast |
+| 最終一致、最後才一致、最終一致性 | eventual consistency、eventually consistent |
 
 其他技術名詞比照辦理：有通用英文說法的，就用英文。
 
@@ -152,7 +153,7 @@ icon: lucide/palette
 
 ### 數學公式
 
-- 用LaTeX寫：行內用`$…$`，獨立一行用`$$`上下包住。網站用KaTeX畫（`zensical.toml`的`extra_javascript`載入KaTeX，`javascripts/katex.js`啟動），GitHub上也能顯示。
+- 用LaTeX寫：行內用`$…$`，獨立一行用`$$`上下包住。網站用KaTeX畫（`zensical.toml`的`extra_javascript`載入KaTeX，`javascripts/katex.js`啟動），GitHub上也能顯示。金額之類的一般`$`要寫成`\$`（例如`\$1000`），否則會被當成公式。
 - 獨立一行的公式***靠左、上下間距很小***（`extra.css`的`div.arithmatex`、`.katex-display`）。
 - 放在提示框裡時，`$$`前面要有一行只有`>`的空行，否則會被併進上一段文字，公式不會被畫出來。
 
@@ -185,6 +186,7 @@ icon: lucide/palette
 - ***表格不要在Markdown裡縮排到bullet底下***：Office Viewer存檔時會刪掉表格前面的空行，表格就接到bullet那一行後面，變成一串`|`。表格屬於某個bullet時，照下面寫，`extra.js`會在網頁上把它搬進那個bullet裡，看起來就是縮排在bullet底下：
   - **表格**：bullet寫完（例如「見下表。」），空一行，表格放在***最外層***，任一格加一個空的`<span class="in-bullet"></span>`，例如`| target<span class="in-bullet"></span> | 做什麼 |`。
   - **圖片**：一樣放在最外層，在後面的屬性加`.in-bullet`，例如`![…](images/x.svg){ width="100%" .in-bullet }`。bullet有子清單、圖片要和子bullet的文字對齊時，再加`.in-sub`，例如`{ width="60%" .in-bullet .in-sub }`（Ch-2 NTP的Stratum & Delay）。
+  - **提示框**：一樣放在最外層，在提示框文字裡任一處加一個空的`<span class="in-bullet"></span>`，例如Ch-2 Broadcast「② 問題2」表格後面的NOTE。同一個bullet先有表格、再有提示框時，照Markdown的順序搬進去。
   - **圖片放在bullet的文字和它的子清單中間**：圖片寫在bullet文字的***下一行***，縮排和文字對齊，中間不空行，也不要寫成`- ![…]`（會多一個點）。CSS（`li > img`）會讓它自己一行。
   - **只會搬進前面那個list的最後一個bullet**。表格屬於中間的bullet時，就在那個bullet後面結束list，放表格，再接著寫剩下的bullet，`extra.js`會把前後兩個list接回一個。例如Ch-11「table、chain、rule、target」的target表格。
 - ***提示框裡的表格不要用`<br>`***：Office Viewer存檔時會把`<br>`刪掉，同一格的兩段內容就黏在一起。一格只放一項，放不下就拆成兩列。
@@ -192,6 +194,7 @@ icon: lucide/palette
 - **整列highlight**：在那一列任一格加一個空的`<span class="row-hl"></span>`，例如`| **local和cloud一致**<span class="row-hl"></span> |`，整列會用淡橘色底色（`--doc-row-hl-bg`）。Ch-0的Docker和Cloud Foundry比較表就用了這個寫法，標出決勝的那一列。
 - **分組表格**：第一欄是組名，每組只在第一列寫一個彩色標籤，並加上`doc-group`，例如`<span class="doc-tag doc-tag-cloud doc-group">Volume</span>`，同一組的其他列第一欄留空。`extra.js`會把整組的第一欄填上標籤的淡底色，並拿掉組內的格線，看起來像一個合併的儲存格。不要用HTML的`rowspan`。第二欄的名字（例如plugin名字）自動變成粗體、本組的顏色；標籤下面的短說明寫成`<br><span class="doc-group-note">…</span>`，和標籤一樣大小、淺灰色。表格外面（例如NOTE裡）再提到同一個名字時，寫成`<span class="doc-name doc-name-managed">NodeResourcesFit</span>`，顏色和表格裡那一組一樣。
 - **彩色標籤**：表格裡重複出現的分類值（平台、類型、誰管理），寫成`<span class="doc-tag doc-tag-linux">Linux</span>`這種小標籤，***相同的值用相同的顏色***，不要用行內`code`。目前有的顏色：`linux`、`macos`、`windows`、`cloud`、`self`（self-managed）、`managed`、`official`、`local`、`light`（輕量）；新增的值要在`extra.css`加一組淺色、深色模式的顏色。Ch-3的「各種工具的比較」就用了這個寫法。
+- **短的欄位貼齊內容**：某一欄的內容很短（例如數字、✅ / ❌），欄寬卻很大時，在那一欄的表頭加一個空的`<span class="col-fit"></span>`，例如`| 保證？<span class="col-fit"></span> |`。`extra.js`會把整欄標成`doc-col-fit`，欄寬只夠放內容、不換行，多出來的寬度讓給長的欄位。例如Ch-2的「Reliable delivery的三種做法」。
 - **不想斷行的行內`code`**：窄欄裡的範例（例如`nodeName: node-a`）會被拆成兩行，在後面加`{ .nowrap }`：`` `nodeName: node-a`{ .nowrap } ``。樣式在`extra.css`的`code.nowrap`。
 - 表格裡的程式碼如果含有`|`，不能寫`\|`（反斜線會原樣顯示），要改寫成HTML：`<code>MS_REC &#124; MS_PRIVATE</code>`。
 
@@ -201,6 +204,7 @@ icon: lucide/palette
 - **VS Code貼圖**：`.vscode/settings.json`把Office擴充（`vscode-office`）的貼圖位置設成`images/{文章名}-{時間}.{副檔名}`，貼上後要把圖搬進對應的`chNN/`，並改文章裡的路徑。
 - **命名**：貼上後如果檔名是數字，改成看得出內容的名字，例如`container-layers.png`。
 - **沒用到的圖要刪掉**：換圖或刪段落後，檢查`images/`裡有沒有文章不再引用的檔案。
+- **可以展開的大圖**：很寬、縮小後字太小的圖（例如mindmap），在屬性加`.expandable`：`![…](images/ch02/mindmap.svg){ width="100%" .expandable }`。網頁上會包一個有邊框的區塊，右上角有展開按鈕，點了用全螢幕顯示；按Esc、點背景或✕關掉（`extra.js`的`openExpanded`、`extra.css`的`.doc-expand`）。整張圖也可以點；圖片的title會變成外框下方的圖說，例如`![…](images/ch02/mindmap.svg "本章mindmap"){ .expandable }`顯示「🗺️ 本章mindmap · 點圖放大」。再加`.toc-side`，圖會放在開頭目錄的右邊（目錄在左、圖在右，窄螢幕改回上下）；「目錄」兩個字留在上面，外框從第一個連結對齊到最後一個連結，圖填滿外框、只顯示中間的部分，左右兩側淡出，點了才看全圖（`object-fit: cover`）。GitHub上就是一般的圖。
 - **大小**：需要調整時用`<img src="…" alt="…" width="…">`；圖片本身的白邊先裁掉，避免和上下文之間空太多。
 - **元件用實心底、淺色字**：圖裡的box、圓圈等元件，用實心的顏色填滿，上面的字用白色或很淺的同色系（例如藍底配`#dbe7f7`、橘底配`#fff4e0`）；不要用淺色底加深色字。外框（把幾個元件框在一起的虛線框）維持淺色背景。配色要有變化，多用粉紅（`#d6457f`）、莓紅（`#b8336a`）、紫色（`#6d4fc2`）、金黃（`#c99a00`）、亮黃（`#ffd23f`，小色塊用），不要每張圖都用橘色；固定的慣例：etcd綠色（`#2f9e6e`）、API Server深藍（`#1a3f78`）。範本是Ch-7的`images/ch07/event-handlers.svg`：紫色（`#6d4fc2`）、粉紅（`#d6457f`）、綠色（`#1f9d76`）、亮黃（`#ffd23f`，亮黃底配深褐色字`#4a3600`），畫新圖時照這個風格。
 - **形狀要符合它是什麼**：不要每樣東西都畫成box。DB、etcd、disk用圓柱；queue用一排格子；informer、controller這種loop用帶環狀箭頭的圓；一連串的步驟用箭形（chevron）；過濾用漏斗；放行／拒絕這種判斷用菱形或閘門；optional或async的部分用虛線。***實際存在的東西要畫成像實物的圖示***：desktop畫螢幕、主機和鍵盤，laptop畫掀開的螢幕和鍵盤，phone畫機身、螢幕和home鍵，router畫帶交叉箭頭的圓柱，switch畫正面有一排port的立體盒子（有Wi-Fi AP的話加天線和訊號弧線），firewall用磚牆花紋，Internet用雲；網卡、switch、router的硬體畫成露出RJ45 / SFP接口的立體設備。範本是Ch-11的`images/ch11/home-network.svg`和`images/ch11/network-devices.svg`。box只留給一般的元件或程序。
@@ -209,6 +213,8 @@ icon: lucide/palette
 - **顏色不能撞圖例**：圖例用過的顏色（例如綠色 =「送給本機」），其他無關的東西不能再用。
 - **箭頭要看得見**：箭頭的線要明顯比箭頭頭長，大約20px以上；太短的話只剩一個三角形，看不出是箭頭。
 - **不能誤導**：不要畫出暗示錯誤事實的東西，例如同一張網卡畫兩次、「寫規則」只連到其中一個hook；規則例子的條件要寫完整。圖畫不出來的，用NOTE補充。
+- **文字和圖的編號對應**：圖裡有①②③這種編號時，圖下面的文字也用同樣的編號，寫成bullet `- **① X**：`，***不要用`1.` `2.`的ordered list***，並且***label顏色和圖裡的編號顏色一致***：`**<span class="doc-c doc-c-orange">① Quartz crystal</span>**：…`。可用的顏色class有`doc-c-orange` `doc-c-purple` `doc-c-green` `doc-c-gold` `doc-c-teal` `doc-c-pink` `doc-c-magenta`（`#c026d3`）`doc-c-rose`（`#db2777`）`doc-c-violet`（`#5b4fe9`）`doc-c-amber`（`#d97706`）`doc-c-slate`（`#64748b`）`doc-c-sky`（`#0284c7`）`doc-c-red`（`#dc2626`，用在✗不保證、不行），定義在`extra.css`，有dark mode的值。
+- **一排好幾格的圖**：每格的title用不同顏色，對應的文字label（bullet或表格第一欄）用同一個`doc-c-*`顏色，例如Ch-2 Broadcast的`broadcast-group.svg`和`broadcast-algorithms.svg`。每格的寬度照內容算，外框和裡面的框都貼齊內容；圖裡不要用看不懂的縮寫，例如寫`middleware`，不寫`MW`。
 - **新規則只用在新圖**：上面這些規則用在之後畫的圖，之前的圖先不動。
 - **箭頭和線同色**：每種顏色的線都要有自己同色的`<marker>`，不要讓彩色的線配灰色的箭頭。箭頭的終點要落在目標元件的外面，不要被元件蓋住。線有轉彎或是曲線時，***最後一段直線要比箭頭長***，線才會從三角形底邊的中間出來；太短的話箭頭會落在轉角上，看起來變形。壓縮圖的間距之後要再檢查一次。
 - **SVG的文字不能被線蓋住**：文字靠近或壓在線上時，***文字要畫在line圖層上面***（SVG裡寫在line之後），再加一圈白邊：`<g paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">…文字…</g>`。重疊沒關係，不用為了避開線而移動文字。
@@ -229,6 +235,7 @@ icon: lucide/palette
 
 - **適量**，讓頁面不平淡就好。
 - 常用位置：h3小標題的開頭（例如`### 🔍 1. 根本原因`）、條列小標題前、總結提示框的標題（💡 🧠）。
+- **h3一律加emoji**：全站每個h3開頭都有emoji；同一個h2底下的h3依順序編號`1.` `2.` `3.`（例如`### 🌐 1. Source of Truth：NTP (UTC)`），原本就有①、Step N、Q1的照原本的編號。h4不加emoji。
 - h2大標題**不加**emoji，因為開頭目錄的連結依賴h2的錨點。
 
 ## 每篇文章的固定結構
@@ -259,7 +266,8 @@ icon: lucide/container      # 必填，每篇用不同的圖示
     *容器靠namespace做隔離，為什麼說這種隔離「不徹底」？業界又是怎麼補強的？*
     ```
 - **錨點**：保留中文。規則是轉小寫、去掉標點、空白換成`-`，例如`## mount常用命令總結` → `#mount常用命令總結`。不確定時建置後到HTML裡查`<h2 id="…">`。
-- **右側目錄**：全站顯示三層（h2、h3、h4），h5以下不顯示。h5本身是灰色、斜體（用`skewX`斜整行，中文和英文一起斜），大小只比h4小一點，不轉成全大寫，樣式在`extra.css`。h3和h4都可以折疊：一開始全部收起，只看到h2，點`>`展開下一層、再點收起（不會隨捲動自動展開）。implementation在`extra.js`和`extra.css`。
+- **h4顏色**：h4字級`1.08em`（比內文大一點），用深墨藍色`#23395d`（dark mode `#a9c1e6`，和h2副標題同色），並且和h5一樣用`skewX`斜整行（中文和英文一起斜），和黑色的h3區分；token是`--doc-h4-color`，樣式在`extra.css`。
+- **右側目錄**：全站顯示三層（h2、h3、h4），h5以下不顯示。h5本身是灰色、斜體（用`skewX`斜整行，中文和英文一起斜），大小只比h4小一點，不轉成全大寫；h5和它下面的第一個區塊（例如程式碼）之間只留0.4em，上方留1.1em，樣式在`extra.css`。h3和h4都可以折疊：一開始全部收起，只看到h2，點`>`展開下一層、再點收起（不會隨捲動自動展開）。implementation在`extra.js`和`extra.css`。
 - **思考題**：每章最後一個h2是`## 思考題`（也列進開頭目錄），放在最後一個section的「一句話總結」後面。題目由使用者自己寫，用編號清單，Claude只建空的h2、不出題；全部文章完成後再統一整理格式和分類。每一題都寫成可折疊的（還沒有答案就先寫「答案稍後補上。」）：***不用編號清單***，寫成`??? question "8. 題目"`（編號寫在題目裡），下一行空一行，答案縮排4格；點題目才展開答案。不要放進`1.`清單：編輯器會把清單裡的縮排改成3格，折疊就壞了。答案裡的圖***用Markdown寫法***`![說明](images/…svg){ width="75%" }`，不要用`<img>`：編輯器會把折疊框裡縮排的HTML刪掉。單數題很淡的紫色、雙數題淺灰色，沒有❓icon，右邊的`>`是紫色；題目是灰色字（`#6b7280`），答案是一般的黑字，而且比題目***多縮排1.6rem***，間距在`extra.css`最後面。
 - **待辦不寫在文章裡**：「撰寫中」「這一節還沒寫」這類提醒，***不要放進文章***，記在各分類的`draft/todo.md`：K8S Deep Dive是`docs/k8s-deep-dive/draft/todo.md`，Distributed System是`docs/distributed-system/draft/todo.md`。還沒寫的章節只留空的h2。
 - **導覽列**：新文章要加到`zensical.toml`的`nav`裡對應的分類。

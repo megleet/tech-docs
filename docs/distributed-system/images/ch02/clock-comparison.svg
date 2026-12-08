@@ -1,0 +1,78 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 501 228' width='501' height='228'>
+<defs><clipPath id='r'><rect x='0.5' y='0.5' width='500.2' height='226.5' rx='6'/></clipPath></defs>
+<g clip-path='url(#r)'>
+<rect x='1' y='1' width='114.484375' height='26' fill='#334155'/>
+<rect x='115.484375' y='1' width='194.171875' height='26' fill='#0d9488'/>
+<circle cx='130.484375' cy='14.0' r='5.5' fill='none' stroke='#fff' stroke-width='1.3'/><path d='M130.484375,14.0 v-3.4 M130.484375,14.0 l2.6,1.3' stroke='#fff' stroke-width='1.2' stroke-linecap='round'/>
+<text x='140.484375' y='18.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='11' font-weight='700' fill='#fff'>Time-of-Day Clock</text>
+<rect x='309.65625' y='1' width='190.5625' height='26' fill='#7c3aed'/>
+<circle cx='324.65625' cy='14.8' r='5' fill='none' stroke='#fff' stroke-width='1.3'/><path d='M323.05625,8.4 h3.2 M324.65625,8.4 v1.4 M328.45625,10.4 l1.1,-1.1 M324.65625,14.8 l2.2,-2.4' stroke='#fff' stroke-width='1.2' stroke-linecap='round'/>
+<text x='334.65625' y='18.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='11' font-weight='700' fill='#fff'>Monotonic Clock</text>
+<rect x='1' y='27' width='499.21875' height='35.5' fill='#ffffff'/>
+<rect x='1' y='27' width='114.484375' height='35.5' fill='#334155'/>
+<path d='M10,33.5 h5.2 l4.8,4.8 l-5.2,5.2 l-4.8,-4.8 Z' fill='none' stroke='#ffffff' stroke-width='1.1' stroke-linejoin='round'/><circle cx='12.6' cy='36.1' r='1' fill='#ffffff'/>
+<text x='26' y='42.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff'>別名</text>
+<text x='124.484375' y='42.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>Real time clock</text>
+<text x='124.484375' y='56.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan fill='#6b7280'>(Unix/POSIX epoch timestamp)</tspan></text>
+<text x='318.65625' y='42.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>Counter, <tspan font-weight='700' fill='#5b21b6'>monotonically increasing</tspan></text>
+<line x1='1' y1='62.5' x2='115.484375' y2='62.5' stroke='#475569'/>
+<line x1='115.484375' y1='62.5' x2='500.21875' y2='62.5' stroke='#e5e7eb'/>
+<rect x='1' y='62.5' width='499.21875' height='35.5' fill='#f9fafb'/>
+<rect x='1' y='62.5' width='114.484375' height='35.5' fill='#334155'/>
+<path d='M11,80.0 V68.5' stroke='#ffffff' stroke-width='1.2' stroke-linecap='round'/><path d='M11,68.5 h8 l-2,2.5 l2,2.5 h-8 Z' fill='#ffffff'/>
+<text x='26' y='78.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff'>起點</text>
+<text x='124.484375' y='78.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>Time since a <tspan font-weight='700' fill='#115e59'>fixed date</tspan></text>
+<text x='124.484375' y='91.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#6b7280'><tspan fill='#6b7280'>(e.g. 1 January 1970 epoch)</tspan></text>
+<text x='318.65625' y='78.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>Time since <tspan font-weight='700' fill='#5b21b6'>arbitrary point</tspan></text>
+<text x='318.65625' y='91.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#6b7280'><tspan fill='#6b7280'>(e.g. when machine booted up)</tspan></text>
+<line x1='1' y1='98.0' x2='115.484375' y2='98.0' stroke='#475569'/>
+<line x1='115.484375' y1='98.0' x2='500.21875' y2='98.0' stroke='#e5e7eb'/>
+<rect x='1' y='98.0' width='499.21875' height='49.0' fill='#ffffff'/>
+<rect x='1' y='98.0' width='114.484375' height='49.0' fill='#334155'/>
+<path d='M12.5,115.0 V105.5 M10,108.0 l2.5,-2.8 l2.5,2.8 M17.5,104.0 V113.5 M15,111.0 l2.5,2.8 l2.5,-2.8' stroke='#ffffff' stroke-width='1.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/>
+<text x='26' y='113.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff'>Move backwards</text>
+<path d='M270.65625,123.0 H300.65625 M270.65625,123.0 V105.0' stroke='#9ca3af' stroke-width='0.8' fill='none'/>
+<path d='M272.65625,120.0 L282.65625,112.0 L282.65625,118.0 L290.65625,111.0 L290.65625,108.0 L298.65625,106.0' stroke='#0d9488' stroke-width='1.4' fill='none' stroke-linejoin='round'/>
+<circle cx='282.65625' cy='115.0' r='3.6' fill='none' stroke='#dc2626' stroke-width='0.9' stroke-dasharray='1.5 1.2'/>
+<path d='M461.21875,123.0 H491.21875 M461.21875,123.0 V105.0' stroke='#9ca3af' stroke-width='0.8' fill='none'/>
+<path d='M463.21875,120.0 L489.21875,107.0' stroke='#7c3aed' stroke-width='1.4' fill='none' stroke-linecap='round'/>
+<text x='124.484375' y='113.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan font-weight='700' fill='#115e59'>May suddenly move forwards</tspan></text>
+<text x='124.484375' y='127.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan font-weight='700' fill='#115e59'>or backwards</tspan> <tspan fill='#6b7280'>(NTP stepping)</tspan>,</text>
+<text x='124.484375' y='140.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>subject to leap second adjustments</text>
+<text x='318.65625' y='113.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan font-weight='700' fill='#5b21b6'>Always moves forwards</tspan></text>
+<text x='318.65625' y='127.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>at near-constant rate</text>
+<line x1='1' y1='147.0' x2='115.484375' y2='147.0' stroke='#475569'/>
+<line x1='115.484375' y1='147.0' x2='500.21875' y2='147.0' stroke='#e5e7eb'/>
+<rect x='1' y='147.0' width='499.21875' height='35.5' fill='#f9fafb'/>
+<rect x='1' y='147.0' width='114.484375' height='35.5' fill='#334155'/>
+<circle cx='15' cy='158.5' r='5.3' fill='none' stroke='#ffffff' stroke-width='1.1'/><circle cx='15' cy='158.5' r='2.6' fill='none' stroke='#ffffff' stroke-width='1.1'/><circle cx='15' cy='158.5' r='0.9' fill='#ffffff'/>
+<text x='26' y='162.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff'>用途</text>
+<text x='124.484375' y='162.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>Timestamps can be <tspan font-weight='700' fill='#115e59'>compared</tspan></text>
+<text x='124.484375' y='176.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan font-weight='700' fill='#115e59'>across nodes</tspan> <tspan fill='#6b7280'>(if synced)</tspan></text>
+<text x='318.65625' y='162.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>Good for <tspan font-weight='700' fill='#5b21b6'>measuring elapsed</tspan></text>
+<text x='318.65625' y='176.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan font-weight='700' fill='#5b21b6'>time on a single node</tspan></text>
+<line x1='1' y1='182.5' x2='115.484375' y2='182.5' stroke='#475569'/>
+<line x1='115.484375' y1='182.5' x2='500.21875' y2='182.5' stroke='#e5e7eb'/>
+<rect x='1' y='182.5' width='499.21875' height='22.0' fill='#ffffff'/>
+<rect x='1' y='182.5' width='114.484375' height='22.0' fill='#334155'/>
+<path d='M10,193.0 h8 v3 a4,4 0 0 1 -4,4 a4,4 0 0 1 -4,-4 Z' fill='#ffffff'/><path d='M18,194.0 a1.8,1.8 0 0 1 0,3.6' fill='none' stroke='#ffffff' stroke-width='1'/><path d='M12,191.0 q-1,-1.5 0,-3 M15,191.0 q-1,-1.5 0,-3' stroke='#ffffff' stroke-width='0.9' fill='none' stroke-linecap='round'/>
+<text x='26' y='198.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff'>Java</text>
+<rect x='124.484375' y='188.0' width='150.9' height='14' rx='3' fill='#ccfbf1'/>
+<text x='129.484375' y='198.0' font-family="Menlo, 'SF Mono', monospace" font-size='9' fill='#115e59'>System.currentTimeMillis()</text>
+<rect x='318.65625' y='188.0' width='102.1' height='14' rx='3' fill='#ede9fe'/>
+<text x='323.65625' y='198.0' font-family="Menlo, 'SF Mono', monospace" font-size='9' fill='#5b21b6'>System.nanoTime()</text>
+<line x1='1' y1='204.5' x2='115.484375' y2='204.5' stroke='#475569'/>
+<line x1='115.484375' y1='204.5' x2='500.21875' y2='204.5' stroke='#e5e7eb'/>
+<rect x='1' y='204.5' width='499.21875' height='22.0' fill='#f9fafb'/>
+<rect x='1' y='204.5' width='114.484375' height='22.0' fill='#334155'/>
+<rect x='9.5' y='211.5' width='11' height='9.5' rx='1.6' fill='#ffffff'/><path d='M11.7,214.2 l2,1.6 l-2,1.6 M15,218.6 h2.6' stroke='#334155' stroke-width='0.9' fill='none' stroke-linecap='round' stroke-linejoin='round'/>
+<text x='26' y='220.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' font-weight='700' fill='#ffffff'>Linux</text>
+<rect x='124.484375' y='210.0' width='167.1' height='14' rx='3' fill='#ccfbf1'/>
+<text x='129.484375' y='220.0' font-family="Menlo, 'SF Mono', monospace" font-size='9' fill='#115e59'>clock_gettime(CLOCK_REALTIME)</text>
+<rect x='318.65625' y='210.0' width='172.6' height='14' rx='3' fill='#ede9fe'/>
+<text x='323.65625' y='220.0' font-family="Menlo, 'SF Mono', monospace" font-size='9' fill='#5b21b6'>clock_gettime(CLOCK_MONOTONIC)</text>
+<line x1='1' y1='226.5' x2='115.484375' y2='226.5' stroke='#475569'/>
+<line x1='115.484375' y1='226.5' x2='500.21875' y2='226.5' stroke='#e5e7eb'/>
+</g>
+<rect x='0.5' y='0.5' width='500.2' height='226.5' rx='6' fill='none' stroke='#d1d5db'/>
+</svg>

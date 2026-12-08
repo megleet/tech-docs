@@ -27,7 +27,7 @@ icon: lucide/layers
 
 答案在於：Container的真正威力，是「***隔離機制***」搭配了「**打包標準與UnionFS（RootFS + Image）**」。
 
-### 1. 關鍵核心：它打包了完整的「RootFS」
+### 🎯 1. 關鍵核心：它打包了完整的「RootFS」
 
 多數developer對dep的理解，停在programming lang這一層，例如Go的`go.mod`、Python的`requirements.txt`。但一個長期被忽略的事實是：***對app來說，OS本身才是它runtime最完整的dep***。有了container image「打包OS」的能力，這份完整的dep就能跟著app一起build、ship、run。
 
@@ -39,7 +39,7 @@ icon: lucide/layers
 
 當你把這個Image deploy到remote時，remote host透過**mount namespace**和[`pivot_root`](#pivot_root在container中如何工作)，把container的根目錄`/`替換成Image裡載入的RootFS。對container內的process來說，它看到的完全是local開發時那一套**一模一樣的檔案結構**，根本感受不到底層硬體或host OS變了。
 
-### 2. ABI的穩定性
+### 🧷 2. ABI的穩定性
 
 > [!NOTE]
 > **ABI**是 **Application Binary Interface** ，意思是「 ***編譯好的binary程式之間，在machine code level怎麼互相call***」的規範
@@ -56,7 +56,7 @@ icon: lucide/layers
 - **kernel module**：需要特定kernel module的程式（例如某些network、storage driver），host沒有載入就不能用；container也不能自己帶一個。
 - **kernel參數與資源**：`sysctl`、mem、CPU的行為都由host的kernel決定，container只能在它允許的範圍內調整。
 
-### 3. Copy-on-Write與layering（OverlayFS / UnionFS）
+### 📑 3. Copy-on-Write與layering（OverlayFS / UnionFS）
 
 如果每次deploy都要transfer幾GB的完整OS，那網路會被塞爆，也談不上seamless。
 
@@ -69,7 +69,7 @@ seamless deploy的關鍵在於：
 - **incremental傳輸**：remote server如果已經有Ubuntu基底層，deploy新版程式時只需要下載**幾MB的應用層**，幾秒鐘就能完成更新。
 - **Copy-on-Write**：container執行時，所有修改只會寫在最頂層的「暫存writable層」（`UpperDir`），**絕不破壞**底下read-only的Image。詳見[UnionFS與Docker的Layered rootfs](#unionfs與docker的layered-rootfs)。
 
-### 4. 統一的OCI（Open Container Initiative）標準
+### 🏛️ 4. 統一的OCI（Open Container Initiative）標準
 
 Docker社群推動了**OCI標準**，規範了：
 
@@ -97,7 +97,7 @@ Kubernetes怎麼照這套規格建container，見[Ch-10的OCI](chap-10-container
 - A與B都屬於**Linux家族**，且**CPU架構相同** → ✅ **可以**。
 - A與B是**完全不同的OS家族**（例如Linux與Windows） → ❌ **不能直接運行**。
 
-### 1. Linux distro之間：完全可以
+### 🐧 1. Linux distro之間：完全可以
 
 > 例：Ubuntu Image → CentOS host
 
@@ -108,9 +108,9 @@ Kubernetes怎麼照這套規格建container，見[Ch-10的OCI](chap-10-container
 
 <img src="images/ch02/ubuntu-image-on-centos.svg" alt="比喻：Ubuntu image是車身，裡面只有app和lib（libc等）這些User Space的檔案，不包含kernel；deploy到CentOS host或Debian host上，兩邊的Linux kernel是引擎，版本、調校可以不同，但中間的引擎接口sys call ABI在所有Linux distro都相同，所以Ubuntu的車身裝到CentOS的引擎上照樣能跑" width="75%">
 
-kernel像引擎，container像車身：引擎可以不一樣，但***引擎接口（sys call ABI）相同***，所以Ubuntu的車身裝到CentOS的引擎上照樣能跑。原因見[ABI的穩定性](#2-abi的穩定性)。
+kernel像引擎，container像車身：引擎可以不一樣，但***引擎接口（sys call ABI）相同***，所以Ubuntu的車身裝到CentOS的引擎上照樣能跑。原因見[ABI的穩定性](#-2-abi的穩定性)。
 
-### 2. 跨不同OS：不能直接運行
+### 🪟 2. 跨不同OS：不能直接運行
 
 > 例：Linux Image → 原生Windows host
 
@@ -121,7 +121,7 @@ kernel像引擎，container像車身：引擎可以不一樣，但***引擎接�
 
 <img src="images/ch02/cross-os.svg" alt="跨不同OS。左邊：Linux container image的binary呼叫Linux的sys call（epoll、clone），直接放到Windows / macOS的原生kernel上會失敗，因為Kernel API和ABI完全不同，這些sys call根本不存在。右邊：Docker Desktop的做法，由下到上是Windows / macOS host、WSL2 / Apple Virtualization framework、Linux kernel（輕量級Linux VM）、Linux container，container的sys call交給Linux kernel處理，實際跑在Linux VM的kernel上" width="80%">
 
-### 3. 跨CPU架構：不能直接運行
+### 🔩 3. 跨CPU架構：不能直接運行
 
 > 例：`x86_64` Image → `arm64`server
 
@@ -131,7 +131,7 @@ kernel像引擎，container像車身：引擎可以不一樣，但***引擎接�
 
 <img src="images/ch02/cross-cpu-arch.svg" alt="跨CPU架構：在Intel / AMD上build的x86_64 image，裡面是x86的CPU instruction；拿到Apple Silicon、AWS Graviton這類arm64 CPU上，ISA不同，看不懂instruction，報錯exec format error。除了OS kernel，ISA（Instruction Set Architecture）也是硬性限制" width="40%">
 
-### 總結對照表
+### 📊 總結對照表
 
 | A（Image來源）      | B（deploy host）   | CPU架構 | 能否直接deploy？                      | 關鍵原因                             |
 | ------------------- | ------------------ | ------- | ------------------------------------- | ------------------------------------ |

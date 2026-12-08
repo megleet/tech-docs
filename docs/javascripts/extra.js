@@ -7,6 +7,33 @@
 // after a refresh.
 const navChoice = new Map();
 
+// Expandable figure: ![…](x.svg){ width="100%" .expandable } gets a framed box with an
+// expand button (top right); the button shows the image full screen. Esc, a click on the
+// backdrop, or ✕ closes it. On GitHub the image just shows as a normal image.
+const EXPAND_ICON = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`;
+function openExpanded(img) {
+  const ov = document.createElement("div");
+  ov.className = "doc-expand-overlay";
+  const big = document.createElement("img");
+  big.src = img.currentSrc || img.src;
+  big.alt = img.alt;
+  big.className = "doc-expand-full";
+  const ratio = (img.naturalWidth || img.width) / (img.naturalHeight || img.height);
+  big.style.width = Math.min(innerWidth * 0.96, innerHeight * 0.92 * ratio) + "px";
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "doc-expand-close";
+  close.setAttribute("aria-label", "關閉");
+  close.textContent = "✕";
+  ov.append(big, close);
+  const onKey = (e) => { if (e.key === "Escape") shut(); };
+  const shut = () => { ov.remove(); document.body.style.overflow = ""; document.removeEventListener("keydown", onKey); };
+  ov.addEventListener("click", (e) => { if (e.target !== big) shut(); });
+  document.addEventListener("keydown", onKey);
+  document.body.style.overflow = "hidden";
+  document.body.append(ov);
+}
+
 document$.subscribe(() => {
   // External links: not this host, and not the published site either (so a link
   // to https://megleet.github.io/tech-docs/ stays internal on localhost too).
@@ -15,6 +42,51 @@ document$.subscribe(() => {
   document.querySelectorAll(".md-typeset a[href]").forEach((a) => {
     const ext = a.host !== "" && a.host !== location.host && !a.href.startsWith(siteURL);
     a.classList.toggle("doc-ext-link", ext);
+  });
+
+  // Expandable figures (see openExpanded above)
+  document.querySelectorAll(".md-typeset img.expandable").forEach((img) => {
+    if (img.closest(".doc-expand")) return;
+    const p = img.parentElement;
+    const box = document.createElement("div");
+    box.className = "doc-expand";
+    p.parentNode.insertBefore(box, p);
+    box.append(img);
+    if (!p.textContent.trim() && !p.children.length) p.remove();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "doc-expand-btn";
+    btn.title = "展開";
+    btn.setAttribute("aria-label", "展開");
+    btn.innerHTML = EXPAND_ICON;
+    btn.addEventListener("click", () => openExpanded(img));
+    box.append(btn);
+    // the whole image opens too, and a caption tells the reader it can be enlarged;
+    // caption text = the image title: ![alt](x.svg "本章mindmap"){ .expandable }
+    img.addEventListener("click", () => openExpanded(img));
+    const cap = document.createElement("div");
+    cap.className = "doc-expand-cap";
+    cap.textContent = (img.title ? `🗺️ ${img.title} · ` : "") + "點圖放大";
+    box.append(cap);
+  });
+
+  // Figure next to the 目錄 list: ![…](x.svg){ .toc-side } right after the list puts the
+  // list on the left and the figure on the right; the 目錄 label stays above both, so
+  // the figure's top lines up with the first list item
+  document.querySelectorAll(".md-typeset img.toc-side").forEach((img) => {
+    if (img.closest(".doc-toc-row")) return;
+    const fig = img.closest(".doc-expand") || img.closest("p");
+    const list = fig && fig.previousElementSibling;
+    if (!list || !/^(UL|OL)$/.test(list.tagName)) return;
+    const row = document.createElement("div");
+    row.className = "doc-toc-row";
+    const col = document.createElement("div");
+    col.className = "doc-toc-col";
+    const label = list.previousElementSibling;
+    if (label && label.tagName === "P" && label.textContent.trim() === "目錄") label.classList.add("doc-toc-label");
+    list.parentNode.insertBefore(row, list);
+    col.append(list);
+    row.append(col, fig);
   });
 
   // Move the page icon (rendered hidden by overrides/main.html) in front of the h1.
@@ -30,11 +102,13 @@ document$.subscribe(() => {
   // the list, and JS moves it into the list's last item.
   // - Table: put <span class="in-bullet"></span> in any cell.
   // - Image: add .in-bullet to its attr list, ![...](x.svg){ width="100%" .in-bullet }.
+  // - Note (> [!NOTE] etc.): put <span class="in-bullet"></span> anywhere in its text.
   // - Bullet in the middle of a list: end the list after that bullet, put the
-  //   table / image, then continue the list. The two lists are joined back into one.
+  //   table / image / note, then continue the list. The two lists are joined back into one.
   document.querySelectorAll(".md-typeset .in-bullet").forEach((mark) => {
     const wrap = mark.tagName === "IMG" ? mark.closest("p") || mark
-      : mark.closest(".md-typeset__scrollwrap") || mark.closest(".md-typeset__table") || mark.closest("table");
+      : mark.closest(".md-typeset__scrollwrap") || mark.closest(".md-typeset__table") || mark.closest("table")
+        || mark.closest(".admonition");
     if (!wrap) return;
     const list = wrap.previousElementSibling;
     if (!list || !/^(UL|OL)$/.test(list.tagName) || !list.lastElementChild) return;
@@ -54,6 +128,17 @@ document$.subscribe(() => {
       list.append(...rest.children);
       rest.remove();
     }
+  });
+
+  // Short columns: <span class="col-fit"></span> in a header cell makes that
+  // column only as wide as its content (CSS .doc-col-fit), so long columns get the space
+  document.querySelectorAll(".md-typeset th .col-fit").forEach((mark) => {
+    const th = mark.closest("th");
+    const table = th.closest("table");
+    const i = th.cellIndex;
+    table.querySelectorAll("tr").forEach((tr) => {
+      if (tr.cells[i]) tr.cells[i].classList.add("doc-col-fit");
+    });
   });
 
   // Grouped tables: a tag with "doc-group" starts a group. Every group-column
@@ -286,7 +371,10 @@ document$.subscribe(() => {
   document.querySelectorAll(".md-typeset li > strong:first-child, .md-typeset li > p:first-child > strong:first-child").forEach((el) => {
     const prev = el.previousSibling;
     if (prev && prev.textContent.trim()) return;
-    if (/^[①-⑳]/.test(el.textContent.trim())) el.closest("li").classList.add("doc-numbered");
+    // also a label that starts with <span class="doc-circ">2.1</span> (maybe inside a color span)
+    const c = el.querySelector(".doc-circ");
+    const circ = c && el.textContent.trim().startsWith(c.textContent);
+    if (/^[①-⑳]/.test(el.textContent.trim()) || circ) el.closest("li").classList.add("doc-numbered");
   });
 
   // *Italic with **bold** inside*: the em also has its own text, so it is a small

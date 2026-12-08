@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 377 138' width='377' height='138'>
+<defs><clipPath id='r'><rect x='0.5' y='0.5' width='376.2' height='137.5' rx='6'/></clipPath></defs>
+<g clip-path='url(#r)'>
+<rect x='1' y='1' width='375.25' height='24' fill='#334155'/>
+<text x='10' y='17.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10.5' font-weight='700' fill='#fff'>θ的大小</text>
+<text x='115.796875' y='17.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10.5' font-weight='700' fill='#fff'>做法</text>
+<text x='201.53125' y='17.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10.5' font-weight='700' fill='#fff'>說明</text>
+<rect x='1' y='25' width='375.25' height='37.5' fill='#ffffff'/>
+<rect x='106.796875' y='25' width='85.734375' height='37.5' fill='#dcfce7'/>
+<rect x='106.796875' y='25' width='3' height='37.5' fill='#16a34a'/>
+<text x='10' y='47.55' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10.5' font-weight='600' fill='#1f2937'>&lt; 125 ms</text>
+<path d='M115.796875,33.75 V53.75 H145.796875' stroke='#9ca3af' stroke-width='0.8' fill='none'/>
+<path d='M116.796875,38.75 H145.796875' stroke='#9ca3af' stroke-width='0.9' stroke-dasharray='2 1.6'/>
+<path d='M116.796875,49.75 C127.796875,48.75 131.796875,39.75 145.796875,38.75' stroke='#16a34a' stroke-width='1.6' fill='none' stroke-linecap='round'/>
+<text x='151.796875' y='48.05' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='12' font-weight='800' fill='#16a34a'>Slew</text>
+<text x='201.53125' y='41.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>slightly <tspan font-weight='700' fill='#16a34a'>speed it up or slow it down</tspan></text>
+<text x='201.53125' y='55.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>by up to 500 ppm <tspan fill='#6b7280'>(約5分鐘內同步)</tspan></text>
+<line x1='1' y1='62.5' x2='376.25' y2='62.5' stroke='#e5e7eb'/>
+<rect x='1' y='62.5' width='375.25' height='37.5' fill='#f9fafb'/>
+<rect x='106.796875' y='62.5' width='85.734375' height='37.5' fill='#ffedd5'/>
+<rect x='106.796875' y='62.5' width='3' height='37.5' fill='#ea580c'/>
+<text x='10' y='85.05' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10.5' font-weight='600' fill='#1f2937'>125 ms ～ 1,000 s</text>
+<path d='M115.796875,71.25 V91.25 H145.796875' stroke='#9ca3af' stroke-width='0.8' fill='none'/>
+<path d='M116.796875,76.25 H145.796875' stroke='#9ca3af' stroke-width='0.9' stroke-dasharray='2 1.6'/>
+<path d='M116.796875,87.25 H130.796875 V76.25 H145.796875' stroke='#ea580c' stroke-width='1.6' fill='none' stroke-linejoin='round' stroke-linecap='round'/>
+<path d='M130.796875,80.25 l-2.4,2.6 M130.796875,80.25 l2.4,2.6' stroke='#ea580c' stroke-width='1.2' stroke-linecap='round'/>
+<text x='151.796875' y='85.55' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='12' font-weight='800' fill='#ea580c'>Step</text>
+<text x='201.53125' y='79.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan font-weight='700' fill='#ea580c'>suddenly reset</tspan> client clock</text>
+<text x='201.53125' y='92.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>to estimated server timestamp</text>
+<line x1='1' y1='100.0' x2='376.25' y2='100.0' stroke='#e5e7eb'/>
+<rect x='1' y='100.0' width='375.25' height='37.5' fill='#ffffff'/>
+<rect x='106.796875' y='100.0' width='85.734375' height='37.5' fill='#fee2e2'/>
+<rect x='106.796875' y='100.0' width='3' height='37.5' fill='#dc2626'/>
+<text x='10' y='122.55' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10.5' font-weight='600' fill='#1f2937'>≥ 1,000 s</text>
+<path d='M131.796875,109.75 L141.296875,126.75 H122.296875 Z' fill='#dc2626' stroke='#dc2626' stroke-width='1.2' stroke-linejoin='round'/>
+<path d='M131.796875,115.25 V120.75' stroke='#fff' stroke-width='1.8' stroke-linecap='round'/><circle cx='131.796875' cy='123.95' r='1.1' fill='#fff'/>
+<text x='151.796875' y='123.05' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='12' font-weight='800' fill='#dc2626'>Panic</text>
+<text x='201.53125' y='116.5' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'><tspan font-weight='700' fill='#dc2626'>do nothing</tspan>, leave the problem</text>
+<text x='201.53125' y='130.0' font-family="-apple-system, 'PingFang TC', 'Helvetica Neue', sans-serif" font-size='10' fill='#1f2937'>for a <tspan font-weight='700' fill='#dc2626'>human operator</tspan></text>
+</g>
+<rect x='0.5' y='0.5' width='376.2' height='137.5' rx='6' fill='none' stroke='#d1d5db'/>
+</svg>

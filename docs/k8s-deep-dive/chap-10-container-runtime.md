@@ -204,7 +204,7 @@ crictl exec -it <container-id> sh
 
 除了implement CRI的API，high-level runtime還需要一個元件***把image變成container的rootfs***：拉下來的image要存在Node上，建container時再疊出rootfs。containerd負責這件事的是**snapshotter**；CRI-O用的是另一套lib，containers/storage。
 
-container的rootfs是image的好幾層疊起來的，見[Copy-on-Write與layering](chap-2-container-fs-security.md#3-copy-on-write與layeringoverlayfs--unionfs)。containerd最常用的是`overlayfs` snapshotter：
+container的rootfs是image的好幾層疊起來的，見[Copy-on-Write與layering](chap-2-container-fs-security.md#-3-copy-on-write與layeringoverlayfs--unionfs)。containerd最常用的是`overlayfs` snapshotter：
 
 - **image的每一層**：`PullImage`時解開，存成一個唯讀的snapshot。
 - **container**：`CreateContainer`時在最上面加一層可寫的snapshot，用overlayfs疊成container看到的rootfs。
@@ -308,7 +308,7 @@ runc讀`config.json`，設namespace、cgroup，把`rootfs/`換成container的`/`
 
 ### 📜 1. 三份規格
 
-**OCI**（Open Container Initiative）定了三份規格，讓不同工具做出來的image和container可以互通，見[統一的OCI標準](chap-2-container-fs-security.md#4-統一的ociopen-container-initiative標準)：
+**OCI**（Open Container Initiative）定了三份規格，讓不同工具做出來的image和container可以互通，見[統一的OCI標準](chap-2-container-fs-security.md#-4-統一的ociopen-container-initiative標準)：
 
 | 規格                        | 規定什麼                                                   | 例子                                       |
 | --------------------------- | ---------------------------------------------------------- | ------------------------------------------ |
